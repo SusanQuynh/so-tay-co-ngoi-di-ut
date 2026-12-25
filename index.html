@@ -24,6 +24,8 @@ button[aria-pressed=true],button.go{background:var(--sea);border-color:var(--sea
 </style></head><body>
 <style>
 header{background:var(--wall);color:var(--wink);padding:20px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cash{flex:none}.cash label{font-size:14px}.cash div{display:flex;align-items:center;gap:6px;background:var(--bg);color:var(--ink);border-radius:12px;padding-right:12px}.cash input{width:84px;min-height:44px;border-color:transparent;font-weight:600;text-align:right;padding:6px 4px}
 form{display:flex;gap:8px;margin:12px 0}form button{flex:none}
 form input{background:var(--bg);color:var(--ink);border-color:transparent}
 #ans{background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:12px}
@@ -31,7 +33,7 @@ nav{display:flex;gap:4px}nav a{flex:1;text-align:center;padding:12px 6px;border-
 nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 </style>
-<header><div class="in"><h1>Sổ tay dì út</h1>
+<header><div class="in"><div class="top"><h1>Sổ tay dì út</h1><div class="cash"><label for="cash">Tiền hiện có</label><div><input id="cash" inputmode="decimal" autocomplete="off" placeholder="0"><span>triệu</span></div></div></div>
 <form id="f"><input id="q" aria-label="Câu hỏi" autocomplete="off" placeholder="Gần chợ, trong hẻm mở tiệm gì?"><button class="go">Hỏi</button></form>
 <div id="ans" role="status" hidden></div>
 <nav><a href="#mat-bang">Chọn tiệm</a><a href="#hoa">Tra hoa</a><a href="#meo">Mẹo, vốn</a></nav></div></header>
@@ -53,7 +55,7 @@ main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 <section id="v-mat-bang"><div class="two">
 <div><div class="shop"><div class="sign"><small id="sl"></small><div class="big" id="sn"></div></div><div class="awn"></div><div class="door"><div class="sh"></div><div class="room" id="pic"></div><div class="sh"></div></div></div><div class="say" id="say" role="status"></div></div>
 <div class="ctl"><div class="nums"><div style="grid-column:1/-1"><label for="nm">Địa chỉ mặt bằng</label><input id="nm" autocomplete="off" placeholder="Số nhà, tên đường"></div><div><label for="kv">Khu vực, phường</label><input id="kv" autocomplete="off" placeholder="Không bắt buộc"></div><div><label for="shop">Đã mở tiệm gì?</label><select id="shop"></select></div></div><div><h2>Mặt bằng có gì?</h2><p class="s">Bấm các nhãn giống trong tin cho thuê. Nhãn Siêu thị thì xem có bị gạch ngang không.</p><div class="chips" id="tr"></div></div>
-<div class="nums"><div><label for="m2">Diện tích (m²)</label><input id="m2" inputmode="decimal"></div><div><label for="rent">Thuê (nghìn/tuần)</label><input id="rent" inputmode="decimal"></div><div><label for="hd">Hợp đồng (tháng)</label><input id="hd" inputmode="decimal"></div><div><label for="cash">Tiền có (triệu)</label><input id="cash" inputmode="decimal"></div><div style="grid-column:1/-1"><label for="gain">Lời mỗi tuần (triệu)</label><input id="gain" inputmode="decimal" placeholder="Không bắt buộc"></div></div>
+<div class="nums"><div><label for="m2">Diện tích (m²)</label><input id="m2" inputmode="decimal"></div><div><label for="rent">Tiền thuê mỗi tuần</label><input id="rent" inputmode="decimal" autocomplete="off" placeholder="500 hoặc 1,2" aria-describedby="rh"></div><p class="s" id="rh" style="grid-column:1/-1;margin:-4px 0 0"></p><div><label for="hd">Hợp đồng (tháng)</label><input id="hd" inputmode="decimal"></div><div><label for="gain">Lời/tuần (triệu)</label><input id="gain" inputmode="decimal" placeholder="Không bắt buộc"></div></div>
 <div><h3>Tiệm của bạn ở gần đó</h3><p class="s" id="mh"></p><div class="chips" id="mine" style="margin-top:8px"></div></div><div><h3>Tiệm khác ở gần đó</h3><p class="s">Đối thủ, hoặc tiệm bạn chưa lưu địa chỉ.</p><div class="chips" id="near" style="margin-top:8px"></div></div>
 <div class="chips"><button class="go" id="sv">Lưu mặt bằng này</button><button id="clr">Nhập chỗ mới</button></div><p class="s" id="msg" role="status"></p></div></div>
 <style>
@@ -79,6 +81,11 @@ main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return n>=0?n:null},vn=n=>String(Math.round(n*10)/10).replace('.',',');
+// tiền thuê luôn lưu bằng nghìn. Người dùng gõ 500, 1,2, 500k, 1tr2 hoặc 1.200.000: không có đơn vị thì dưới 20 là triệu, từ 100.000 là đồng
+const toK=v=>{let t=String(v??'').toLowerCase().replace(/[\sđ]/g,'');if(!t)return'';if(/^\d{1,3}([.,]\d{3})+$/.test(t))t=t.replace(/[.,]/g,'');
+ const m=t.match(/^(\d+(?:[.,]\d+)?)(k|n|ng|ngh|nghìn|ngàn|t|tr|tri|triệu)?(\d{1,3})?$/);if(!m||(m[3]&&!/^t/.test(m[2]||'')))return null;let n=parseFloat(m[1].replace(',','.'));if(m[3])n=parseFloat(parseInt(m[1])+'.'+m[3]);
+ const k=/^t/.test(m[2]||'')?n*1000:m[2]?n:n<20?n*1000:n>=1e5?n/1000:n;return k>0?String(Math.round(k*10)/10).replace('.',','):''};
+const kText=v=>{const k=num(v);return k>=1000?String(Math.round(k)/1000).replace('.',',')+' triệu':vn(k)+' nghìn'},kBox=v=>{const k=num(v);return k>=1000&&k<20000?String(Math.round(k)/1000).replace('.',','):v};
 // nhãn mặt bằng: [mã, tên, từ khóa]
 const TR=[['bv','Gần bệnh viện',['bệnh viện']],['cho','Gần chợ',['chợ']],['chua','Gần chùa',['chùa']],['truong','Gần trường học',['trường','trường học','đại học']],['tro','Khu trọ sinh viên',['trọ','khu trọ','sinh viên']],['vp','Khu văn phòng',['văn phòng']],['dc','Khu dân cư',['dân cư']],['mt','Mặt tiền đường',['mặt tiền']],['goc','Góc ngã tư lớn',['ngã tư']],['bo','Phố đi bộ',['đi bộ','phố đi bộ']],['oto','Có chỗ đậu ô tô',['đậu xe','ô tô','đậu ô tô']],['hem','Trong hẻm',['hẻm']],['okst','Siêu thị không gạch',['siêu thị không bị gạch','siêu thị không gạch','không bị gạch']],['nost','Siêu thị bị gạch',['siêu thị bị gạch']]];
 const TN=Object.fromEntries(TR.map(t=>[t[0],t[1]]));
@@ -137,7 +144,7 @@ function decide(o){
  const full=s=>s.id==='st'?Math.max(300,need(s,o)):need(s,o),c=num(S.cash),g=num(S.gain),w=num(o.rent),a=num(o.m2),h=num(o.hd),k=a&&w?w/a:0,L=[];
  const can=c==null?ok:ok.filter(r=>c>=full(r.s)),low=[...ok].sort((x,y)=>full(x.s)-full(y.s))[0];
  if(!can.length){const m=full(low.s)-c,wk=g?Math.ceil(m/g):0;L.push(`Chưa đủ tiền mở tiệm nào hợp. Rẻ nhất là ${star(low.s)}, cần khoảng ${vn(full(low.s))} triệu, còn thiếu ${vn(m)} triệu.`);
-  if(w)L.push(`Thuê bây giờ thì mỗi tuần để trống mất ${vn(w)} nghìn.`);
+  if(w)L.push(`Thuê bây giờ thì mỗi tuần để trống mất ${kText(w)}.`);
   if(wk&&wk<=2)return['mid','Cân nhắc',[...L,`Khoảng ${wk} tuần nữa là đủ tiền, giữ chỗ được nếu sợ mất.`]];
   return['nope','Chưa nên thuê',[...L,wk?`Chờ khoảng ${wk} tuần nữa cho đủ tiền.`:'Để dành đủ tiền rồi hãy ký.']]}
  const b=can[0],bad=[];
@@ -174,12 +181,13 @@ function draw(){
  const o=OCC.find(o=>o[0]===S.occ),tg=a=>a.length?`<div class="chips">${a.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:'<p class="s">Không có trong sổ.</p>';
  const g=S.fl?OCC.filter(o=>o[1].includes(S.fl)).map(o=>o[0]):o?o[1]:[],b=S.fl?OCC.filter(o=>o[2].includes(S.fl)).map(o=>o[0]):o?o[2]:[];
  $('fres').innerHTML=`<h2>${esc(S.fl?S.fl[0].toUpperCase()+S.fl.slice(1):S.occ)}</h2><h3>${S.fl?'Hợp dịp':'Nên dùng'}</h3>${tg(g)}<h3>${S.fl?'Tránh dịp':'Tránh dùng'}</h3><div class="bad">${tg(b)}</div>`}
-function calc(){const v=verdict(),any=S.t.some(t=>!/st$/.test(t)),b=any&&v.best;$('sl').textContent=b?'Tiệm hợp nhất':any?'Kết quả':'Chưa có thông tin';$('sn').textContent=b?star(b.s):any?'Chờ chỗ khác':'Chọn mặt bằng';$('pic').innerHTML=b?`<svg viewBox="0 0 100 124" fill="none" aria-hidden="true">${P[b.s.id]}</svg>`:'';
+const rhint=()=>{const t=$('rent').value.trim(),k=toK(t);$('rh').textContent=!t?'Tiền thuê: gõ 500 là 500 nghìn, gõ 1,2 là 1,2 triệu.':k?`Tiền thuê đang hiểu là ${kText(k)} mỗi tuần.`:'Chưa hiểu số tiền thuê này. Gõ kiểu 500 hoặc 1,2.'};
+function calc(){rhint();const v=verdict(),any=S.t.some(t=>!/st$/.test(t)),b=any&&v.best;$('sl').textContent=b?'Tiệm hợp nhất':any?'Kết quả':'Chưa có thông tin';$('sn').textContent=b?star(b.s):any?'Chờ chỗ khác':'Chọn mặt bằng';$('pic').innerHTML=b?`<svg viewBox="0 0 100 124" fill="none" aria-hidden="true">${P[b.s.id]}</svg>`:'';
  const a=num(S.m2),r=num(S.rent),k=a&&r?r/a:0;const mo=SH.find(s=>s.id===S.shop),rm=mo&&v.R.find(r=>r.s===mo),dc=mo?['yes','Đang mở '+mo.n,[rm.out?'Tin ghi chỗ này không mở được loại tiệm này, bạn kiểm tra lại.':`Mức hợp với chỗ này: ${word(rm.p).toLowerCase()}.`,...(rm.dup?['Gần đó có tiệm cùng loại, dễ giành khách nhau.']:[])]]:decide(S);$('say').innerHTML=`<div class="big dec ${dc[0]}">${dc[1]}</div><ul>${dc[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`+(any?[...text(v,1),any?flow():'',k?`Giá thuê ${Math.round(k)} nghìn/m² mỗi tuần, ${k<30?'rẻ':k<=60?'trung bình':'đắt'} so với các tin tuần 15.`:'']:[]).filter(Boolean).map((x,i)=>`<p${i?'':' style="font-weight:600"'}>${esc(x)}</p>`).join('');
  $('rank').innerHTML=v.R.map(r=>`<div class="row${r.off||r.p<.5?' no':''}"><b>${star(r.s)}</b><span class="r">${r.out?'Không mở được':r.dup?'Đã có gần đó':word(r.p)}</span><div class="bar"><i style="width:${r.off?4:Math.max(4,Math.min(100,r.p/7*100))}%"></i></div><span class="s">${vn(cost(r.s))} triệu, chừng ${r.s.d} ngày${r.up.length?'. Cộng: '+r.up.join(', '):''}${r.dn.length?'. Trừ: '+r.dn.join(', '):''}${r.note.length?'. Lưu ý: '+r.note.join(', '):''}</span></div>`).join('');
- $('saved').innerHTML=S.ads.map((x,i)=>{const t=rate(x).find(r=>!r.off&&r.p>=.5);return`<div><button data-i="${i}"><b>${esc(x.n)}</b><br><span class="s">${x.kv?esc(x.kv)+', ':''}${esc(x.m2||'?')} m², ${x.rent?esc(x.rent)+' nghìn/tuần':'chưa rõ tiền thuê'}. ${t?'Hợp nhất: '+star(t.s):'Không nổi bật'}</span><br>${x.shop?`<b>Đang mở ${SH.find(s=>s.id===x.shop).n}</b>`:`<b class="dec ${decide(x)[0]}" style="font-size:15px">${decide(x)[1]}</b>`}${link(x).length?`<br><span class="s">Gần tiệm của bạn: ${link(x).map(y=>SH.find(s=>s.id===y.shop).n+' ở '+esc(y.n)).join(', ')}</span>`:''}</button><button class="x" data-x="${i}" aria-label="Xóa ${esc(x.n)}">Xóa</button><select id="s-${i}" data-s="${i}" aria-label="Tiệm đã mở ở ${esc(x.n)}">${opt(x.shop)}</select></div>`}).join('')||'<p class="s">Chưa lưu mặt bằng nào.</p>'}
+ $('saved').innerHTML=S.ads.map((x,i)=>{const t=rate(x).find(r=>!r.off&&r.p>=.5);return`<div><button data-i="${i}"><b>${esc(x.n)}</b><br><span class="s">${x.kv?esc(x.kv)+', ':''}${esc(x.m2||'?')} m², ${num(x.rent)?kText(x.rent)+'/tuần':'chưa rõ tiền thuê'}. ${t?'Hợp nhất: '+star(t.s):'Không nổi bật'}</span><br>${x.shop?`<b>Đang mở ${SH.find(s=>s.id===x.shop).n}</b>`:`<b class="dec ${decide(x)[0]}" style="font-size:15px">${decide(x)[1]}</b>`}${link(x).length?`<br><span class="s">Gần tiệm của bạn: ${link(x).map(y=>SH.find(s=>s.id===y.shop).n+' ở '+esc(y.n)).join(', ')}</span>`:''}</button><button class="x" data-x="${i}" aria-label="Xóa ${esc(x.n)}">Xóa</button><select id="s-${i}" data-s="${i}" aria-label="Tiệm đã mở ở ${esc(x.n)}">${opt(x.shop)}</select></div>`}).join('')||'<p class="s">Chưa lưu mặt bằng nào.</p>'}
 const opt=v=>'<option value="">Chưa mở</option>'+SH.map(s=>`<option value="${s.id}"${s.id===v?' selected':''}>${s.n}</option>`).join('');$('shop').innerHTML=opt('');
-const IDS=['nm','kv','shop','m2','rent','hd','cash','gain'];const fill=()=>IDS.forEach(i=>$(i).value=S[i]);
+const IDS=['nm','kv','shop','m2','rent','hd','cash','gain'];const fill=()=>IDS.forEach(i=>$(i).value=i==='rent'?kBox(S.rent):S[i]);
 const costs=()=>{$('cost').innerHTML=SH.map(s=>`<label for="c-${s.id}">${s.n}</label><input id="c-${s.id}" data-c="${s.id}" inputmode="decimal" value="${esc(S.cost[s.id]??vn(s.c))}">`).join('')};
 $('tips').innerHTML=TIPS.map(t=>`<article><h3>${t[0]}</h3><p>${t[1]}</p><small>${t[2]}</small></article>`).join('')+'<article><small>Cẩm nang: congoicuadiut.my.to, xem ngày 24/12/2026. Trang không ghi phiên bản, số có thể khác bản 2.2.9.</small></article>';
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k];
@@ -188,7 +196,7 @@ on('tr',d=>{S.t=tog(S.t,d.k);const z={okst:'nost',nost:'okst'}[d.k];if(z&&S.t.in
 const look=()=>setTimeout(()=>$('fres').scrollIntoView({block:'nearest'}),0);
 on('saved',d=>{if(d.x!=null)S.ads=S.ads.filter((_,i)=>i!=d.x);else{const x=S.ads[d.i];Object.assign(S,{t:[...x.t],m2:x.m2,rent:x.rent,hd:x.hd||'',near:[...(x.near||[])],nm:x.n,kv:x.kv||'',shop:x.shop||'',mine:{...x.mine}});$('msg').textContent='';;fill();$('v-mat-bang').scrollIntoView()}});
 $('clr').onclick=()=>{Object.assign(S,{t:[],near:[],m2:'',rent:'',hd:'',nm:'',kv:'',shop:'',mine:{}});fill();$('msg').textContent='';draw();save();$('nm').focus()};
-IDS.forEach(i=>$(i).addEventListener('input',e=>{S[i]=e.target.value;(i==='nm'||i==='kv')?draw():calc();save()}));
+IDS.forEach(i=>$(i).addEventListener('input',e=>{S[i]=i==='rent'?toK(e.target.value)||'':e.target.value;(i==='nm'||i==='kv')?draw():calc();save()}));
 on('mine',d=>{const x=S.ads.find(x=>x.n===d.k);S.mine={...S.mine,[d.k]:!link(S).includes(x)}});
 $('saved').addEventListener('change',e=>{const i=e.target.dataset.s;if(i==null)return;S.ads=S.ads.map((x,j)=>j==i?{...x,shop:e.target.value}:x);if(S.ads[i].n===S.nm){S.shop=e.target.value;fill()}draw();save();$('s-'+i)?.focus()});
 $('sv').onclick=()=>{const n=S.nm.trim();if(!n){$('msg').textContent='Nhập địa chỉ mặt bằng trước đã.';$('nm').focus();return}const x={n,t:[...S.t],m2:S.m2,rent:S.rent,hd:S.hd,near:[...S.near],kv:S.kv.trim(),shop:S.shop,mine:{...S.mine}},k=S.ads.findIndex(a=>plain(a.n)===plain(n));S.ads=k<0?[x,...S.ads]:S.ads.map((a,i)=>i===k?x:a);$('msg').textContent=(k<0?'Đã lưu ':'Đã cập nhật ')+n+'.';draw();save();if(gh.key)hsave()};
@@ -196,7 +204,7 @@ $('cost').addEventListener('input',e=>{S.cost[e.target.dataset.c]=e.target.value
 // một file duy nhất cho cả lưu và đọc: ghi toàn bộ S ra JSON, mở lại thì kiểm tra từng trường vì file có thể bị sửa tay
 const APP='so-tay-di-ut',FILE=APP+'.json',str=x=>typeof x==='string'||typeof x==='number'?String(x).slice(0,200):'',arr=(x,ok)=>Array.isArray(x)?[...new Set(x)].filter(ok):[];
 const isT=k=>Object.hasOwn(TN,k),isS=k=>SH.some(s=>s.id===k),flags=x=>Object.fromEntries(Object.entries(x&&typeof x==='object'?x:{}).filter(e=>typeof e[1]==='boolean'));
-const lot=x=>({t:arr(x.t,isT),m2:str(x.m2),rent:str(x.rent),hd:str(x.hd),near:arr(x.near,isS),kv:str(x.kv),shop:isS(x.shop)?x.shop:'',mine:flags(x.mine)});
+const lot=x=>({t:arr(x.t,isT),m2:str(x.m2),rent:toK(str(x.rent))||'',hd:str(x.hd),near:arr(x.near,isS),kv:str(x.kv),shop:isS(x.shop)?x.shop:'',mine:flags(x.mine)});
 function parse(txt){let o;try{o=JSON.parse(txt)}catch{}
  if(o?.app!==APP||!Array.isArray(o.data?.ads))throw Error('Đây không phải file của Sổ tay dì út.');
  if(!(o.v<=1))throw Error('File này được tạo từ bản trang mới hơn. Tải lại trang rồi thử lại.');
@@ -259,7 +267,7 @@ function ask(q){let c=clean(q),pl=bare(c)===c;const has=k=>{const x=clean(k);if(
 $('f').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;const L=ask(q).filter(Boolean);$('ans').hidden=false;$('ans').innerHTML=L.map((x,i)=>`<p${i?'':' style="font-weight:600"'}>${esc(x)}</p>`).join('');$('q').blur()});
 const V=['mat-bang','hoa','meo'],view=()=>{const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];V.forEach(v=>$('v-'+v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
 addEventListener('hashchange',view);
-const start=d=>{let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o){S={...S,...o};if(o.nm==null){const x=S.ads.find(x=>x.m2===S.m2&&x.rent===S.rent);S.nm=x?x.n:''}}S.ads=S.ads.map(x=>({...x,hd:x.hd??'',near:x.near??[]}));fill();costs();draw();view();if(d?.q)$('q').value=d.q;};
+const start=d=>{let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o){S={...S,...o};if(o.nm==null){const x=S.ads.find(x=>x.m2===S.m2&&x.rent===S.rent);S.nm=x?x.n:''}}S.rent=toK(S.rent)||'';S.ads=S.ads.map(x=>({...x,rent:toK(x.rent)||'',hd:x.hd??'',near:x.near??[]}));fill();costs();draw();view();if(d?.q)$('q').value=d.q;};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,q:$('q').value}));hot?.ready?hot.ready(start):start(hot?.data??{});
 window.__ask=ask;
 }
