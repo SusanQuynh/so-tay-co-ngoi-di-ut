@@ -8,7 +8,7 @@ Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.0). Toàn b�
 - Xếp hạng 10 tiệm theo đặc điểm mặt bằng, kèm kết luận nên hay không nên thuê.
 - Tra hoa theo 26 dịp, kèm mùa bán, giá nhập và số ngày để được. Chọn tháng trong game để biết hoa nào hết mùa.
 - Chọn thêm tông màu khách dặn để lọc hoa vừa đúng dịp vừa đúng tông.
-- Tab riêng cho quán cơm tấm và tiệm xôi: mẹo có ghi nguồn, vốn, chỗ nên chọn và quán đã mở.
+- Tab riêng cho quán cơm tấm (kèm cách chuẩn bị các món) và tiệm xôi: mẹo có ghi nguồn, vốn, chỗ nên chọn và quán đã mở.
 - Mẹo và vốn mở tiệm (sửa được giá).
 - Lưu mặt bằng kèm tiệm đã mở, tự dò tiệm gần (cùng đường hoặc cùng khu vực).
 - Lưu và đọc lại mọi thứ bằng `so-tay-di-ut.json`, trong một repo GitHub private hoặc trên máy.

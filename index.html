@@ -76,7 +76,7 @@ main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 <div class="res" id="fres"></div></div><div><h2>Hoặc chọn một loại hoa</h2><div class="chips" id="flw" style="margin-top:10px"></div></div><div><h2>Hoa theo mùa</h2><p class="s">Tháng dương lịch trong game. Hoa không có ở đây thì bán quanh năm.</p><div class="sea" id="sea"></div></div></section>
 <style>.tips{display:grid;gap:0}.tips article{padding:14px 0;border-top:2px solid var(--line)}.cost{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px 12px;align-items:center;margin-top:12px}.cost label{font-weight:400}</style>
 <section id="v-com-tam" hidden><div class="two"><div><h2>Mẹo cho quán cơm</h2><p class="s">Chưa có nguồn nào ghi giá món hay lời lỗ của cơm tấm. Xem dòng nhỏ dưới mỗi mẹo để biết lấy từ đâu.</p><div class="tips" id="com-tips" style="margin-top:12px"></div></div>
-<div><h2>Mở quán</h2><div class="tips" id="com-info" style="margin-top:12px"></div></div></div></section>
+<div><h2>Mở quán</h2><div class="tips" id="com-info" style="margin-top:12px"></div><h2 style="margin-top:28px">Chuẩn bị các món</h2><p class="s">Công thức ngoài đời, chưa kiểm chứng trong game. Game có thể làm đơn giản hơn.</p><div class="tips" id="com-cook" style="margin-top:12px"></div></div></div></section>
 <section id="v-xoi" hidden><div class="two"><div><h2>Mẹo cho tiệm xôi</h2><p class="s">Chưa có nguồn nào ghi giá món hay lời lỗ của xôi. Xem dòng nhỏ dưới mỗi mẹo để biết lấy từ đâu.</p><div class="tips" id="xoi-tips" style="margin-top:12px"></div></div>
 <div><h2>Mở tiệm</h2><div class="tips" id="xoi-info" style="margin-top:12px"></div></div></div></section>
 <section id="v-meo" hidden><div class="two"><div><h2>Mẹo đã ghi</h2><div class="tips" id="tips" style="margin-top:12px"></div></div>
@@ -99,7 +99,7 @@ const SH=[
 {id:'hoa',n:'Hoa tươi',c:8.7,d:4,w:{bv:3,cho:2.5,chua:2.5,mt:-1,bo:-1.5,hem:-1.5},k:['tiệm hoa','hoa tươi']},
 {id:'lan',n:'Lan, cây cảnh',c:8.2,d:4,w:{vp:3,mt:2,oto:2,hem:-1,bo:-1.5},k:['tiệm lan','cây cảnh']},
 {id:'xoi',n:'Xôi, bánh mì',c:9.8,d:3,g:1,w:{truong:2,tro:2,vp:2,cho:1.5,dc:1,bo:-1.5,hem:-1},k:['xôi','bánh mì'],h:'Cách làm: tối hôm trước nấu nhân, sáng sớm đồ xôi, khách gọi gì xới gói đó.'},
-{id:'com',n:'Cơm tấm',c:9.8,d:3,g:1,w:{vp:2,bv:2,tro:2,cho:1,dc:1,bo:-1.5,hem:-1},k:['cơm tấm','quán cơm','tiệm cơm'],h:'Cách làm: nhóm lò than, lật sườn kẻo cháy, ốp trứng, thêm bì chả, rưới mỡ hành.'},
+{id:'com',n:'Cơm tấm',c:9.8,d:3,g:1,w:{vp:2,bv:2,tro:2,cho:1,dc:1,bo:-1.5,hem:-1},k:['cơm tấm','quán cơm','tiệm cơm','ướp','sườn','mỡ hành','bì chả','chả trứng','đồ chua'],h:'Cách làm: nhóm lò than, lật sườn kẻo cháy, ốp trứng, thêm bì chả, rưới mỡ hành.'},
 {id:'tra',n:'Trà nho nhỏ',c:14.7,d:3,g:1,w:{truong:2,tro:2,vp:2,hem:-2},k:['trà sữa','trà nho nhỏ','tiệm trà']},
 {id:'may',n:'May áo dài',c:19.5,d:3,g:1,w:{dc:2,cho:2,bo:-1.5,goc:-1,mt:-1,hem:-1},k:['tiệm may','áo dài']},
 {id:'nuoc',n:'Quán nước miền Tây',c:19.5,d:8,g:1,w:{dc:2,cho:2,truong:2,bo:-1.5,hem:-1},k:['quán nước','tiệm nước']},
@@ -196,7 +196,17 @@ const GEN=[
 ['Trước khi dời quán','Ghi tiền lời 7 ngày. Chỉ dời khi chỗ mới có thể lời thêm nhiều hơn phần tiền thuê tăng, và đủ bù phí mở lại.','Phỏng đoán','dời|chuyển chỗ'],
 ['Nhập nguyên liệu','Mấy ngày đầu nhập vừa phải. Hết hàng sớm thì hôm sau nhập thêm, còn dư thì xem có hỏng không rồi giảm bớt.','Phỏng đoán','nhập hàng|nguyên liệu']];
 const FOOD={
-com:{q:'mẹo cơm tấm',tips:[
+com:{q:'mẹo cơm tấm',cook:[
+['Làm trước, làm sau','Làm trước khi bán: ướp sườn, trộn bì, hấp chả, pha nước mắm, ngâm đồ chua. Làm lúc bán: nướng sườn, ốp trứng, múc cơm, rưới mỡ hành.','công thức ngoài đời, trong game có thể khác','chuẩn bị|làm trước|món'],
+['Ướp thịt','Gia vị: nước mắm, đường, nước tương, dầu hào, tiêu. Ướp đường hoặc mật ong trước, rồi mới cho đồ mặn. Để ít nhất 2–4 tiếng, qua đêm trong tủ lạnh càng thấm. Thịt ướp ngọt dễ cháy nên lật thường xuyên.','công thức ngoài đời, trong game có thể khác','ướp|gia vị|sườn'],
+['Sườn nướng','Than cháy đều, hết khói rồi mới đặt sườn. Lật thường xuyên, phết thêm nước ướp cho khỏi khô.','công thức ngoài đời, trong game có thể khác','nướng|sườn|than'],
+['Cơm','Vo gạo tấm, ngâm 20–30 phút, nấu ít nước hơn gạo thường để hạt tơi.','công thức ngoài đời, trong game có thể khác','nấu cơm|gạo|món'],
+['Bì','Da heo luộc chín, thái sợi mỏng, trộn với thính gạo và chút tỏi.','công thức ngoài đời, trong game có thể khác','bì|thính|món'],
+['Chả trứng','Trứng vịt trộn thịt băm và nấm mèo, hấp chín, phết lòng đỏ lên mặt rồi hấp thêm chút nữa.','công thức ngoài đời, trong game có thể khác','chả|chả trứng|món'],
+['Trứng ốp','Chiên lửa vừa cho lòng trắng chín, lòng đỏ còn mềm.','công thức ngoài đời, trong game có thể khác','trứng ốp|ốp trứng|món'],
+['Mỡ hành','Hành lá cắt nhỏ, đổ mỡ hoặc dầu nóng lên, thêm chút muối.','công thức ngoài đời, trong game có thể khác','mỡ hành|món'],
+['Nước mắm và đồ chua','Nước mắm pha đường, nước, chanh, tỏi, ớt cho chua ngọt. Cà rốt, củ cải ngâm giấm đường. Ăn kèm dưa leo, cà chua.','công thức ngoài đời, trong game có thể khác','nước mắm|đồ chua|món']],
+tips:[
 ['Thứ tự làm một đĩa','Nhóm lò than, nướng sườn và lật cho khéo kẻo cháy, ốp trứng, múc cơm, thêm bì chả, cuối cùng rưới mỡ hành.','Trang chính thức','cách làm|nướng|sườn'],
 ['Từ xe đẩy lên tiệm','Có thể bán bằng xe đẩy trước, đủ vốn thì dọn vào tiệm có bàn ghế.','Trang chính thức','xe đẩy'],
 ['Canh sườn trước, việc khác sau','Sườn là món dễ cháy nên lật xong mới ốp trứng, múc cơm. Đông khách thì đừng nướng nhiều miếng hơn mức bạn lật kịp.','Phỏng đoán','cháy|sườn|đông khách'],
@@ -287,7 +297,7 @@ function calc(){Object.keys(FOOD).forEach(foodView);rhint();const v=verdict(),an
 const opt=v=>'<option value="">Chưa mở</option>'+SH.map(s=>`<option value="${s.id}"${s.id===v?' selected':''}>${s.n}</option>`).join('');$('shop').innerHTML=opt('');
 const IDS=['nm','kv','shop','m2','rent','hd','cash','gain'];const fill=()=>IDS.forEach(i=>$(i).value=i==='rent'?kBox(S.rent):S[i]);
 const costs=()=>{$('cost').innerHTML=SH.map(s=>`<label for="c-${s.id}">${s.n}</label><input id="c-${s.id}" data-c="${s.id}" inputmode="decimal" value="${esc(S.cost[s.id]??vn(s.c))}">`).join('')};
-const art=t=>`<article><h3>${t[0]}</h3><p>${t[1]}</p><small>${t[2]}</small></article>`;for(const id in FOOD)$(id+'-tips').innerHTML=FOOD[id].tips.map(art).join('');
+const art=t=>`<article><h3>${t[0]}</h3><p>${t[1]}</p><small>${t[2]}</small></article>`;for(const id in FOOD){$(id+'-tips').innerHTML=FOOD[id].tips.map(art).join('');if(FOOD[id].cook)$(id+'-cook').innerHTML=FOOD[id].cook.map(t=>`<article><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('')}
 $('tips').innerHTML=TIPS.map(art).join('')+'<article><small>Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.0. Trang chính thức: congoicuadiut.online. Bản 2.3.0: bảng Có gì mới trong game.</small></article>';
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k];
 const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d={...b.dataset};fn(d);draw();save();if(d.k)[...$(id).querySelectorAll('button')].find(x=>x.dataset.k===d.k)?.focus()});
@@ -366,7 +376,7 @@ function ask(q){let c=clean(q),pl=bare(c)===c;const has=k=>{const x=clean(k);if(
  const mq=c.match(/ (?:tháng|thang) (\d+) /);if(!fl&&!oc.length&&!sh.length&&has('hoa')&&(mq?+mq[1]>=1&&+mq[1]<=12:has('mùa'))){const mo=mq?+mq[1]:S.mo,L=FN.filter(f=>sea(f)&&sea(f)!=='tet'&&inSea(f,mo)===true);return mo?[`Tháng ${mo} có hoa theo mùa: ${L.join(', ')||'không có loại nào'}.`,'Hoa quanh năm vẫn bán. Chợ Tết có thêm: '+FN.filter(f=>sea(f)==='tet').join(', ')+'.']:FN.filter(sea).map(f=>`${cap(f)}: ${seaText(f)}.`)}
  if(oc.length){S.occ=oc[0][0];S.fl='';S.tone='';draw();save();return oc.slice(0,2).flatMap(o=>[`${o[0]}: dùng ${o[1].join(', ')}.`,`Tránh ${o[2].join(', ')}.`])}
  if(fl&&!sh.length){S.fl=fl;draw();save();const g=OCC.filter(o=>o[1].includes(fl)).map(o=>o[0]),b=OCC.filter(o=>o[2].includes(fl)).map(o=>o[0]);return[...fInfo(fl),`${cap(fl)} hợp: ${g.join('; ')||'chưa ghi'}.`,b.length?`Tránh: ${b.join('; ')}.`:'']}
- const fd=FOOD[sh[0]?.id];if(fd&&!near&&!dt){const all=has('mẹo')||has('tips')||has('tip')||has('kinh nghiệm'),hit=fd.tips.filter(t=>t[3].split('|').some(k=>k==='thuế'?/ thuế /.test(c):has(k)));if(all||hit.length)return(all?fd.tips:hit).map(t=>`${t[0]}: ${t[1]}${t[2]==='Trang chính thức'?'':` (${t[2]})`}`)}
+ const fd=FOOD[sh[0]?.id];if(fd&&!near&&!dt){const all=has('mẹo')||has('tips')||has('tip')||has('kinh nghiệm'),hit=[...(fd.cook||[]),...fd.tips].filter(t=>t[3].split('|').some(k=>k==='thuế'?/ thuế /.test(c):has(k)));if(all||hit.length)return(all?fd.tips:hit).map(t=>`${t[0]}: ${t[1]}${t[2]==='Trang chính thức'?'':` (${t[2]})`}`)}
  if(sh.length&&!near){const s=sh[0],g=Object.keys(s.w).filter(k=>s.w[k]>0).map(k=>TN[k].toLowerCase()),b=Object.keys(s.w).filter(k=>s.w[k]<0).map(k=>TN[k].toLowerCase()),z={hoa:'18–30 m²',lan:'45–90 m²',st:'từ 95 m²'}[s.id]||'thử 18–30 m² (phỏng đoán)';return[`${star(s)}: vốn ${vn(cost(s))} triệu, chừng ${s.d} ngày. Diện tích ${z}.`,`Nên chọn: ${g.join(', ')}.`,`Tránh: ${b.join(', ')}.`,s.h||'',s.g?'Vốn xem trong game. Chỗ nên chọn và diện tích là phỏng đoán.'+(FOOD[s.id]?` Hỏi “${FOOD[s.id].q}” để xem thêm.`:''):'']}
  const stop=new Set(['tiệm','nên','nào','gì','như','thế','là','cho','có','mở','làm','sao','bao','nhiêu','hoa']),W=c.trim().split(' ').filter(w=>w.length>1&&!stop.has(w));
  const T=TIPS.map(t=>{let x=clean(t[0]+' '+t[1]+' '+t[3]);if(pl)x=bare(x);return[W.filter(w=>x.includes(' '+w+' ')).length,t]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,2);
