@@ -1,0 +1,92 @@
+{
+  "nhan": [
+    {"ma": "bv", "ten": "Gần bệnh viện", "tuKhoa": ["bệnh viện"]},
+    {"ma": "cho", "ten": "Gần chợ", "tuKhoa": ["chợ"]},
+    {"ma": "chua", "ten": "Gần chùa", "tuKhoa": ["chùa"]},
+    {"ma": "truong", "ten": "Gần trường học", "tuKhoa": ["trường", "trường học", "đại học"]},
+    {"ma": "tro", "ten": "Khu trọ sinh viên", "tuKhoa": ["trọ", "khu trọ", "sinh viên"]},
+    {"ma": "vp", "ten": "Khu văn phòng", "tuKhoa": ["văn phòng"]},
+    {"ma": "dc", "ten": "Khu dân cư", "tuKhoa": ["dân cư"]},
+    {"ma": "mt", "ten": "Mặt tiền đường", "tuKhoa": ["mặt tiền"]},
+    {"ma": "goc", "ten": "Góc ngã tư lớn", "tuKhoa": ["ngã tư"]},
+    {"ma": "bo", "ten": "Phố đi bộ", "tuKhoa": ["đi bộ", "phố đi bộ"]},
+    {"ma": "oto", "ten": "Có chỗ đậu ô tô", "tuKhoa": ["đậu xe", "ô tô", "đậu ô tô"]},
+    {"ma": "hem", "ten": "Trong hẻm", "tuKhoa": ["hẻm"]},
+    {"ma": "okst", "ten": "Siêu thị không gạch", "tuKhoa": ["siêu thị không bị gạch", "siêu thị không gạch", "không bị gạch"]},
+    {"ma": "nost", "ten": "Siêu thị bị gạch", "tuKhoa": ["siêu thị bị gạch"]}
+  ],
+  "tiem": [
+    {"id": "hoa", "ten": "Hoa tươi", "von": 8.7, "ngay": 4, "diem": {"bv": 3, "cho": 2.5, "chua": 2.5, "mt": -1, "bo": -1.5, "hem": -1.5}, "tuKhoa": ["tiệm hoa", "hoa tươi"], "dienTich": "18–30 m²"},
+    {"id": "lan", "ten": "Lan, cây cảnh", "von": 8.2, "ngay": 4, "diem": {"vp": 3, "mt": 2, "oto": 2, "hem": -1, "bo": -1.5}, "tuKhoa": ["tiệm lan", "cây cảnh"], "dienTich": "45–90 m²"},
+    {
+      "id": "xoi",
+      "ten": "Xôi, bánh mì",
+      "von": 9.8,
+      "ngay": 3,
+      "phongDoan": true,
+      "diem": {"truong": 2, "tro": 2, "vp": 2, "cho": 1.5, "dc": 1, "bo": -1.5, "hem": -1},
+      "tuKhoa": ["xôi", "bánh mì"],
+      "vonDung": {"goc": 8, "moiM2": 0.1},
+      "cachLam": "Cách làm: tối hôm trước nấu nhân, sáng sớm đồ xôi, khách gọi gì xới gói đó."
+    },
+    {
+      "id": "com",
+      "ten": "Cơm tấm",
+      "von": 9.8,
+      "ngay": 3,
+      "phongDoan": true,
+      "diem": {"vp": 2, "bv": 2, "tro": 2, "cho": 1, "dc": 1, "bo": -1.5, "hem": -1},
+      "tuKhoa": ["cơm tấm", "quán cơm", "tiệm cơm", "ướp", "sườn", "mỡ hành", "bì chả", "chả trứng", "hấp chả", "làm bì", "đồ chua", "ốp la", "nước mắm", "nồi cơm", "bếp tối"],
+      "vonDung": {"goc": 8, "moiM2": 0.1},
+      "kemThem": {"ten": "nồi cơm", "gia": 1},
+      "cachLam": "Nồi cơm bắt buộc, mua thêm 1 triệu. Chỉ bạn tự nướng với đồ tự làm mới lên 5 sao."
+    },
+    {"id": "tra", "ten": "Trà nho nhỏ", "von": 14.7, "ngay": 3, "phongDoan": true, "diem": {"truong": 2, "tro": 2, "vp": 2, "hem": -2}, "tuKhoa": ["trà sữa", "trà nho nhỏ", "tiệm trà"]},
+    {"id": "may", "ten": "May áo dài", "von": 19.5, "ngay": 3, "phongDoan": true, "diem": {"dc": 2, "cho": 2, "bo": -1.5, "goc": -1, "mt": -1, "hem": -1}, "tuKhoa": ["tiệm may", "áo dài"]},
+    {"id": "nuoc", "ten": "Quán nước miền Tây", "von": 19.5, "ngay": 8, "phongDoan": true, "diem": {"dc": 2, "cho": 2, "truong": 2, "bo": -1.5, "hem": -1}, "tuKhoa": ["quán nước", "tiệm nước"]},
+    {"id": "banh", "ten": "Bánh kem", "von": 27.1, "ngay": 6, "phongDoan": true, "diem": {"dc": 2, "truong": 2, "vp": 2, "hem": -2}, "tuKhoa": ["bánh kem"]},
+    {"id": "gel", "ten": "Kem gelato", "von": 31.5, "ngay": 4, "phongDoan": true, "diem": {"truong": 2, "tro": 2, "goc": 1.5, "bo": -1, "hem": -2}, "tuKhoa": ["gelato", "tiệm kem"]},
+    {"id": "st", "ten": "Siêu thị", "von": 41.4, "ngay": 8, "diem": {"dc": 2, "vp": 2, "mt": 2, "cho": 2, "oto": 2, "hem": -4}, "tuKhoa": ["siêu thị"], "dienTich": "từ 95 m²"}
+  ],
+  "dienTichThu": "thử 18–30 m² (phỏng đoán)",
+  "m2ViDu": 18,
+  "duoi18": {"m2": 18, "ghiChu": "chưa rõ có mở được dưới {m2} m² không"},
+  "dienTichHoa": {
+    "nho": 15,
+    "ghiChuNho": "dưới {nho} m² bị giảm 10%",
+    "rong": 35,
+    "ghiChuRong": "rộng quá, tốn tiền thuê",
+    "dep": [18, 30],
+    "ghiChuDep": "diện tích vừa đẹp"
+  },
+  "dienTichLan": {"nho": 45, "ghiChuNho": "chỗ nhỏ, nên từ {nho} m²", "toiUu": 85, "ghiChuDu": "đủ rộng"},
+  "sieuThi": {
+    "chacKhongMo": 31,
+    "chacMo": 84,
+    "ghiChuM2": "chưa rõ diện tích tối thiểu, {chacMo} m² thì mở được",
+    "vonThat": 300,
+    "ghiChuVon": "cẩm nang tính tổng vốn 300–320 triệu",
+    "canhBaoVon": "Coi chừng vốn: cẩm nang tính tổng vốn siêu thị khoảng 300–320 triệu, cao hơn nhiều so với phí mở."
+  },
+  "giaThue": {"re": 30, "dat": 60, "soVoi": "các tin tuần 15"},
+  "luongKhach": {
+    "cau": "Tiệm hoa ở đây: khách {khach}, tiền thuê {thue} so với chỗ thường.",
+    "nhan": {
+      "bv": {"khach": 30, "thue": 10},
+      "cho": {"khach": 25, "thue": 15},
+      "chua": {"khach": 20, "thue": 0},
+      "mt": {"khach": 15, "thue": 50},
+      "bo": {"khach": 10, "thue": 40},
+      "hem": {"khach": -15, "thue": 0}
+    }
+  },
+  "ghiChuNhan": "Bấm các nhãn giống trong tin cho thuê. Nhãn Siêu thị thì xem có bị gạch ngang không.",
+  "ghiChuXepHang": "Dấu * là phỏng đoán theo giờ bán và loại khách.",
+  "nguonVon": {
+    "huongDan": "Vốn theo hướng dẫn trong game",
+    "trongGame": "Vốn xem trong game",
+    "phongDoan": "Chỗ nên chọn và diện tích là phỏng đoán.",
+    "muc": "Hướng dẫn trong game",
+    "cho": "Phỏng đoán"
+  }
+}

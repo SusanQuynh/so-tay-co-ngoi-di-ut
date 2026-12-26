@@ -1,6 +1,6 @@
 # Sổ tay dì út
 
-Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.1). Toàn bộ trang nằm trong một file `index.html`, không cần build.
+Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.1). Giao diện và logic nằm trong `index.html`, nội dung game nằm trong các file JSON ở `data/`. Không cần build.
 
 ## Chức năng
 
@@ -15,9 +15,23 @@ Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.1). Toàn b�
 - Lưu mặt bằng kèm tiệm đã mở, tự dò tiệm gần (cùng đường hoặc cùng khu vực).
 - Lưu và đọc lại mọi thứ bằng `so-tay-di-ut.json`, trong một repo GitHub private hoặc trên máy.
 
+## Cấu trúc
+
+```
+index.html       giao diện, style, logic
+data/*.json      nội dung game
+tests/check.mjs  kiểm tra dữ liệu
+```
+
 ## Chạy
 
-Mở `index.html` bằng trình duyệt. Dữ liệu lưu trong `localStorage`, khóa `diut-1`, riêng cho từng trình duyệt và từng địa chỉ trang.
+Trang tải `data/*.json` khi mở nên phải chạy qua địa chỉ web (GitHub Pages hoặc máy chủ cục bộ), mở thẳng file `index.html` thì không được. Xem trước trên máy:
+
+```
+python3 -m http.server
+```
+
+rồi mở `http://localhost:8000`. Bản artifact cũng cần có thư mục `data/` đi kèm. Dữ liệu người dùng lưu trong `localStorage`, khóa `diut-1`, riêng cho từng trình duyệt và từng địa chỉ trang.
 
 ## File dữ liệu
 
@@ -37,25 +51,34 @@ Khi chạy dưới dạng artifact, lưu file cần capability `downloads`. File
 - File nằm ở `co-ngoi-di-ut-game-data/so-tay-di-ut.json`.
 - Trang từ chối lưu nếu repo đang public, và hỏi lại nếu trên GitHub có bản khác.
 - Khóa nằm trong `localStorage` của trình duyệt (khóa `diut-gh`), không vào code hay file dữ liệu. Mọi trang cùng địa chỉ `*.github.io` của bạn đều đọc được `localStorage` này.
-- Content Security Policy chỉ cho trang kết nối tới `api.github.com`.
+- Content Security Policy chỉ cho trang kết nối tới chính địa chỉ của trang (để tải `data/`) và `api.github.com`.
 - Không dùng được khi trang chạy dưới dạng artifact.
 
 Trang mở lần đầu không có sẵn mặt bằng hay số tiền nào.
 
-## Dữ liệu trong `index.html`
+## Sửa nội dung
 
-| Biến | Nội dung |
+Sửa file trong `data/` (JSON, UTF-8, không viết HTML), rồi chạy lệnh sau trước khi push:
+
+```
+node tests/check.mjs
+```
+
+Lệnh này báo lỗi cú pháp, thiếu trường, trùng tên và tên hoa, nhãn, món không khớp nhau.
+
+- `id` tiệm và `ma` nhãn được ghi trong dữ liệu người dùng đã lưu, **không bao giờ đổi**. Muốn đổi chữ hiển thị thì sửa `ten`.
+- `ten` của hoa, dịp và tông cũng được lưu. Đổi tên thì lựa chọn cũ trở về mặc định, mặt bằng đã lưu vẫn còn.
+- Trong `ghiChuNho`, `ghiChuM2`, `duoi18.ghiChu` và `luongKhach.cau`, chữ trong `{ }` như `{nho}` được thay bằng số.
+- Thêm tiệm mới thì chưa có hình ở mặt tiền (hình vẽ nằm trong `index.html`).
+
+| File | Nội dung |
 | --- | --- |
-| `TR` | Nhãn mặt bằng và từ khóa |
-| `SH` | 10 tiệm: vốn `c`, số ngày `d`, điểm hợp `w`, `g` = phỏng đoán |
-| `OCC` | Dịp, hoa nên dùng, hoa nên tránh |
-| `FI` | 48 loại hoa và lá: giá, độ bền, mùa |
-| `TONE`, `FILL` | 8 tông màu, hoa phụ và lá |
-| `GX` | Phần cẩm nang ghi thêm cho từng dịp, hiện thành mục riêng |
-| `TIPS` | Mẹo chung |
-| `MENU`, `FC` | Thực đơn cơm tấm và giá nhập mỗi phần, để tính lời |
-| `DISH`, `CKT` | Công thức nấu ăn: số phần, loại, nguyên liệu; mẹo nấu |
-| `FOOD`, `GEN` | Mẹo cho cơm tấm, xôi và phần dùng chung (có ghi nguồn) |
+| `data/tiem.json` | Nhãn mặt bằng; 10 tiệm: vốn, số ngày, điểm hợp, tiền dựng; ngưỡng diện tích và giá thuê |
+| `data/hoa.json` | Hoa: giá, độ bền, mùa; tông màu; hoa phụ và lá; dịp nên dùng, nên tránh, phần cẩm nang ghi thêm |
+| `data/com-tam.json` | Thực đơn, giá nhập mỗi phần, hướng dẫn và mẹo cơm tấm |
+| `data/xoi.json` | Mẹo tiệm xôi |
+| `data/nau-an.json` | Công thức, loại món, tên gọi khác của nguyên liệu, mẹo nấu |
+| `data/meo.json` | Mẹo chung (`meoChung` hiện cả ở tab Xôi), dòng ghi nguồn, phiên bản game của giá vốn |
 
 ## Nguồn và giới hạn
 

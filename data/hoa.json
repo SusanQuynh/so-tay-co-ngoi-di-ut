@@ -1,0 +1,229 @@
+{
+  "hoa": [
+    {"ten": "hồng đỏ", "gia": 6, "ngoai": 4, "tuMat": 8, "mua": 0},
+    {"ten": "hồng phấn", "gia": 6, "ngoai": 4, "tuMat": 8, "mua": 0},
+    {"ten": "cúc vàng", "gia": 4, "ngoai": 6, "tuMat": 12, "mua": 0},
+    {"ten": "cúc trắng", "gia": 4, "ngoai": 6, "tuMat": 12, "mua": 0},
+    {"ten": "huệ", "gia": 3, "ngoai": 3, "tuMat": 6, "mua": 0},
+    {"ten": "lay ơn", "gia": 6, "ngoai": 5, "tuMat": 10, "mua": 0},
+    {"ten": "vạn thọ", "gia": 2.5, "ngoai": 6, "tuMat": 12, "mua": 0},
+    {"ten": "hồng trắng", "gia": 7, "ngoai": 4, "tuMat": 8, "mua": 0},
+    {"ten": "hồng chùm", "gia": 5, "ngoai": 5, "tuMat": 10, "mua": 0},
+    {"ten": "cẩm chướng", "gia": 5, "ngoai": 5, "tuMat": 10, "mua": 0},
+    {"ten": "hướng dương", "gia": 12, "ngoai": 3, "tuMat": 6, "mua": 0},
+    {"ten": "đồng tiền", "gia": 3, "ngoai": 3, "tuMat": 6, "mua": 0},
+    {"ten": "lan dendro", "gia": 8, "ngoai": 7, "tuMat": 0, "mua": 0},
+    {"ten": "hồng vàng", "gia": 6, "ngoai": 4, "tuMat": 8, "mua": 0},
+    {"ten": "cát tường", "gia": 8, "ngoai": 6, "tuMat": 12, "mua": 0},
+    {"ten": "hồng môn", "gia": 14, "ngoai": 8, "tuMat": 0, "mua": 0},
+    {"ten": "mao lương", "gia": 9, "ngoai": 5, "tuMat": 10, "mua": 0},
+    {"ten": "cẩm tú cầu", "gia": 18, "ngoai": 4, "tuMat": 8, "mua": 0},
+    {"ten": "cúc ping pong", "gia": 5, "ngoai": 7, "tuMat": 14, "mua": 0},
+    {"ten": "tulip hồng", "gia": 22, "ngoai": 4, "tuMat": 8, "mua": 0},
+    {"ten": "tulip cam", "gia": 22, "ngoai": 4, "tuMat": 8, "mua": 0},
+    {"ten": "hồng xanh", "gia": 12, "ngoai": 4, "tuMat": 8, "mua": 0},
+    {"ten": "thiên điểu", "gia": 15, "ngoai": 10, "tuMat": 0, "mua": 0},
+    {"ten": "ly trắng", "gia": 20, "ngoai": 5, "tuMat": 10, "mua": 0},
+    {"ten": "ly hồng", "gia": 20, "ngoai": 5, "tuMat": 10, "mua": 0},
+    {"ten": "rum trắng", "gia": 12, "ngoai": 7, "tuMat": 14, "mua": 0},
+    {"ten": "lan hồ điệp", "gia": 45, "ngoai": 10, "tuMat": 0, "mua": 0},
+    {"ten": "phi yến tím", "gia": 9, "ngoai": 6, "tuMat": 12, "mua": 0},
+    {"ten": "phi yến hồng", "gia": 9, "ngoai": 6, "tuMat": 12, "mua": 0},
+    {"ten": "phi yến trắng", "gia": 9, "ngoai": 6, "tuMat": 12, "mua": 0},
+    {"ten": "sen", "gia": 8, "ngoai": 3, "tuMat": 0, "mua": [5, 8]},
+    {"ten": "đào", "gia": 25, "ngoai": 7, "tuMat": 14, "mua": "tet"},
+    {"ten": "mai vàng", "gia": 25, "ngoai": 6, "tuMat": 12, "mua": "tet"},
+    {"ten": "trạng nguyên", "gia": 15, "ngoai": 6, "tuMat": 0, "mua": [11, 2]},
+    {"ten": "liễu tuyết mai", "gia": 20, "ngoai": 12, "tuMat": 24, "mua": "tet"},
+    {"ten": "loa kèn", "gia": 9, "ngoai": 5, "tuMat": 10, "mua": [4, 4]},
+    {"ten": "đào đông", "gia": 80, "ngoai": 14, "tuMat": 28, "mua": "tet"},
+    {"ten": "thược dược", "gia": 6, "ngoai": 4, "tuMat": 8, "mua": [12, 3]},
+    {"ten": "mẫu đơn", "gia": 40, "ngoai": 4, "tuMat": 8, "mua": [3, 6]},
+    {"ten": "hoa baby", "gia": 2, "ngoai": 4, "tuMat": 8, "mua": 0},
+    {"ten": "cúc họa mi", "gia": 3, "ngoai": 3, "tuMat": 6, "mua": [10, 12]},
+    {"ten": "cỏ hạt", "gia": 2, "ngoai": 6, "tuMat": 12, "mua": 0},
+    {"ten": "lá bạc", "gia": 1.5, "ngoai": 7, "tuMat": 14, "mua": 0},
+    {"ten": "lá chanh", "gia": 1.5, "ngoai": 8, "tuMat": 16, "mua": 0},
+    {"ten": "thạch thảo", "gia": 3, "ngoai": 6, "tuMat": 12, "mua": [9, 11]},
+    {"ten": "sao tím", "gia": 2.5, "ngoai": 10, "tuMat": 20, "mua": 0},
+    {"ten": "lan vũ nữ", "gia": 4, "ngoai": 8, "tuMat": 0, "mua": 0},
+    {"ten": "anh túc", "gia": 5, "ngoai": 3, "tuMat": 6, "mua": 0}
+  ],
+  "tong": [
+    {"ten": "đỏ", "hoa": ["hồng đỏ", "lay ơn", "hồng môn", "trạng nguyên", "đào đông", "thược dược"]},
+    {"ten": "hồng", "hoa": ["hồng phấn", "hồng chùm", "cẩm chướng", "mao lương", "tulip hồng", "ly hồng", "phi yến hồng", "sen", "đào", "mẫu đơn"]},
+    {"ten": "cam", "hoa": ["vạn thọ", "đồng tiền", "tulip cam", "thiên điểu"]},
+    {"ten": "vàng", "hoa": ["cúc vàng", "hướng dương", "hồng vàng", "mai vàng", "lan vũ nữ"]},
+    {"ten": "tím", "hoa": ["lan dendro", "cát tường", "cẩm tú cầu", "lan hồ điệp", "phi yến tím", "thạch thảo", "sao tím"]},
+    {"ten": "trắng", "hoa": ["cúc trắng", "huệ", "hồng trắng", "ly trắng", "rum trắng", "phi yến trắng", "liễu tuyết mai", "loa kèn", "hoa baby", "cúc họa mi", "anh túc"]},
+    {"ten": "xanh lá", "hoa": ["cúc ping pong", "cỏ hạt", "lá bạc", "lá chanh"]},
+    {"ten": "xanh dương", "hoa": ["hồng xanh"]}
+  ],
+  "goiTong": {"xanh": ["xanh lá", "xanh dương"], "xanh bien": ["xanh dương"]},
+  "hoaLot": ["hoa baby", "cúc họa mi", "cỏ hạt", "lá bạc", "lá chanh", "thạch thảo", "sao tím", "lan vũ nữ", "anh túc"],
+  "la": ["lá bạc", "lá chanh", "cỏ hạt"],
+  "dip": [
+    {
+      "ten": "Bác sĩ",
+      "nen": ["lan hồ điệp", "hướng dương", "cẩm chướng", "hồng vàng", "cát tường"],
+      "tranh": ["cúc trắng", "huệ", "ly trắng", "rum trắng", "loa kèn"],
+      "camNangNen": ["hồng phấn", "hồng chùm", "cúc ping pong", "tulip hồng", "tulip cam", "ly hồng", "phi yến hồng"]
+    },
+    {
+      "ten": "Biếu Tết",
+      "nen": ["lan hồ điệp", "lan vũ nữ", "lan dendro", "đào đông", "liễu tuyết mai", "mai vàng", "đào", "hồng môn", "thiên điểu", "ly trắng"],
+      "tranh": ["cúc trắng", "huệ", "rum trắng", "loa kèn"],
+      "camNangNen": ["hồng đỏ", "cúc vàng", "lay ơn", "đồng tiền", "ly hồng", "trạng nguyên", "thược dược", "mẫu đơn"],
+      "camNangTranh": ["hồng trắng", "phi yến trắng"]
+    },
+    {
+      "ten": "Bảng lễ cưới",
+      "goiKhac": ["lễ cưới"],
+      "nen": ["hồng phấn", "hồng trắng", "hoa baby", "mẫu đơn", "lan hồ điệp", "cát tường", "cẩm tú cầu"],
+      "tranh": ["cúc trắng", "cúc vàng", "huệ", "vạn thọ", "lay ơn", "hồng vàng"]
+    },
+    {
+      "ten": "Cầu hôn",
+      "nen": ["hồng đỏ", "tulip hồng", "mẫu đơn", "hoa baby", "mao lương"],
+      "tranh": ["cúc trắng", "cúc vàng", "huệ", "vạn thọ", "lay ơn", "hồng vàng"],
+      "camNangNen": ["hồng phấn", "hồng trắng", "rum trắng"]
+    },
+    {
+      "ten": "Chia buồn",
+      "nen": ["cúc trắng", "ly trắng", "huệ", "hồng trắng", "lan hồ điệp", "rum trắng", "loa kèn", "cẩm chướng"],
+      "tranh": ["hồng đỏ", "hồng chùm", "đồng tiền", "hồng môn", "thiên điểu", "trạng nguyên", "đào", "mai vàng", "anh túc", "tulip cam"],
+      "camNangNen": ["phi yến trắng"],
+      "camNangTranh": ["hồng phấn", "lay ơn", "vạn thọ", "hướng dương", "hồng vàng", "tulip hồng", "hồng xanh", "ly hồng", "phi yến hồng", "đào đông", "thược dược", "mẫu đơn"]
+    },
+    {
+      "ten": "Chưng Tết",
+      "nen": ["đào", "mai vàng", "đào đông", "liễu tuyết mai", "cúc vàng", "vạn thọ", "lay ơn", "đồng tiền", "thược dược", "lan hồ điệp", "hồng môn", "cát tường"],
+      "tranh": ["cúc trắng", "ly trắng", "rum trắng", "loa kèn"]
+    },
+    {
+      "ten": "Đám cưới",
+      "goiKhac": ["cưới", "cô dâu"],
+      "nen": ["hồng trắng", "hồng phấn", "hồng đỏ", "tulip hồng", "rum trắng", "cẩm tú cầu", "cát tường", "sen", "lan hồ điệp", "lan vũ nữ", "mẫu đơn", "hoa baby", "hướng dương", "phi yến trắng", "mao lương"],
+      "tranh": ["cúc trắng", "cúc vàng", "huệ", "vạn thọ", "lay ơn", "hồng vàng"],
+      "camNangNen": ["hồng chùm", "ly trắng", "ly hồng", "phi yến tím", "phi yến hồng", "loa kèn"]
+    },
+    {
+      "ten": "Giáng sinh",
+      "goiKhac": ["noel"],
+      "nen": ["trạng nguyên", "hồng đỏ", "ly trắng", "cẩm tú cầu", "thạch thảo", "cỏ hạt"],
+      "tranh": ["cúc trắng", "huệ", "vạn thọ", "sen"],
+      "camNangNen": ["hồng trắng", "hồng môn", "cúc ping pong", "tulip hồng", "hồng xanh"]
+    },
+    {
+      "ten": "Giáo viên",
+      "goiKhac": ["cô giáo", "20/11"],
+      "nen": ["hướng dương", "cẩm chướng", "hồng phấn", "hồng vàng", "lan hồ điệp", "ly hồng", "tulip hồng", "đồng tiền", "hồng đỏ"],
+      "tranh": ["cúc trắng", "huệ", "ly trắng", "rum trắng", "loa kèn"],
+      "camNangNen": ["hồng chùm", "cát tường", "cúc ping pong", "phi yến tím", "phi yến hồng", "sen"]
+    },
+    {
+      "ten": "Hẹn hò, buổi hẹn đầu",
+      "goiKhac": ["hẹn hò"],
+      "nen": ["tulip hồng", "hồng phấn", "hồng chùm", "hướng dương", "cúc họa mi", "cúc ping pong", "cát tường", "mao lương", "hoa baby", "phi yến hồng", "sao tím"],
+      "tranh": ["cúc trắng", "cúc vàng", "huệ", "vạn thọ", "lay ơn", "rum trắng", "loa kèn"],
+      "camNangNen": ["tulip cam", "hồng xanh", "phi yến tím"]
+    },
+    {
+      "ten": "Khai trương",
+      "goiKhac": ["mở hàng"],
+      "nen": ["lan hồ điệp", "lan dendro", "hướng dương", "đồng tiền", "hồng đỏ", "ly hồng", "hồng môn", "thiên điểu", "lay ơn", "thược dược", "ly trắng"],
+      "tranh": ["cúc trắng", "huệ", "rum trắng", "loa kèn", "hồng trắng"],
+      "camNangNen": ["cúc vàng", "hồng vàng"],
+      "camNangTranh": ["phi yến trắng"]
+    },
+    {
+      "ten": "Mẹ",
+      "nen": ["cẩm chướng", "lan hồ điệp", "mẫu đơn", "hồng phấn", "tulip hồng", "cát tường", "loa kèn"],
+      "tranh": ["cúc trắng", "huệ", "rum trắng"],
+      "camNangNen": ["hồng chùm", "hồng vàng", "mao lương", "ly trắng", "ly hồng", "phi yến tím", "phi yến hồng", "sen"]
+    },
+    {
+      "ten": "Mùng 1",
+      "goiKhac": ["mồng 1", "mùng một"],
+      "nen": ["cúc vàng", "huệ", "sen", "lay ơn", "đồng tiền", "vạn thọ"],
+      "tranh": ["hồng đỏ", "hồng phấn", "hồng xanh", "hồng chùm", "anh túc", "cỏ hạt", "thạch thảo"],
+      "camNangNen": ["cúc trắng", "lan dendro", "hồng môn", "ly trắng", "loa kèn"]
+    },
+    {
+      "ten": "Nằm viện",
+      "goiKhac": ["thăm bệnh", "bệnh nhân", "người bệnh"],
+      "nen": ["hướng dương", "cúc họa mi", "cúc ping pong", "cẩm chướng", "hồng vàng", "đồng tiền", "tulip cam"],
+      "tranh": ["cúc trắng", "huệ", "ly trắng", "rum trắng", "loa kèn", "hồng trắng", "anh túc"],
+      "camNangTranh": ["phi yến trắng"]
+    },
+    {
+      "ten": "Rằm",
+      "nen": ["cúc vàng", "huệ", "sen", "lay ơn", "đồng tiền", "vạn thọ"],
+      "tranh": ["hồng đỏ", "hồng phấn", "hồng xanh", "hồng chùm", "anh túc", "cỏ hạt", "thạch thảo"],
+      "camNangNen": ["cúc trắng", "lan dendro", "hồng môn", "ly trắng", "loa kèn"]
+    },
+    {
+      "ten": "Sinh nhật",
+      "nen": ["hồng đỏ", "hồng phấn", "hồng vàng", "hồng xanh", "hồng chùm", "hướng dương", "tulip hồng", "tulip cam", "cẩm tú cầu", "đồng tiền", "mao lương", "hoa baby", "cúc ping pong", "phi yến tím", "anh túc", "thạch thảo", "sao tím"],
+      "tranh": ["cúc trắng", "huệ", "rum trắng", "loa kèn", "vạn thọ"],
+      "camNangNen": ["cẩm chướng", "cát tường", "thiên điểu", "ly trắng", "ly hồng", "phi yến hồng", "mẫu đơn"]
+    },
+    {
+      "ten": "Sự kiện ở trường",
+      "goiKhac": ["sự kiện trường"],
+      "nen": ["hướng dương", "lan hồ điệp", "đồng tiền", "hồng vàng", "cẩm tú cầu", "cúc ping pong"],
+      "tranh": ["cúc trắng", "huệ", "rum trắng", "loa kèn"],
+      "camNangNen": ["hồng đỏ", "hồng phấn", "cúc vàng", "lay ơn", "hồng chùm", "cẩm chướng", "cát tường", "tulip hồng", "tulip cam", "thiên điểu", "ly trắng", "ly hồng", "phi yến tím", "phi yến hồng"]
+    },
+    {
+      "ten": "Thầy cô",
+      "nen": ["hướng dương", "lan hồ điệp", "lan vũ nữ", "hồng vàng", "hồng phấn", "cẩm tú cầu", "cẩm chướng", "ly hồng", "hồng đỏ"],
+      "tranh": ["cúc trắng", "huệ", "ly trắng", "rum trắng", "loa kèn"],
+      "camNangNen": ["hồng chùm", "cát tường", "cúc ping pong", "tulip hồng", "phi yến tím", "phi yến hồng", "sen"]
+    },
+    {
+      "ten": "Tỏ tình, kỷ niệm",
+      "goiKhac": ["tỏ tình", "kỷ niệm", "valentine"],
+      "nen": ["hồng đỏ", "hồng phấn", "hồng trắng", "hồng xanh", "tulip hồng", "tulip cam", "hướng dương", "hoa baby", "mao lương", "anh túc", "phi yến tím"],
+      "tranh": ["cúc trắng", "cúc vàng", "huệ", "vạn thọ", "lay ơn", "hồng vàng"],
+      "camNangNen": ["hồng chùm", "cát tường", "phi yến hồng", "mẫu đơn"]
+    },
+    {
+      "ten": "Tốt nghiệp",
+      "nen": ["hướng dương", "hồng vàng", "cẩm tú cầu", "tulip cam", "hoa baby", "cúc họa mi", "thiên điểu", "cỏ hạt"],
+      "tranh": ["cúc trắng", "huệ", "ly trắng", "rum trắng", "loa kèn"],
+      "camNangNen": ["đồng tiền", "cát tường", "cúc ping pong", "hồng xanh", "phi yến tím"]
+    },
+    {
+      "ten": "Trang trí Noel",
+      "nen": ["trạng nguyên", "hồng đỏ", "ly trắng", "lan hồ điệp", "cỏ hạt", "thạch thảo"],
+      "tranh": ["cúc trắng", "huệ", "vạn thọ", "sen"],
+      "camNangNen": ["hồng trắng", "cẩm chướng", "hồng môn", "cúc ping pong", "tulip hồng", "rum trắng", "phi yến trắng", "mẫu đơn"]
+    },
+    {
+      "ten": "Viếng",
+      "goiKhac": ["đám tang", "đám ma", "tang"],
+      "nen": ["cúc trắng", "lan hồ điệp", "huệ", "ly trắng", "sen", "hồng trắng", "rum trắng", "loa kèn", "lay ơn", "phi yến trắng"],
+      "tranh": ["hồng đỏ", "hồng chùm", "đồng tiền", "hồng môn", "thiên điểu", "trạng nguyên", "đào", "mai vàng", "anh túc", "tulip cam"],
+      "camNangNen": ["cúc vàng", "vạn thọ"]
+    },
+    {
+      "ten": "Vợ",
+      "nen": ["hồng đỏ", "hồng phấn", "hồng xanh", "tulip hồng", "mẫu đơn", "mao lương", "phi yến hồng", "hồng vàng"],
+      "tranh": ["cúc trắng", "cúc vàng", "huệ", "vạn thọ", "lay ơn"],
+      "camNangNen": ["hồng chùm", "cẩm chướng", "cát tường", "ly trắng", "ly hồng", "phi yến tím", "sen", "loa kèn"]
+    },
+    {"ten": "Vu lan (mừng mẹ)", "goiKhac": ["vu lan", "mừng mẹ"], "lanAt": ["Mẹ"], "nen": ["hồng đỏ", "hồng phấn", "cẩm chướng"], "tranh": ["hồng trắng", "cúc trắng", "huệ"]},
+    {"ten": "Vu lan (nhớ mẹ)", "goiKhac": ["vu lan", "nhớ mẹ"], "lanAt": ["Mẹ"], "nen": ["hồng trắng", "cúc trắng", "sen", "huệ"], "tranh": ["hồng đỏ", "hồng phấn", "đồng tiền", "hồng môn"]},
+    {
+      "ten": "Xin lỗi, làm lành",
+      "goiKhac": ["xin lỗi", "làm lành"],
+      "nen": ["hồng trắng", "tulip hồng", "cẩm tú cầu", "hoa baby", "cúc họa mi", "cát tường", "phi yến trắng", "hồng vàng"],
+      "tranh": ["cúc trắng", "huệ", "vạn thọ", "anh túc"],
+      "camNangNen": ["hồng phấn", "hồng chùm", "rum trắng", "phi yến hồng"],
+      "camNangTranh": ["cúc vàng"]
+    }
+  ],
+  "choTet": "ở chợ Tết, từ rằm tháng Chạp đến rằm tháng Giêng âm lịch",
+  "ghiChuMua": "Tháng dương lịch trong game. Hoa không có ở đây thì bán quanh năm."
+}

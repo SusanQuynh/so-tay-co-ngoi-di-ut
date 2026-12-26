@@ -1,0 +1,320 @@
+{
+  "goiMo": "mẹo cơm tấm",
+  "giaPhan": {"com": 1.8, "suon": 13, "bi": 2.5, "cha": 3.5, "op": 3.3, "xx": 7},
+  "thucDon": [
+    {"ten": "Cơm sườn", "gia": 35, "gom": ["suon"]},
+    {"ten": "Sườn bì chả", "gia": 47, "gom": ["suon", "bi", "cha"]},
+    {"ten": "Sườn ốp la", "gia": 41, "gom": ["suon", "op"]},
+    {"ten": "Đặc biệt", "gia": 53, "gom": ["suon", "bi", "cha", "op"]},
+    {"ten": "Sườn bì", "gia": 40, "gom": ["suon", "bi"]},
+    {"ten": "Bì chả", "gia": 37, "gom": ["bi", "cha"]},
+    {"ten": "Hai sườn", "gia": 53, "gom": ["suon", "suon"]},
+    {"ten": "Cơm xá xíu", "gia": 38, "gom": ["xx"]},
+    {"ten": "Sườn xá xíu", "gia": 48, "gom": ["suon", "xx"]}
+  ],
+  "nhom": [
+    {
+      "ten": "Bếp tối: ướp sườn, chả, bì",
+      "meo": [
+        {
+          "ten": "Bếp tối mở khi nào",
+          "noiDung": "Từ 22 giờ tới 4 giờ sáng, nút Bếp tối ở thẻ tiệm, tab Buổi tối. Có ba việc làm tay: ướp sườn, hấp chả, làm bì, mỗi việc một mẻ. Tối không vào bếp thì sáng không có đồ tự làm.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["bếp tối", "chuẩn bị", "làm trước", "món"]
+        },
+        {
+          "ten": "Ướp sườn",
+          "noiDung": "Tối đa 30 miếng. Kéo khay sườn tươi vào thau, kéo ngón qua lại để dần vừa tay, đừng để rách. Giữ tay vào bát, chai để nêm sả, hành tỏi, đường, nước mắm, mật ong, dầu. Chạm thịt để nếm, xoa bóp cho thấm đều rồi bọc màng. Phải ngấm 4 tiếng nên đừng ướp sát sáng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["ướp", "gia vị", "cách làm", "món"]
+        },
+        {
+          "ten": "Hấp chả",
+          "noiDung": "Một khuôn 10 miếng: 0,4 kg thịt xay, 3 trứng trộn bún tàu, nấm mèo, nước mắm, thêm 1 lòng đỏ quết mặt. Khuấy đều, đổ khuôn, vuốt phẳng, hấp chừng 25 phút. Xiên que thấy nước hồng nhạt thì quết lòng đỏ, quết sớm bị chìm. Nước trong, chả co tách khuôn là chín. Nhấc lúc còn sống là bỏ cả khuôn.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["hấp chả", "chả trứng", "bì chả", "cách làm", "món"]
+        },
+        {
+          "ten": "Làm bì",
+          "noiDung": "Một mẻ 20 phần: 0,5 kg da heo, 0,25 kg thịt nạc luộc sẵn. Vuốt dọc để thái sợi mảnh, đều, rắc thính vừa tay rồi đảo đều.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["làm bì", "da heo", "bì chả", "cách làm", "món"]
+        },
+        {
+          "ten": "Pha nước mắm",
+          "noiDung": "Chạm chai nước mắm ở kệ là xong một thố 40 chén, mất 10 phút. Đồ pha có sẵn, không phải nhập.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nước mắm", "cách làm", "món"]
+        },
+        {
+          "ten": "Tự làm có rẻ hơn không",
+          "noiDung": "Không. Chả tự làm chừng 5,6k một miếng, mua sẵn 3,5k. Bì tự làm chừng 3,1k một phần, mua sẵn 2,5k. Đổi lại đĩa mới lên được 5 sao và khách sành ăn không chê.",
+          "nguon": "Tính từ giá nhập và tiền ga trong game",
+          "tuKhoa": ["tự làm", "rẻ hơn"]
+        },
+        {
+          "ten": "Làm thêm giữa giờ bán",
+          "noiDung": "Chọn Làm việc khác rồi Vào bếp, chỉ dùng nguyên liệu có trong kho. Chả và bì chừng 35 phút, nước mắm 10 phút, sườn ướp phải chờ 4 tiếng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["giữa giờ", "làm thêm"]
+        },
+        {
+          "ten": "Để qua ngày mất điểm",
+          "noiDung": "Mỗi ngày: bì mất 10, sườn ướp 6, chả 5, nước mắm 3. Làm vừa đủ bán hôm sau, nhất là bì.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["qua ngày", "để lâu", "mất điểm"]
+        },
+        {"ten": "Mẻ làm dở", "noiDung": "Bấm Bỏ mẻ này ở phiếu chấm, hoặc nút kho góc phải rồi chạm dấu X. Nguyên liệu đã dùng thì mất.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["bỏ mẻ", "làm dở"]}
+      ]
+    },
+    {
+      "ten": "Nướng sườn, ốp la, xếp đĩa",
+      "meo": [
+        {
+          "ten": "Vỉ than",
+          "noiDung": "Giữa vỉ nóng nhất, hai đầu nguội hơn. Đầu trái không có than: để sườn chín ở đó giữ ấm, không cháy thêm nhưng khô dần.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nướng", "vỉ", "than", "sườn cháy"]
+        },
+        {
+          "ten": "Lúc nào lật",
+          "noiDung": "Nhìn khói: trắng là đang vàng, xám là sắp cháy. Lửa vừa, lật một lần khoảng giữa chừng là hai mặt vàng đều.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nướng", "lật", "khói", "sườn cháy"]
+        },
+        {
+          "ten": "Ấn thử độ chín",
+          "noiDung": "Giữ ngón trên miếng: mềm nhũn là sống, đàn hồi là sắp chín, chắc tay là chín, cứng là khô.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nướng", "chín", "ấn thử"]
+        },
+        {
+          "ten": "Lửa bùng",
+          "noiDung": "Mỡ nhỏ xuống than làm bùng lửa, cháy mặt dưới. Thấy bùng thì kéo miếng ra chỗ khác. Không cần quạt than.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nướng", "lửa bùng", "sườn cháy"]
+        },
+        {"ten": "Ốp la", "noiDung": "Lòng trắng đông, lòng đỏ còn chảy là đẹp. Để lâu thì cạnh cháy, lòng đỏ chín.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["ốp la", "trứng"]},
+        {
+          "ten": "Xếp đĩa",
+          "noiDung": "Ăn tại chỗ lấy Đĩa, mang về lấy Hộp xốp. Đĩa nào cũng có đồ chua, dưa leo cà chua, nước mắm. Có sườn thì rưới mỡ hành, trừ khách dặn không hành. Kéo đĩa lên khách để giao.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["xếp đĩa", "mỡ hành", "đồ chua"]
+        }
+      ]
+    },
+    {
+      "ten": "Cách được 5 sao",
+      "meo": [
+        {"ten": "Thang điểm", "noiDung": "Từ 88 điểm là 5 sao, 72 là 4 sao, 53 là 3 sao.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["sao", "điểm"]},
+        {
+          "ten": "Muốn 5 sao",
+          "noiDung": "Phải tự nướng và dùng đồ tự làm từ 70 điểm trở lên. Sườn, bì, chả, xá xíu nhập sẵn thì tối đa 4 sao. Người bán nướng cũng tối đa 4 sao.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["sao", "điểm"]
+        },
+        {
+          "ten": "Cộng và trừ",
+          "noiDung": "Nước mắm tự pha: cộng 3. Làm trái lời khách dặn: trừ 12. Cũng bị trừ khi thiếu món, quên nước mắm hay đồ chua, mang về mà bỏ đĩa, để khách chờ lâu. Sườn sống hoặc cháy đen bị trừ nặng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["sao", "điểm", "trừ điểm"]
+        },
+        {
+          "ten": "Khách sành ăn",
+          "noiDung": "Cô Ba bán hàng ăn và dân văn phòng hay nhận ra đồ mua sẵn rồi trừ điểm. Đồ tự làm ngon thì không bị chê.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["sành ăn", "khách"]
+        }
+      ]
+    },
+    {
+      "ten": "Khách và giờ bán",
+      "meo": [
+        {
+          "ten": "Giờ bán",
+          "noiDung": "6 giờ tới 21 giờ. Đông nhất là giờ cơm trưa và cơm tối, buổi sáng lai rai, đầu chiều vắng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["giờ bán", "mở cửa", "đông khách", "mấy giờ"]
+        },
+        {
+          "ten": "Ai gọi gì",
+          "noiDung": "Chú xe ôm, anh giao hàng: hai sườn, thêm cơm. Dân văn phòng: đặc biệt. Ông cụ, bà Tư: bì chả, không hành.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["khách", "gọi món"]
+        },
+        {
+          "ten": "Ai thích gì",
+          "noiDung": "Chú xe ôm, anh tập gym: sườn xém. Ông cụ, bà Tư: sườn mềm, lòng đỏ chín. Chị văn phòng, cô giáo soi kỹ và chờ ít; ông cụ, bà Tư dễ tính, chờ lâu.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["khách", "dặn"]
+        },
+        {
+          "ten": "Đơn hộp cơm trưa",
+          "noiDung": "Từ ngày 5, người văn phòng gần đó đặt vài hộp, shipper lấy sau một hai hôm, giữ tối đa 3 đơn. Thiếu cơm, sườn, hộp xốp hoặc để chờ quá lâu thì hỏng đơn, mất sao.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["đơn", "hộp cơm", "shipper"]
+        },
+        {
+          "ten": "Sốp pi Phút",
+          "noiDung": "Mở gian tối nay thì sáng mai có đơn, đông giờ trưa và chiều tối. Tiền về qua app, sàn ăn một phần.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["đơn", "sốp pi", "app"]
+        },
+        {"ten": "Hai buổi đầu khai trương", "noiDung": "Hàng xóm ghé mừng, chịu chờ lâu và không chê đắt.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["khai trương"]},
+        {"ten": "Khách ngồi ăn", "noiDung": "Chạm khách, chọn Mời vào khi còn ghế. Hết ghế thì khách đổi sang mang về hoặc đi.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["bàn ghế", "ngồi ăn"]}
+      ]
+    },
+    {
+      "ten": "Giá bán và thực đơn",
+      "meo": [
+        {
+          "ten": "Tăng giá bao nhiêu",
+          "noiDung": "Khách xem cả đơn đắt thêm bao nhiêu so với giá chợ. Thành phố lớn: thêm tới 8k vẫn như thường, thêm 40k không ai mua. Đô thị: 6k và 30k. Tỉnh: 4k và 20k. Tiệm nhiều sao thì khách chịu đắt hơn.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["giá bán", "tăng giá", "bán đắt", "giá món"]
+        },
+        {
+          "ten": "Giảm giá",
+          "noiDung": "Rẻ hơn giá chợ thì thêm tới 25% khách, tính theo giá trung bình các món đang bán.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["giá bán", "giảm giá", "bán rẻ", "giá món"]
+        },
+        {
+          "ten": "Đổi thực đơn",
+          "noiDung": "Nút Thực đơn ở tab Buổi tối, có tác dụng từ sáng mai. Giá từ 50% tới 200% giá chợ. Bỏ một món thì khoảng nửa số khách gọi món đó sẽ đi.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["thực đơn", "menu", "bỏ món"]
+        },
+        {"ten": "Xá xíu", "noiDung": "Phải bật ở Thực đơn mới bán. Xá xíu nhập theo khay nên đĩa tối đa 4 sao.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["xá xíu"]}
+      ]
+    },
+    {
+      "ten": "Nhập hàng",
+      "meo": [
+        {
+          "ten": "Nhập lúc nào",
+          "noiDung": "Buổi tối ở thẻ tiệm, trả tiền ngay, sáng mai giao. Riêng sườn tươi, thịt xay, da heo, thịt nạc đặt tối nay là dùng được ngay trong bếp tối.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nhập hàng", "nguyên liệu"]
+        },
+        {
+          "ten": "Hàng dùng ngay",
+          "noiDung": "Sườn ướp sẵn 65k khay 5 miếng, bì 25k khay 10 phần, xá xíu 35k khay 5 phần: để 2 ngày. Chả trứng 35k khay 10 miếng: 3 ngày.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nhập hàng", "giá nhập", "hạn"]
+        },
+        {
+          "ten": "Nguyên liệu tự làm",
+          "noiDung": "Thịt xay 100k/kg, da heo 60k/kg, thịt nạc 110k/kg: để 2 ngày. Trứng gà 30k vỉ 10 quả: 10 ngày. Gạo tấm 18k/kg: 30 ngày. Ngày giao tính là một ngày, quá hạn là bỏ.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nguyên liệu", "giá nhập", "hạn", "gạo"]
+        },
+        {
+          "ten": "Nồi cơm",
+          "noiDung": "Bắt buộc, mỗi tiệm một nồi, mua ở TTTM, gian Kinh doanh. Nồi thường 1 triệu, nấu 5 kg một lần. Nồi cỡ đại 3 triệu, 12 kg, cơm ngon hơn nên khách chấm cao hơn. Đổi nồi thì được thu lại nửa giá.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nồi cơm", "nấu cơm", "gạo"]
+        },
+        {
+          "ten": "Điện, ga",
+          "noiDung": "Nồi thường 6k một lần cắm, ủ ấm 4k mỗi ngày; nồi cỡ đại 9k và 5k. Ga: hấp chả hoặc luộc bì 4k một mẻ, ốp la 300 đồng một quả.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["tiền điện", "tiền ga"]
+        },
+        {
+          "ten": "Trợ lý nhập hộ",
+          "noiDung": "Bật Tự nhập hàng rồi chọn chip tiệm cơm tấm. Người Kỹ tính nhập vừa đủ, người Xông xáo nhập rộng tay, người non tay dễ dư hàng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["trợ lý", "nhập hàng"]
+        }
+      ]
+    },
+    {
+      "ten": "Người bán",
+      "meo": [
+        {
+          "ten": "Số người",
+          "noiDung": "Tuyển tối đa 4. Người bán chỉ chuyển qua lại giữa các tiệm cơm tấm, có tác dụng từ sáng mai.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nhân viên", "thuê người", "người bán"]
+        },
+        {
+          "ten": "Khi bạn vắng",
+          "noiDung": "Người bán tự nướng, 3,5 phút một đĩa, tối đa 4 sao, có khi kém một sao. Hết cơm hoặc hết hộp thì khách về, nhưng không chấm sao.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nhân viên", "người bán", "vắng"]
+        },
+        {
+          "ten": "Khi bạn đứng xe",
+          "noiDung": "Người bán nhận khách chờ lâu mà bạn chưa nhận. Chạm khách, chọn Để tôi làm để tự phục vụ khách đó.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nhân viên", "người bán", "đứng xe"]
+        },
+        {"ten": "Ăn trưa", "noiDung": "Từ 14 giờ. Hôm cả tiệm ăn cơm nhà mà bạn đứng xe 14–15 giờ thì bạn cũng được một đĩa, khỏi tiền ăn trưa.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["ăn trưa"]}
+      ]
+    },
+    {
+      "ten": "Nội thất",
+      "meo": [
+        {"ten": "Tiệm đẹp", "noiDung": "5 triệu + 150k/m². Khách ghé thêm 3%, người khá giả nhất chịu đắt thêm gấp 1,4.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["nội thất", "nâng cấp", "trang trí"]},
+        {
+          "ten": "Nhà hàng",
+          "noiDung": "Thêm 12 triệu + 350k/m² sau bước Tiệm đẹp. Khách ghé thêm 6%, người khá giả nhất chịu đắt thêm gấp 1,9.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nội thất", "nâng cấp", "trang trí"]
+        },
+        {
+          "ten": "Lưu ý",
+          "noiDung": "Không hạ cấp, không chở đi được. Trả mặt bằng thì chỉ lấy lại nửa tiền nâng. Khách bình dân vẫn chê đắt như cũ.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nội thất", "nâng cấp", "trang trí"]
+        }
+      ]
+    },
+    {
+      "ten": "Mở, đổi, trả mặt bằng",
+      "meo": [
+        {
+          "ten": "Tiền dựng",
+          "noiDung": "8 triệu + 100k/m², chưa gồm nồi cơm. Thợ làm 2 ngày, thêm một ngày mỗi 25 m². Làm gấp tốn gấp rưỡi, còn nửa số ngày. Những ngày thợ làm được miễn tiền thuê.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["vốn", "tiền dựng", "mở quán"]
+        },
+        {"ten": "Lúc nhận tiệm", "noiDung": "Có đĩa sứ, 50 hộp xốp. Chưa có nồi cơm, gạo, sườn, bàn ghế.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["mở quán", "nhận tiệm"]},
+        {"ten": "Đổi xôi và cơm tấm", "noiDung": "Phải dựng lại từ đầu, sổ tiệm cũ đóng.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["đổi tiệm", "dựng lại", "dời"]},
+        {
+          "ten": "Trả mặt bằng",
+          "noiDung": "Đồ ăn giữ 14 ngày chờ tiệm cơm tấm khác nhận, quá hạn thì mất; thanh lý được nửa giá vốn. Hộp xốp, bàn ghế chuyển sang tiệm xôi hoặc cơm tấm đều được.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["trả mặt bằng", "dời"]
+        },
+        {"ten": "Hai tiệm cùng khu", "noiDung": "Hai tiệm cơm tấm cùng khu chia khách nhiều. Cơm tấm và xôi cùng khu chỉ chia ít.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["cùng khu", "chia khách"]}
+      ]
+    }
+  ],
+  "meo": [
+    {
+      "ten": "Tối: vào bếp",
+      "noiDung": "Từ 22 giờ, càng sớm càng tốt. Ướp sườn trước vì phải ngấm 4 tiếng, rồi hấp chả, làm bì, pha một thố nước mắm. Đặt gạo và trứng cho ngày mai.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": []
+    },
+    {
+      "ten": "Trưa và tối: tự đứng xe",
+      "noiDung": "Đây là lúc đông nhất, và chỉ bạn tự nướng mới lên được 5 sao. Đầu chiều vắng thì giao người bán.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": []
+    },
+    {"ten": "Tăng giá trong mức khách không để ý", "noiDung": "Thêm tối đa 8k ở thành phố lớn, 6k ở đô thị, 4k ở tỉnh cho cả đơn.", "nguon": "Rút ra từ hướng dẫn trong game", "tuKhoa": []},
+    {"ten": "Đừng để hết cơm, hết hộp xốp", "noiDung": "Thiếu một trong hai là khách bỏ về và hỏng đơn hộp cơm trưa.", "nguon": "Rút ra từ hướng dẫn trong game", "tuKhoa": []},
+    {
+      "ten": "Khoan nâng nội thất",
+      "noiDung": "Chỗ 18 m² lên Tiệm đẹp tốn 7,7 triệu mà khách chỉ thêm 3%, bù lại có thêm người khá giả. Để sau khi quán đã đông.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": []
+    }
+  ],
+  "ghiChuLoi": "Bán đúng giá chợ, dùng hàng nhập sẵn, một vá cơm mỗi đĩa. Chưa trừ than, đồ kèm, hộp, điện, lương và tiền thuê.",
+  "ghiChuHuongDan": "Tóm tắt từ mục Tiệm cơm tấm trong game. Bấm từng phần để mở.",
+  "dauTraLoiLoi": "Lời mỗi đĩa, chưa trừ than, lương, tiền thuê:"
+}

@@ -1,0 +1,39 @@
+{
+  "goiMo": "mẹo xôi",
+  "ghiChu": "Chưa có nguồn nào ghi giá món hay lời lỗ của xôi. Xem dòng nhỏ dưới mỗi mẹo để biết lấy từ đâu.",
+  "meo": [
+    {
+      "ten": "Tối hôm trước",
+      "noiDung": "Vào bếp làm nhân: thịt kho, gà xé, xá xíu, đỗ xanh, hành phi.",
+      "nguon": "Trang chính thức",
+      "tuKhoa": ["cách làm", "làm nhân", "nấu nhân", "nhân xôi", "buổi tối", "tối hôm trước"]
+    },
+    {"ten": "Sáng sớm", "noiDung": "Đồ xôi rồi bán ngay cho người đi làm, đi học. Khách gọi gì thì xới gói đó.", "nguon": "Trang chính thức", "tuKhoa": ["cách làm", "đồ xôi", "buổi sáng", "sáng sớm"]},
+    {"ten": "Từ xe đẩy lên tiệm", "noiDung": "Có thể bán bằng xe đẩy trước, đủ vốn thì dọn vào tiệm có bàn ghế.", "nguon": "Trang chính thức", "tuKhoa": ["xe đẩy"]},
+    {
+      "ten": "Mở cửa sớm",
+      "noiDung": "Khách chính là người đi làm, đi học nên buổi sáng có thể là lúc đông nhất. Làm nhân xong thì ngủ sớm để kịp dậy.",
+      "nguon": "Phỏng đoán",
+      "tuKhoa": ["mở cửa", "giờ bán", "đông khách"]
+    },
+    {
+      "ten": "Chia nhân theo sức bán",
+      "noiDung": "Nhân phải làm từ tối nên khó thêm giữa buổi. Ghi loại nào hết trước, tối sau làm loại đó nhiều hơn.",
+      "nguon": "Phỏng đoán",
+      "tuKhoa": ["làm nhân", "nấu nhân", "nhân xôi", "hết hàng"]
+    },
+    {
+      "ten": "Vốn và thợ",
+      "noiDung": "Dựng tiệm 8 triệu + 100k/m². Thợ làm 2 ngày, thêm một ngày mỗi 25 m², được miễn tiền thuê những ngày đó.",
+      "nguon": "Hướng dẫn trong game, mục cơm tấm",
+      "tuKhoa": ["vốn", "tiền dựng"]
+    },
+    {"ten": "Đông hơn cơm tấm", "noiDung": "Xôi đông khách hơn cơm tấm nhưng mỗi phần rẻ hơn.", "nguon": "Hướng dẫn trong game, mục cơm tấm", "tuKhoa": ["đông khách"]},
+    {
+      "ten": "Tăng giá bao nhiêu",
+      "noiDung": "Cơm tấm chịu đắt gấp đôi xôi, nên với xôi: thành phố lớn thêm tới 4k, đô thị 3k, tỉnh 2k thì khách vẫn như thường.",
+      "nguon": "Suy ra từ mục cơm tấm trong game",
+      "tuKhoa": ["giá bán", "tăng giá"]
+    }
+  ]
+}
