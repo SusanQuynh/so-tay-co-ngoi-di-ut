@@ -12,7 +12,7 @@
     {"ma": "bo", "ten": "Phố đi bộ", "tuKhoa": ["đi bộ", "phố đi bộ"]},
     {"ma": "oto", "ten": "Có chỗ đậu ô tô", "tuKhoa": ["đậu xe", "ô tô", "đậu ô tô"]},
     {"ma": "hem", "ten": "Trong hẻm", "tuKhoa": ["hẻm"]},
-    {"ma": "okst", "ten": "Siêu thị không gạch", "tuKhoa": ["siêu thị không bị gạch", "siêu thị không gạch", "không bị gạch"]},
+    {"ma": "okst", "ten": "Siêu thị", "tuKhoa": ["siêu thị không bị gạch", "siêu thị không gạch", "không bị gạch"]},
     {"ma": "nost", "ten": "Siêu thị bị gạch", "tuKhoa": ["siêu thị bị gạch"]}
   ],
   "tiem": [
