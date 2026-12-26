@@ -1,12 +1,12 @@
 # Sổ tay dì út
 
-Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.2.9). Toàn bộ trang nằm trong một file `index.html`, không cần build.
+Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.0). Toàn bộ trang nằm trong một file `index.html`, không cần build.
 
 ## Chức năng
 
 - Hỏi theo từ khóa, có dấu hoặc không dấu.
 - Xếp hạng 10 tiệm theo đặc điểm mặt bằng, kèm kết luận nên hay không nên thuê.
-- Tra hoa theo 26 dịp.
+- Tra hoa theo 26 dịp, kèm mùa bán, giá nhập và số ngày để được. Chọn tháng trong game để biết hoa nào hết mùa.
 - Mẹo và vốn mở tiệm (sửa được giá).
 - Lưu mặt bằng kèm tiệm đã mở, tự dò tiệm gần (cùng đường hoặc cùng khu vực).
 - Lưu và đọc lại mọi thứ bằng `so-tay-di-ut.json`, trong một repo GitHub private hoặc trên máy.
@@ -45,11 +45,14 @@ Trang mở lần đầu không có sẵn mặt bằng hay số tiền nào.
 | `TR` | Nhãn mặt bằng và từ khóa |
 | `SH` | 10 tiệm: vốn `c`, số ngày `d`, điểm hợp `w`, `g` = phỏng đoán |
 | `OCC` | Dịp, hoa nên dùng, hoa nên tránh |
+| `FI` | 48 loại hoa và lá: giá, độ bền, mùa |
 | `TIPS` | Mẹo |
 
 ## Nguồn và giới hạn
 
 - Số liệu mặt bằng: cẩm nang người chơi congoicuadiut.my.to, không ghi phiên bản.
-- Vốn mở tiệm: ảnh chụp trong game, tuần 15, chỗ 18 m².
+- Mùa hoa, giá nhập, độ bền: cẩm nang trên; 9 loại hoa theo mùa đã đối chiếu với ảnh chợ hoa đêm trong game.
+- Vốn mở tiệm: ảnh chụp trong game bản 2.2.9, tuần 15, chỗ 18 m².
+- Tiệm váy cưới (bản 2.3.0) chưa có số liệu nên chưa xếp hạng.
 - Tiệm có dấu `*` là phỏng đoán.
 - Điểm xếp hạng và ngưỡng thuê do công cụ tự đặt, không phải công thức của game.
