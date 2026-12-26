@@ -1,6 +1,6 @@
 # Sổ tay dì út
 
-Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.0). Toàn bộ trang nằm trong một file `index.html`, không cần build.
+Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.1). Toàn bộ trang nằm trong một file `index.html`, không cần build.
 
 ## Chức năng
 

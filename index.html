@@ -87,7 +87,7 @@ main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 <div class="gd"><details><summary id="ck-sum"></summary><p class="s">Bấm thứ bạn có. Nước và dầu ăn coi như có sẵn.</p><div class="chips" id="ck-ing" style="margin:10px 0 14px"></div></details><details><summary>Cách nấu cho lợi</summary><div class="tips" id="ck-tips"></div></details></div></div>
 <div><h2 id="ck-h" aria-live="polite"></h2><div id="ck-list" style="margin-top:12px"></div></div></div></section>
 <section id="v-meo" hidden><div class="two"><div><h2>Mẹo đã ghi</h2><div class="tips" id="tips" style="margin-top:12px"></div></div>
-<div><h2>Vốn mở tiệm (triệu)</h2><p class="s">Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.0. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Xôi và cơm tấm nếu không sửa thì tự tính theo diện tích.</p><div class="cost" id="cost"></div><button id="rst" style="margin-top:14px">Trả về giá gốc</button></div></div></section>
+<div><h2>Vốn mở tiệm (triệu)</h2><p class="s">Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.1. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Xôi và cơm tấm nếu không sửa thì tự tính theo diện tích.</p><div class="cost" id="cost"></div><button id="rst" style="margin-top:14px">Trả về giá gốc</button></div></div></section>
 </main>
 <script>
 {
@@ -192,7 +192,14 @@ const TIPS=[
 ['Trợ lý quá sức','Cách tính đã đổi. Trợ lý lo nhiều tiệm thì xem lại nhãn Quá sức.','Bản 2.3.0','trợ lý nhiều tiệm'],
 ['Gói sẵn cho mai','Tiệm hoa thuê giờ gói sẵn hoa cho ngày mai được.','Bản 2.3.0','gói sẵn hoa ngày mai'],
 ['Đi máy bay','Cần sức khỏe từ 50 trở lên.','Bản 2.3.0','bay sức khỏe đà lạt quảng châu'],
-['Tiệm váy cưới','Loại tiệm mới, có phố váy cưới ở Quảng Châu. Chưa rõ vốn mở và chỗ hợp nên chưa đưa vào xếp hạng.','Bản 2.3.0','váy cưới tiệm mới']];
+['Tiệm váy cưới','Loại tiệm mới, có phố váy cưới ở Quảng Châu. Chưa rõ vốn mở và chỗ hợp nên chưa đưa vào xếp hạng.','Bản 2.3.0','váy cưới tiệm mới'],
+['Trần 10 mặt bằng','Khách sạn không còn tính vào trần 10 mặt bằng. Có khách sạn rồi thì được thêm chỗ cho tiệm khác.','Bản 2.3.1','trần giới hạn tối đa mặt bằng khách sạn'],
+['Trợ lý duyệt xin nghỉ','Trợ lý duyệt đơn xin nghỉ giúp bạn. Phải tự bật ở Cài đặt quyền trợ lý.','Bản 2.3.1','trợ lý xin nghỉ phép nhân viên quyền'],
+['Đơn Fakebuc','Có công ty thì đơn nhắn vào trang Fakebuc được trợ lý nhận giùm.','Bản 2.3.1','fakebuc đơn trang công ty trợ lý nhận'],
+['Giao đơn hoa lớn','Đã sửa lỗi bấm Giao hết thì bị khách chê. Chưa cập nhật thì giao từng bó.','Bản 2.3.1','giao hết đơn lớn khách chê bó'],
+['Lan cho văn phòng thuê','Đứng quầy tiệm lan xem được còn thiếu mấy chậu và ghép luôn cho họ.','Bản 2.3.1','lan văn phòng thuê chậu cây ghép'],
+['Đi thẳng sang tiệm khác','Đang ở TTTM, chợ, hồ câu hoặc kho thì đi thẳng sang tiệm khác được.','Bản 2.3.1','di chuyển tttm chợ hồ câu kho'],
+['Thuê đồ cưới','Ai cũng thuê được váy cưới, đồ chú rể cho tối cưới và tiệc cưới online.','Bản 2.3.1','thuê váy cưới chú rể tiệc cưới']];
 // thực đơn cơm tấm: [món, giá chợ, thành phần], tiền nghìn. FC: giá nhập một phần từ khay bán sẵn; cơm: 1 kg gạo 18k ra 10 vá
 const FC={com:1.8,suon:13,bi:2.5,cha:3.5,op:3.3,xx:7},MENU=[['Cơm sườn',35,['suon']],['Sườn bì chả',47,['suon','bi','cha']],['Sườn ốp la',41,['suon','op']],['Đặc biệt',53,['suon','bi','cha','op']],['Sườn bì',40,['suon','bi']],['Bì chả',37,['bi','cha']],['Hai sườn',53,['suon','suon']],['Cơm xá xíu',38,['xx']],['Sườn xá xíu',48,['suon','xx']]];
 const menu=MENU.map(([n,g,p])=>{const v=p.reduce((a,x)=>a+FC[x],FC.com);return{n,g,v,l:g-v}}).sort((a,b)=>b.l-a.l);
@@ -361,7 +368,7 @@ const costs=()=>{$('cost').innerHTML=SH.map(s=>`<label for="c-${s.id}">${s.n}</l
 const art=t=>`<article><h3>${t[0]}</h3><p>${t[1]}</p><small>${t[2]}</small></article>`;for(const id in FOOD){$(id+'-tips').innerHTML=FOOD[id].tips.map(art).join('');}
 $('com-guide').innerHTML=FOOD.com.groups.map((g,i)=>`<details${i?'':' open'}><summary>${g[0]}</summary><div class="tips">${g[1].map(t=>`<article><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('')}</div></details>`).join('');
 $('com-menu').innerHTML='<tr><th scope="col">Món</th><th scope="col">Giá</th><th scope="col">Vốn</th><th scope="col">Lời</th></tr>'+menu.map(m=>`<tr><td>${m.n}</td><td>${m.g}</td><td>${vn(m.v)}</td><td><b>${vn(m.l)}</b></td></tr>`).join('');
-$('tips').innerHTML=TIPS.map(art).join('')+'<article><small>Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.0. Trang chính thức: congoicuadiut.online. Bản 2.3.0: bảng Có gì mới trong game.</small></article>';
+$('tips').innerHTML=TIPS.map(art).join('')+'<article><small>Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.1. Trang chính thức: congoicuadiut.online. Bản 2.3.0 và 2.3.1: bảng Có gì mới trong game.</small></article>';
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k];
 const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d={...b.dataset};fn(d);draw();save();if(d.k)[...$(id).querySelectorAll('button')].find(x=>x.dataset.k===d.k)?.focus()});
 on('tr',d=>{S.t=tog(S.t,d.k);const z={okst:'nost',nost:'okst'}[d.k];if(z&&S.t.includes(d.k))S.t=S.t.filter(x=>x!==z)});on('near',d=>S.near=tog(S.near,d.k));on('occ',d=>{S.occ=d.k;S.fl='';look()});on('tone',d=>{S.tone=S.tone===d.k&&!S.fl?'':d.k;S.fl='';look()});on('flw',d=>{S.fl=d.k;look()});
@@ -427,6 +434,7 @@ function ask(q){let c=clean(q),pl=bare(c)===c;const has=k=>{const x=clean(k);if(
  const fl=FN.filter(has).sort((a,b)=>b.length-a.length)[0],a=c.match(/(\d+) ?m ?2? /);
  const kq=askCook(c,has);if(kq)return kq;
  const near=/ (đã có|da co) /.test(c),dt=has('diện tích')||has('bao nhiêu m2')||has('rộng');
+ if(has('váy cưới')&&!tr.length)return['Tiệm váy cưới','Thuê đồ cưới'].map(n=>n+': '+TIPS.find(t=>t[0]===n)[1]);
  const rq=(has('thuê')||has('ký'))&&!has('nhân viên')&&!has('thuê người');if(rq&&!tr.length&&!oc.length&&!fl&&!sh.length){const d=decide(S);return[`Mặt bằng đang chọn: ${d[1].toLowerCase()}.`,...d[2]]}
  const cap=x=>x[0].toUpperCase()+x.slice(1);
  if(tr.length&&!(oc.length&&has('hoa')&&!sh.length)){S.t=tr.map(t=>t[0]);S.near=near?sh.map(s=>s.id):[];S.m2=a?a[1]:'';S.rent='';S.hd='';S.nm='';S.kv='';S.shop='';S.mine={};fill();draw();save();const v=verdict();if(rq){const d=decide(S);return[d[1]+'.',...d[2]]}
@@ -436,7 +444,6 @@ function ask(q){let c=clean(q),pl=bare(c)===c;const has=k=>{const x=clean(k);if(
  const tm=bare(c).match(/ (?:tong|tone|mau) (?:mau )?(xanh la|xanh duong|xanh bien|xanh|do|hong|cam|vang|tim|trang) /);
  if(tm&&!sh.length&&!tr.length){const L=tm[1]==='xanh'?['xanh lá','xanh dương']:[Object.keys(TONE).find(t=>bare(t)===tm[1])||'xanh dương'],o=oc[0];S.tone=L[0];S.fl='';if(o)S.occ=o[0];draw();save();
   return L.flatMap(t=>{if(!o)return[`Tông ${t}: ${TONE[t].map(f=>f+(inSea(f)===false?' (hết mùa)':'')).join(', ')}.`];const m=mix(o,t),w=a=>a.map(f=>f+(inSea(f)===false?' (hết mùa)':'')).join(', ');return[`${o[0]}, tông ${t}: ${m.ok.length?'dùng '+w(m.ok):'sổ không ghi hoa nào hợp'}.`,m.more.length?`Cẩm nang cũng ghi hợp: ${w(m.more)}.`:'',m.bad.length?`Đúng tông nhưng tránh: ${w(m.bad)}.`:'',m.fill.length?`Lót thêm: ${w(m.fill)}.`:'']})}
- if(has('váy cưới')&&!tr.length)return[TIPS.find(t=>t[0]==='Tiệm váy cưới')[1]];
  const mq=c.match(/ (?:tháng|thang) (\d+) /);if(!fl&&!oc.length&&!sh.length&&has('hoa')&&(mq?+mq[1]>=1&&+mq[1]<=12:has('mùa'))){const mo=mq?+mq[1]:S.mo,L=FN.filter(f=>sea(f)&&sea(f)!=='tet'&&inSea(f,mo)===true);return mo?[`Tháng ${mo} có hoa theo mùa: ${L.join(', ')||'không có loại nào'}.`,'Hoa quanh năm vẫn bán. Chợ Tết có thêm: '+FN.filter(f=>sea(f)==='tet').join(', ')+'.']:FN.filter(sea).map(f=>`${cap(f)}: ${seaText(f)}.`)}
  if(oc.length){S.occ=oc[0][0];S.fl='';S.tone='';draw();save();return oc.slice(0,2).flatMap(o=>[`${o[0]}: dùng ${o[1].join(', ')}.`,`Tránh ${o[2].join(', ')}.`])}
  if(fl&&!sh.length){S.fl=fl;draw();save();const g=OCC.filter(o=>o[1].includes(fl)).map(o=>o[0]),b=OCC.filter(o=>o[2].includes(fl)).map(o=>o[0]);return[...fInfo(fl),`${cap(fl)} hợp: ${g.join('; ')||'chưa ghi'}.`,b.length?`Tránh: ${b.join('; ')}.`:'']}
