@@ -9,6 +9,7 @@ Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.0). Toàn b�
 - Tra hoa theo 26 dịp, kèm mùa bán, giá nhập và số ngày để được. Chọn tháng trong game để biết hoa nào hết mùa.
 - Chọn thêm tông màu khách dặn để lọc hoa vừa đúng dịp vừa đúng tông.
 - Tab cơm tấm theo hướng dẫn trong game: việc mỗi ngày, lời mỗi đĩa, bếp tối, nướng, sao, giá, nhập hàng.
+- Tab nấu ăn: 52 công thức ở Bếp trong game, lọc theo loại món và đồ đang có.
 - Tab tiệm xôi: mẹo có ghi nguồn, vốn, chỗ nên chọn và quán đã mở.
 - Mẹo và vốn mở tiệm (sửa được giá).
 - Lưu mặt bằng kèm tiệm đã mở, tự dò tiệm gần (cùng đường hoặc cùng khu vực).
@@ -53,6 +54,7 @@ Trang mở lần đầu không có sẵn mặt bằng hay số tiền nào.
 | `GX` | Phần cẩm nang ghi thêm cho từng dịp, hiện thành mục riêng |
 | `TIPS` | Mẹo chung |
 | `MENU`, `FC` | Thực đơn cơm tấm và giá nhập mỗi phần, để tính lời |
+| `DISH`, `CKT` | Công thức nấu ăn: số phần, loại, nguyên liệu; mẹo nấu |
 | `FOOD`, `GEN` | Mẹo cho cơm tấm, xôi và phần dùng chung (có ghi nguồn) |
 
 ## Nguồn và giới hạn
