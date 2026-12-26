@@ -148,7 +148,8 @@ function rate(o){const mine=link(o);const a=num(o.m2);const R=SH.map(s=>{let p=0
  for(const t of o.t){const w=s.w[t];if(w){p+=w;(w>0?up:dn).push(TN[t].toLowerCase())}}
  if(s.id==='hoa'&&a!=null){const h=dTiem.dienTichHoa;if(a<h.nho){p-=1;note.push(sub(h.ghiChuNho,h))}else if(a>h.rong){p-=1;note.push(h.ghiChuRong)}else if(a>=h.dep[0]&&a<=h.dep[1]&&up.length){p+=1;note.push(h.ghiChuDep)}}
  if(s.id==='lan'&&a!=null){const l=dTiem.dienTichLan;if(a<l.nho){p-=3;note.push(sub(l.ghiChuNho,l))}else if(up.length){p+=a>=l.toiUu?1:.5;note.push(l.ghiChuDu)}}
- if(s.id==='st'){const yes=o.t.includes('okst'),m=dTiem.sieuThi;if(o.t.includes('nost')||(!yes&&a!=null&&a<=m.chacKhongMo)){out=1;note.push('không mở được ở chỗ này')}else{if(up.length<2){p-=2;note.push('cần ít nhất 2 điểm tốt')}if(yes)note.push('tin cho phép mở');else if(a==null||a<m.chacMo)note.push(sub(m.ghiChuM2,m));note.push(m.ghiChuVon)}}
+ if(s.id!=='st'&&o.t.includes('okst')){out=1;note.push(dTiem.sieuThi.ghiChuChi)}
+ if(s.id==='st'){const m=dTiem.sieuThi;if(o.t.includes('nost')||(a!=null&&a<m.toiThieu)){out=1;note.push('không mở được ở chỗ này')}else{if(up.length<2){p-=2;note.push('cần ít nhất 2 điểm tốt')}if(a==null)note.push(sub(m.ghiChuM2,m));note.push(m.ghiChuVon)}}
  if(s.g&&a!=null&&a<dTiem.duoi18.m2)note.push(sub(dTiem.duoi18.ghiChu,dTiem.duoi18));
  const at=mine.filter(x=>x.shop===s.id).map(x=>x.n),dup=at.length>0||(o.near||[]).includes(s.id);if(dup)note.push(at.length?'bạn đã có ở '+at.join(', '):'gần đó đã có');
  return{s,p,up,dn,note,out,dup,off:out||dup}});

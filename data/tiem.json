@@ -12,7 +12,7 @@
     {"ma": "bo", "ten": "Phố đi bộ", "tuKhoa": ["đi bộ", "phố đi bộ"]},
     {"ma": "oto", "ten": "Có chỗ đậu ô tô", "tuKhoa": ["đậu xe", "ô tô", "đậu ô tô"]},
     {"ma": "hem", "ten": "Trong hẻm", "tuKhoa": ["hẻm"]},
-    {"ma": "okst", "ten": "Siêu thị", "tuKhoa": ["siêu thị không bị gạch", "siêu thị không gạch", "không bị gạch"]},
+    {"ma": "okst", "ten": "Chỉ siêu thị", "tuKhoa": ["chỉ siêu thị"]},
     {"ma": "nost", "ten": "Siêu thị bị gạch", "tuKhoa": ["siêu thị bị gạch"]}
   ],
   "tiem": [
@@ -46,7 +46,7 @@
     {"id": "nuoc", "ten": "Quán nước miền Tây", "von": 19.5, "ngay": 8, "phongDoan": true, "diem": {"dc": 2, "cho": 2, "truong": 2, "bo": -1.5, "hem": -1}, "tuKhoa": ["quán nước", "tiệm nước"]},
     {"id": "banh", "ten": "Bánh kem", "von": 27.1, "ngay": 6, "phongDoan": true, "diem": {"dc": 2, "truong": 2, "vp": 2, "hem": -2}, "tuKhoa": ["bánh kem"]},
     {"id": "gel", "ten": "Kem gelato", "von": 31.5, "ngay": 4, "phongDoan": true, "diem": {"truong": 2, "tro": 2, "goc": 1.5, "bo": -1, "hem": -2}, "tuKhoa": ["gelato", "tiệm kem"]},
-    {"id": "st", "ten": "Siêu thị", "von": 41.4, "ngay": 8, "diem": {"dc": 2, "vp": 2, "mt": 2, "cho": 2, "oto": 2, "hem": -4}, "tuKhoa": ["siêu thị"], "dienTich": "từ 95 m²"}
+    {"id": "st", "ten": "Siêu thị", "von": 41.4, "ngay": 8, "diem": {"dc": 2, "vp": 2, "mt": 2, "cho": 2, "oto": 2, "hem": -4}, "tuKhoa": ["siêu thị"], "cachLam": "Cách mở: thuê từ 50 m², chọn mục đích Siêu thị. Dựng xong thì vào Sắp xếp để thuê kệ, tủ, rồi nhập hàng, tuyển thu ngân và người châm hàng.", "dienTich": "tối thiểu 50 m², nên từ 95 m²"}
   ],
   "dienTichThu": "thử 18–30 m² (phỏng đoán)",
   "m2ViDu": 18,
@@ -61,9 +61,9 @@
   },
   "dienTichLan": {"nho": 45, "ghiChuNho": "chỗ nhỏ, nên từ {nho} m²", "toiUu": 85, "ghiChuDu": "đủ rộng"},
   "sieuThi": {
-    "chacKhongMo": 31,
-    "chacMo": 84,
-    "ghiChuM2": "chưa rõ diện tích tối thiểu, {chacMo} m² thì mở được",
+    "toiThieu": 50,
+    "ghiChuM2": "cần từ {toiThieu} m²",
+    "ghiChuChi": "tin chỉ cho mở siêu thị",
     "vonThat": 300,
     "ghiChuVon": "cẩm nang tính tổng vốn 300–320 triệu",
     "canhBaoVon": "Coi chừng vốn: cẩm nang tính tổng vốn siêu thị khoảng 300–320 triệu, cao hơn nhiều so với phí mở."
@@ -80,7 +80,7 @@
       "hem": {"khach": -15, "thue": 0}
     }
   },
-  "ghiChuNhan": "Bấm các nhãn giống trong tin cho thuê. Nhãn Siêu thị thì xem có bị gạch ngang không.",
+  "ghiChuNhan": "Bấm các nhãn giống trong tin cho thuê. Tin ghi Chỉ siêu thị hoặc gạch ngang nhãn Siêu thị thì bấm đúng nhãn đó.",
   "ghiChuXepHang": "Dấu * là phỏng đoán theo giờ bán và loại khách.",
   "nguonVon": {
     "huongDan": "Vốn theo hướng dẫn trong game",

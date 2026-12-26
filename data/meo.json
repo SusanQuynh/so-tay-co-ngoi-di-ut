@@ -34,6 +34,12 @@
       "nguon": "Cẩm nang",
       "tuKhoa": ["khách", "sạn", "nhà", "nghỉ", "đất", "phòng"]
     },
+    {
+      "ten": "Mở siêu thị",
+      "noiDung": "Thuê từ 50 m², chọn mục đích Siêu thị. Tin ghi Chỉ siêu thị là mặt bằng lớn. Những ngày thợ dựng được miễn tiền thuê. Kệ, tủ không có sẵn: bấm Sắp xếp, thuê kệ, tủ mát, tủ đông, sạp rau rồi Lưu, sáng mai thợ lắp. Sau đó Nhập hàng và tuyển thu ngân, người châm hàng. Mở cửa 7 giờ tới 22 giờ.",
+      "nguon": "Mây Cơ trong game",
+      "tuKhoa": ["mở", "siêu", "thị", "kệ", "tủ", "thu", "ngân", "châm", "hàng", "giờ"]
+    },
     {"ten": "Siêu thị", "noiDung": "Giảm 10% cho 3–4 món thiết yếu bán chạy. Hàng cận hạn giảm 50% vào khoảng 17:00.", "nguon": "Cẩm nang", "tuKhoa": ["siêu", "thị", "giảm", "giá", "cận", "hạn"]},
     {
       "ten": "Đơn hoa cưới",

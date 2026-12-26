@@ -26,7 +26,7 @@ check(D.tiem,{nhan:[{ma:'s',ten:'s',tuKhoa:['s']}],
  dienTichThu:'s',m2ViDu:'n',duoi18:{m2:'n',ghiChu:'s'},
  dienTichHoa:{nho:'n',ghiChuNho:'s',rong:'n',ghiChuRong:'s',dep:['n'],ghiChuDep:'s'},
  dienTichLan:{nho:'n',ghiChuNho:'s',toiUu:'n',ghiChuDu:'s'},
- sieuThi:{chacKhongMo:'n',chacMo:'n',ghiChuM2:'s',vonThat:'n',ghiChuVon:'s',canhBaoVon:'s'},
+ sieuThi:{toiThieu:'n',ghiChuM2:'s',ghiChuChi:'s',vonThat:'n',ghiChuVon:'s',canhBaoVon:'s'},
  giaThue:{re:'n',dat:'n',soVoi:'s'},luongKhach:{cau:'s',nhan:map({khach:'n',thue:'n'})},
  ghiChuNhan:'s',ghiChuXepHang:'s',nguonVon:{huongDan:'s',trongGame:'s',phongDoan:'s',muc:'s',cho:'s'}},'tiem');
 check(D.hoa,{hoa:[{ten:'s',gia:'n',ngoai:'n',tuMat:'n',mua:v=>v===0||v==='tet'||(Array.isArray(v)&&v.length===2&&v.every(m=>Number.isInteger(m)&&m>=1&&m<=12))}],
