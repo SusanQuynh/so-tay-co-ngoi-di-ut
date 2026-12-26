@@ -71,7 +71,7 @@ main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 <h3>File của bạn</h3><p class="s" style="margin:4px 0 10px">Mặt bằng, tiệm đã mở và giá vốn nằm chung trong file so-tay-di-ut.json trên máy bạn. Mở file sẽ thay toàn bộ dữ liệu đang có trong trang.</p><div class="chips"><button class="go" id="bs" hidden>Lưu vào file</button><button id="bo">Mở file</button><button id="bu" hidden>Hoàn tác</button></div><input type="file" id="bf" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden><p id="bm" role="status" style="margin-top:6px"></p></div>
 </div></div></section>
 <style>.res{display:grid;gap:14px}.sea{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px;margin-top:10px}.sea div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:2px solid var(--line)}.tag.off{background:none;border:2px dashed var(--line);padding:3px 10px}.tag{padding:5px 12px;border-radius:99px;background:var(--soft)}.bad .tag{background:none;border:2px solid var(--pink);padding:3px 10px;text-decoration:line-through}</style>
-<section id="v-hoa" hidden><div class="two"><div class="ctl"><div><label for="mo">Đang tháng mấy trong game?</label><select id="mo"></select><div class="chips" id="tet" style="margin-top:10px"></div></div><div><h2>Khách mua dịp gì?</h2><div class="chips" id="occ" style="margin-top:10px"></div></div></div>
+<section id="v-hoa" hidden><div class="two"><div class="ctl"><div><label for="mo">Đang tháng mấy trong game?</label><select id="mo"></select><div class="chips" id="tet" style="margin-top:10px"></div></div><div><h2>Khách mua dịp gì?</h2><div class="chips" id="occ" style="margin-top:10px"></div></div><div><h2>Khách dặn tông màu?</h2><p class="s">Không dặn thì bỏ qua. Bấm lại để bỏ chọn.</p><div class="chips" id="tone" style="margin-top:10px"></div></div></div>
 <div class="res" id="fres"></div></div><div><h2>Hoặc chọn một loại hoa</h2><div class="chips" id="flw" style="margin-top:10px"></div></div><div><h2>Hoa theo mùa</h2><p class="s">Tháng dương lịch trong game. Hoa không có ở đây thì bán quanh năm.</p><div class="sea" id="sea"></div></div></section>
 <style>.tips{display:grid;gap:0}.tips article{padding:14px 0;border-top:2px solid var(--line)}.cost{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px 12px;align-items:center;margin-top:12px}.cost label{font-weight:400}</style>
 <section id="v-meo" hidden><div class="two"><div><h2>Mẹo đã ghi</h2><div class="tips" id="tips" style="margin-top:12px"></div></div>
@@ -116,15 +116,56 @@ const FI={'hồng đỏ':[6,4,8,0],'hồng phấn':[6,4,8,0],'cúc vàng':[4,6,1
 'đào đông':[80,14,28,'tet'],'thược dược':[6,4,8,[12,3]],'mẫu đơn':[40,4,8,[3,6]],'hoa baby':[2,4,8,0],
 'cúc họa mi':[3,3,6,[10,12]],'cỏ hạt':[2,6,12,0],'lá bạc':[1.5,7,14,0],'lá chanh':[1.5,8,16,0],
 'thạch thảo':[3,6,12,[9,11]],'sao tím':[2.5,10,20,0],'lan vũ nữ':[4,8,0,0],'anh túc':[5,3,6,0]};
+// tông màu của từng hoa; FILL là hoa phụ và lá để lót
+const TONE={'đỏ':['hồng đỏ','lay ơn','hồng môn','trạng nguyên','đào đông','thược dược'],
+'hồng':['hồng phấn','hồng chùm','cẩm chướng','mao lương','tulip hồng','ly hồng','phi yến hồng','sen','đào','mẫu đơn'],
+'cam':['vạn thọ','đồng tiền','tulip cam','thiên điểu'],
+'vàng':['cúc vàng','hướng dương','hồng vàng','mai vàng','lan vũ nữ'],
+'tím':['lan dendro','cát tường','cẩm tú cầu','lan hồ điệp','phi yến tím','thạch thảo','sao tím'],
+'trắng':['cúc trắng','huệ','hồng trắng','ly trắng','rum trắng','phi yến trắng','liễu tuyết mai','loa kèn','hoa baby','cúc họa mi','anh túc'],
+'xanh lá':['cúc ping pong','cỏ hạt','lá bạc','lá chanh'],
+'xanh dương':['hồng xanh']};
+const FILL=['hoa baby','cúc họa mi','cỏ hạt','lá bạc','lá chanh','thạch thảo','sao tím','lan vũ nữ','anh túc'];
+const toneOf=f=>Object.keys(TONE).find(t=>TONE[t].includes(f)),LEAF=['lá bạc','lá chanh','cỏ hạt'];
+// cẩm nang ghi thêm cho từng dịp mà OCC chưa có: [hợp, tránh]. Chỗ trái nhau thì giữ theo OCC
+const GX={'Bác sĩ':[['hồng phấn','hồng chùm','cúc ping pong','tulip hồng','tulip cam','ly hồng','phi yến hồng'],[]],
+'Biếu Tết':[['hồng đỏ','cúc vàng','lay ơn','đồng tiền','ly hồng','trạng nguyên','thược dược','mẫu đơn'],['hồng trắng','phi yến trắng']],
+'Cầu hôn':[['hồng phấn','hồng trắng','rum trắng'],[]],
+'Chia buồn':[['phi yến trắng'],['hồng phấn','lay ơn','vạn thọ','hướng dương','hồng vàng','tulip hồng','hồng xanh','ly hồng','phi yến hồng','đào đông','thược dược','mẫu đơn']],
+'Chưng Tết':[[],[]],
+'Đám cưới':[['hồng chùm','ly trắng','ly hồng','phi yến tím','phi yến hồng','loa kèn'],[]],
+'Giáng sinh':[['hồng trắng','hồng môn','cúc ping pong','tulip hồng','hồng xanh'],[]],
+'Giáo viên':[['hồng chùm','cát tường','cúc ping pong','phi yến tím','phi yến hồng','sen'],[]],
+'Hẹn hò, buổi hẹn đầu':[['tulip cam','hồng xanh','phi yến tím'],[]],
+'Khai trương':[['cúc vàng','hồng vàng'],['phi yến trắng']],
+'Mẹ':[['hồng chùm','hồng vàng','mao lương','ly trắng','ly hồng','phi yến tím','phi yến hồng','sen'],[]],
+'Mùng 1':[['cúc trắng','lan dendro','hồng môn','ly trắng','loa kèn'],[]],
+'Nằm viện':[[],['phi yến trắng']],
+'Rằm':[['cúc trắng','lan dendro','hồng môn','ly trắng','loa kèn'],[]],
+'Sinh nhật':[['cẩm chướng','cát tường','thiên điểu','ly trắng','ly hồng','phi yến hồng','mẫu đơn'],[]],
+'Sự kiện ở trường':[['hồng đỏ','hồng phấn','cúc vàng','lay ơn','hồng chùm','cẩm chướng','cát tường','tulip hồng','tulip cam','thiên điểu','ly trắng','ly hồng','phi yến tím','phi yến hồng'],[]],
+'Thầy cô':[['hồng chùm','cát tường','cúc ping pong','tulip hồng','phi yến tím','phi yến hồng','sen'],[]],
+'Tỏ tình, kỷ niệm':[['hồng chùm','cát tường','phi yến hồng','mẫu đơn'],[]],
+'Tốt nghiệp':[['đồng tiền','cát tường','cúc ping pong','hồng xanh','phi yến tím'],[]],
+'Trang trí Noel':[['hồng trắng','cẩm chướng','hồng môn','cúc ping pong','tulip hồng','rum trắng','phi yến trắng','mẫu đơn'],[]],
+'Viếng':[['cúc vàng','vạn thọ'],[]],
+'Vợ':[['hồng chùm','cẩm chướng','cát tường','ly trắng','ly hồng','phi yến tím','sen','loa kèn'],[]],
+'Vu lan (mừng mẹ)':[[],[]],
+'Vu lan (nhớ mẹ)':[[],[]],
+'Xin lỗi, làm lành':[['hồng phấn','hồng chùm','rum trắng','phi yến hồng'],['cúc vàng']]};
+const gx=o=>GX[o[0]]||[[],[]];
+// dịp + tông: hợp cả hai, đúng tông mà sổ không ghi hợp hay kỵ, đúng tông mà kỵ dịp, đồ lót
+const mix=(o,t)=>{const T=TONE[t],[gy,gn]=gx(o),no=f=>o[2].includes(f)||gn.includes(f);return{ok:T.filter(f=>o[1].includes(f)),more:T.filter(f=>gy.includes(f)),mid:T.filter(f=>!o[1].includes(f)&&!gy.includes(f)&&!no(f)&&!FILL.includes(f)),bad:T.filter(no),fill:[...new Set([...T.filter(f=>FILL.includes(f)),...LEAF])].filter(f=>!no(f)&&!o[1].includes(f)&&!gy.includes(f))}};
 const FN=[...new Set([...OCC.flatMap(o=>[...o[1],...o[2]]),...Object.keys(FI)])].sort((a,b)=>a.localeCompare(b,'vi'));
 const sea=f=>FI[f]?.[3]||0,seaText=f=>{const m=sea(f);return m==='tet'?'chợ Tết':m[0]===m[1]?'tháng '+m[0]:`tháng ${m[0]}–${m[1]}`};
 // true: đang bán, false: hết mùa, null: chưa chọn tháng nên chưa biết
 const inSea=(f,mo=S.mo,tet=S.tet)=>{const m=sea(f);if(!m)return true;if(m==='tet')return tet?true:mo?false:null;if(!mo)return null;return m[0]<=m[1]?mo>=m[0]&&mo<=m[1]:mo>=m[0]||mo<=m[1]};
-const fInfo=f=>{const i=FI[f];return i?[`Giá nhập ${vn(i[0])} nghìn/cành. Để ngoài ${i[1]} ngày, ${i[2]?`trong tủ mát ${i[2]} ngày`:'sợ lạnh nên đừng cho vào tủ mát'}.`,sea(f)?`Chỉ bán ${sea(f)==='tet'?'ở chợ Tết, từ rằm tháng Chạp đến rằm tháng Giêng âm lịch':seaText(f)}${{true:', đang có ở chợ',false:', hiện hết mùa'}[inSea(f)]||''}.`:'Bán quanh năm.']:[]};
+const fInfo=f=>{const i=FI[f];return i?[`Tông ${toneOf(f)}. Giá nhập ${vn(i[0])} nghìn/cành. Để ngoài ${i[1]} ngày, ${i[2]?`trong tủ mát ${i[2]} ngày`:'sợ lạnh nên đừng cho vào tủ mát'}.`,sea(f)?`Chỉ bán ${sea(f)==='tet'?'ở chợ Tết, từ rằm tháng Chạp đến rằm tháng Giêng âm lịch':seaText(f)}${{true:', đang có ở chợ',false:', hiện hết mùa'}[inSea(f)]||''}.`:'Bán quanh năm.']:[]};
 const TIPS=[
 ['Giá bán tiệm hoa','Chọn mức Vừa: lãi ×2,2, còn Bình dân ×1,8, mà khách không khó tính hơn.','Cẩm nang','giá bán bình dân vừa lãi'],
 ['Phụ kiện gói hoa','Thiệp nhỏ lãi ×5. Ngọc trai, bướm, bông lúa, cành thông, tim gỗ khoảng ×4.','Cẩm nang','phụ kiện thiệp ngọc trai lãi'],
 ['Giữ hoa','Rải hoa đều khi gói. Có 7 loại hoa sợ lạnh, để ngoài: lan hồ điệp, lan dendro, lan vũ nữ, hồng môn, thiên điểu, sen, trạng nguyên.','Cẩm nang','hoa héo tủ mát giữ hoa'],
+['Gói đẹp, dễ 5 sao','Bó, hộp, kệ: rải đều bông là quan trọng nhất, đừng cắm tụ một cục. Chọn hoa đúng dịp và đúng tông, kèm lá xanh, thiệp hoặc băng rôn. Giỏ, vòng: che kín mút, thêm hoa phụ và lá cho dày.','Cẩm nang','gói hoa tông màu 5 sao bó giỏ vòng'],
 ['Nhân viên','Tránh tật Ăn bớt: tiệm hoa mất tới 8% tiền bán. Thu ngân Nhanh tay quét nhanh hơn 20%, lương chỉ thêm 5%.','Cẩm nang','nhân viên thuê người lương ăn bớt thu ngân'],
 ['Diện tích tiệm hoa','18–30 m². Dưới 15 m² bị giảm 10%, trên 35 m² tốn tiền thuê mà lợi ít.','Cẩm nang','diện tích tiệm hoa m2'],
 ['Diện tích tiệm lan','90 m² lãi nhất. Vốn nhỏ thì 45–60 m².','Cẩm nang','diện tích tiệm lan m2'],
@@ -142,7 +183,7 @@ const TIPS=[
 ['Gói sẵn cho mai','Tiệm hoa thuê giờ gói sẵn hoa cho ngày mai được.','Bản 2.3.0','gói sẵn hoa ngày mai'],
 ['Đi máy bay','Cần sức khỏe từ 50 trở lên.','Bản 2.3.0','bay sức khỏe đà lạt quảng châu'],
 ['Tiệm váy cưới','Loại tiệm mới, có phố váy cưới ở Quảng Châu. Chưa rõ vốn mở và chỗ hợp nên chưa đưa vào xếp hạng.','Bản 2.3.0','váy cưới tiệm mới']];
-let S={t:[],m2:'',rent:'',hd:'',cash:'',gain:'',near:[],nm:'',kv:'',shop:'',mine:{},ads:[],cost:{},occ:OCC[0][0],fl:'',mo:0,tet:false};
+let S={t:[],m2:'',rent:'',hd:'',cash:'',gain:'',near:[],nm:'',kv:'',shop:'',mine:{},ads:[],cost:{},occ:OCC[0][0],fl:'',mo:0,tet:false,tone:''};
 const KEY='diut-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const cost=s=>num(S.cost[s.id])??s.c;
 // tiệm của mình ở gần: cùng khu vực, cùng tên đường, hoặc tự bật tắt
@@ -204,8 +245,11 @@ function draw(){
  $('tr').innerHTML=TR.map(t=>btn(S.t.includes(t[0]),t[0],t[1])).join('');{const O=own(S),K=link(S);$('mh').textContent=O.length?'Trang tự bật tiệm cùng đường hoặc cùng khu vực. Bấm để sửa nếu sai.':'Chưa có tiệm nào được lưu. Lưu một mặt bằng và chọn loại tiệm đã mở để trang tự dò.';$('mine').innerHTML=O.map(x=>btn(K.includes(x),x.n,SH.find(s=>s.id===x.shop).n+' ở '+x.n)).join('')}$('near').innerHTML=SH.map(s=>btn(S.near.includes(s.id),s.id,s.n)).join('');calc();
  $('occ').innerHTML=OCC.map(o=>btn(!S.fl&&S.occ===o[0],o[0],o[0])).join('');$('flw').innerHTML=FN.map(f=>btn(S.fl===f,f,f)).join('');
  const o=OCC.find(o=>o[0]===S.occ),tg=a=>a.length?`<div class="chips">${[...a].sort((x,y)=>(inSea(x)===false)-(inSea(y)===false)).map(x=>`<span class="tag${inSea(x)===false?' off':''}">${esc(x)}${inSea(x)===false?', hết mùa':sea(x)&&inSea(x)==null?`, ${seaText(x)}`:''}</span>`).join('')}</div>`:'<p class="s">Không có trong sổ.</p>';
- const g=S.fl?OCC.filter(o=>o[1].includes(S.fl)).map(o=>o[0]):o?o[1]:[],b=S.fl?OCC.filter(o=>o[2].includes(S.fl)).map(o=>o[0]):o?o[2]:[];
- $('fres').innerHTML=`<h2>${esc(S.fl?S.fl[0].toUpperCase()+S.fl.slice(1):S.occ)}</h2>${S.fl?fInfo(S.fl).map(x=>`<p>${x}</p>`).join(''):''}<h3>${S.fl?'Hợp dịp':'Nên dùng'}</h3>${tg(g)}<h3>${S.fl?'Tránh dịp':'Tránh dùng'}</h3><div class="bad">${b.length?`<div class="chips">${b.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:tg(b)}</div>`;
+ const g=S.fl?OCC.filter(o=>o[1].includes(S.fl)).map(o=>o[0]):o?o[1]:[],b=S.fl?OCC.filter(o=>o[2].includes(S.fl)).map(o=>o[0]):o?[...o[2],...gx(o)[1]]:[];
+ $('tone').innerHTML=Object.keys(TONE).map(t=>btn(!S.fl&&S.tone===t,t,t[0].toUpperCase()+t.slice(1))).join('');
+ const no=a=>`<div class="bad"><div class="chips">${a.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>`;
+ if(!S.fl&&S.tone&&o){const m=mix(o,S.tone);$('fres').innerHTML=`<h2>${esc(o[0])}, tông ${S.tone}</h2><h3>Nên dùng</h3>${m.ok.length?tg(m.ok):`<p>Sổ không ghi hoa tông ${S.tone} nào hợp dịp này.</p>`}${m.more.length?`<h3>Cẩm nang cũng ghi hợp</h3>${tg(m.more)}`:''}${m.mid.length?`<h3>Đúng tông, chưa rõ có hợp dịp</h3>${tg(m.mid)}`:''}${m.fill.length?`<h3>Hoa phụ và lá để lót</h3>${tg(m.fill)}`:''}${m.bad.length?`<h3>Đúng tông nhưng tránh dịp này</h3>${no(m.bad)}`:''}`}
+ else $('fres').innerHTML=`<h2>${esc(S.fl?S.fl[0].toUpperCase()+S.fl.slice(1):S.occ)}</h2>${S.fl?fInfo(S.fl).map(x=>`<p>${x}</p>`).join(''):''}<h3>${S.fl?'Hợp dịp':'Nên dùng'}</h3>${tg(g)}${!S.fl&&o&&gx(o)[0].length?`<h3>Cẩm nang cũng ghi hợp</h3>${tg(gx(o)[0])}`:''}<h3>${S.fl?'Tránh dịp':'Tránh dùng'}</h3><div class="bad">${b.length?`<div class="chips">${b.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:tg(b)}</div>`;
  $('mo').value=S.mo||'';$('tet').innerHTML=btn(S.tet,'tet','Đang có chợ hoa Tết');
  $('sea').innerHTML=FN.filter(sea).sort((x,y)=>(inSea(y)===true)-(inSea(x)===true)).map(f=>`<div><b>${esc(f[0].toUpperCase()+f.slice(1))}</b><span>${seaText(f)}${{true:', <b>đang có</b>',false:', hết mùa'}[inSea(f)]||''}</span></div>`).join('')}
 const rhint=()=>{const t=$('rent').value.trim(),k=toK(t);$('rh').textContent=!t?'Tiền thuê: gõ 500 là 500 nghìn, gõ 1,2 là 1,2 triệu.':k?`Tiền thuê đang hiểu là ${kText(k)} mỗi tuần.`:'Chưa hiểu số tiền thuê này. Gõ kiểu 500 hoặc 1,2.'};
@@ -219,7 +263,7 @@ const costs=()=>{$('cost').innerHTML=SH.map(s=>`<label for="c-${s.id}">${s.n}</l
 $('tips').innerHTML=TIPS.map(t=>`<article><h3>${t[0]}</h3><p>${t[1]}</p><small>${t[2]}</small></article>`).join('')+'<article><small>Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.0. Trang chính thức: congoicuadiut.online. Bản 2.3.0: bảng Có gì mới trong game.</small></article>';
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k];
 const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d={...b.dataset};fn(d);draw();save();if(d.k)[...$(id).querySelectorAll('button')].find(x=>x.dataset.k===d.k)?.focus()});
-on('tr',d=>{S.t=tog(S.t,d.k);const z={okst:'nost',nost:'okst'}[d.k];if(z&&S.t.includes(d.k))S.t=S.t.filter(x=>x!==z)});on('near',d=>S.near=tog(S.near,d.k));on('occ',d=>{S.occ=d.k;S.fl='';look()});on('flw',d=>{S.fl=d.k;look()});
+on('tr',d=>{S.t=tog(S.t,d.k);const z={okst:'nost',nost:'okst'}[d.k];if(z&&S.t.includes(d.k))S.t=S.t.filter(x=>x!==z)});on('near',d=>S.near=tog(S.near,d.k));on('occ',d=>{S.occ=d.k;S.fl='';look()});on('tone',d=>{S.tone=S.tone===d.k&&!S.fl?'':d.k;S.fl='';look()});on('flw',d=>{S.fl=d.k;look()});
 $('mo').innerHTML='<option value="">Chưa chọn</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}">Tháng ${i+1}</option>`).join('');$('mo').onchange=e=>{S.mo=+e.target.value;draw();save()};on('tet',()=>S.tet=!S.tet);
 const look=()=>setTimeout(()=>$('fres').scrollIntoView({block:'nearest'}),0);
 on('saved',d=>{if(d.x!=null)S.ads=S.ads.filter((_,i)=>i!=d.x);else{const x=S.ads[d.i];Object.assign(S,{t:[...x.t],m2:x.m2,rent:x.rent,hd:x.hd||'',near:[...(x.near||[])],nm:x.n,kv:x.kv||'',shop:x.shop||'',mine:{...x.mine}});$('msg').textContent='';;fill();$('v-mat-bang').scrollIntoView()}});
@@ -237,7 +281,7 @@ function parse(txt){let o;try{o=JSON.parse(txt)}catch{}
  if(o?.app!==APP||!Array.isArray(o.data?.ads))throw Error('Đây không phải file của Sổ tay dì út.');
  if(!(o.v<=1))throw Error('File này được tạo từ bản trang mới hơn. Tải lại trang rồi thử lại.');
  const d=o.data,seen=new Set,ads=d.ads.filter(x=>x&&typeof x==='object').map(x=>({n:str(x.n).trim(),...lot(x)})).filter(x=>x.n&&!seen.has(plain(x.n))&&seen.add(plain(x.n)));
- return{...lot(d),nm:str(d.nm),cash:str(d.cash),gain:str(d.gain),ads,cost:Object.fromEntries(SH.filter(s=>d.cost?.[s.id]!=null).map(s=>[s.id,str(d.cost[s.id])])),occ:OCC.some(x=>x[0]===d.occ)?d.occ:OCC[0][0],fl:FN.includes(d.fl)?d.fl:'',mo:Number.isInteger(d.mo)&&d.mo>=1&&d.mo<=12?d.mo:0,tet:d.tet===true}}
+ return{...lot(d),nm:str(d.nm),cash:str(d.cash),gain:str(d.gain),ads,cost:Object.fromEntries(SH.filter(s=>d.cost?.[s.id]!=null).map(s=>[s.id,str(d.cost[s.id])])),occ:OCC.some(x=>x[0]===d.occ)?d.occ:OCC[0][0],fl:FN.includes(d.fl)?d.fl:'',mo:Number.isInteger(d.mo)&&d.mo>=1&&d.mo<=12?d.mo:0,tet:d.tet===true,tone:Object.hasOwn(TONE,d.tone)?d.tone:''}}
 const put=o=>{S=o;fill();costs();draw();save()};
 // fh: file đang gắn. Trình duyệt có File System Access thì ghi đè đúng file đó, còn lại thì tải xuống
 let gh={repo:'',key:'',sha:null},dl=null,prev=null,fh=null;const FT={types:[{description:'Sổ tay dì út',accept:{'application/json':['.json']}}]},pick=!window.claude?.use&&!!window.showSaveFilePicker&&!!window.showOpenFilePicker;
@@ -286,9 +330,13 @@ function ask(q){let c=clean(q),pl=bare(c)===c;const has=k=>{const x=clean(k);if(
  if(tr.length&&!(oc.length&&has('hoa')&&!sh.length)){S.t=tr.map(t=>t[0]);S.near=near?sh.map(s=>s.id):[];S.m2=a?a[1]:'';S.rent='';S.hd='';S.nm='';S.kv='';S.shop='';S.mine={};fill();draw();save();const v=verdict();if(rq){const d=decide(S);return[d[1]+'.',...d[2]]}
   if(sh.length&&!near){const r=v.R.find(r=>r.s===sh[0]);return[`${star(sh[0])}: ${r.out?'không mở được':word(r.p).toLowerCase()} ở chỗ ${tr.map(t=>t[1].toLowerCase()).join(', ')}.`,r.note.length?`Lưu ý: ${r.note.join(', ')}.`:'',v.best&&v.best!==r?`Hợp hơn: ${star(v.best.s)}.`:'']}
   return[v.best?`Nên mở ${star(v.best.s)}.`:'',...text(v)]}
+
+ const tm=bare(c).match(/ (?:tong|tone|mau) (?:mau )?(xanh la|xanh duong|xanh bien|xanh|do|hong|cam|vang|tim|trang) /);
+ if(tm&&!sh.length&&!tr.length){const L=tm[1]==='xanh'?['xanh lá','xanh dương']:[Object.keys(TONE).find(t=>bare(t)===tm[1])||'xanh dương'],o=oc[0];S.tone=L[0];S.fl='';if(o)S.occ=o[0];draw();save();
+  return L.flatMap(t=>{if(!o)return[`Tông ${t}: ${TONE[t].map(f=>f+(inSea(f)===false?' (hết mùa)':'')).join(', ')}.`];const m=mix(o,t),w=a=>a.map(f=>f+(inSea(f)===false?' (hết mùa)':'')).join(', ');return[`${o[0]}, tông ${t}: ${m.ok.length?'dùng '+w(m.ok):'sổ không ghi hoa nào hợp'}.`,m.more.length?`Cẩm nang cũng ghi hợp: ${w(m.more)}.`:'',m.bad.length?`Đúng tông nhưng tránh: ${w(m.bad)}.`:'',m.fill.length?`Lót thêm: ${w(m.fill)}.`:'']})}
  if(has('váy cưới')&&!tr.length)return[TIPS.find(t=>t[0]==='Tiệm váy cưới')[1]];
  const mq=c.match(/ (?:tháng|thang) (\d+) /);if(!fl&&!oc.length&&!sh.length&&has('hoa')&&(mq?+mq[1]>=1&&+mq[1]<=12:has('mùa'))){const mo=mq?+mq[1]:S.mo,L=FN.filter(f=>sea(f)&&sea(f)!=='tet'&&inSea(f,mo)===true);return mo?[`Tháng ${mo} có hoa theo mùa: ${L.join(', ')||'không có loại nào'}.`,'Hoa quanh năm vẫn bán. Chợ Tết có thêm: '+FN.filter(f=>sea(f)==='tet').join(', ')+'.']:FN.filter(sea).map(f=>`${cap(f)}: ${seaText(f)}.`)}
- if(oc.length){S.occ=oc[0][0];S.fl='';draw();save();return oc.slice(0,2).flatMap(o=>[`${o[0]}: dùng ${o[1].join(', ')}.`,`Tránh ${o[2].join(', ')}.`])}
+ if(oc.length){S.occ=oc[0][0];S.fl='';S.tone='';draw();save();return oc.slice(0,2).flatMap(o=>[`${o[0]}: dùng ${o[1].join(', ')}.`,`Tránh ${o[2].join(', ')}.`])}
  if(fl&&!sh.length){S.fl=fl;draw();save();const g=OCC.filter(o=>o[1].includes(fl)).map(o=>o[0]),b=OCC.filter(o=>o[2].includes(fl)).map(o=>o[0]);return[...fInfo(fl),`${cap(fl)} hợp: ${g.join('; ')||'chưa ghi'}.`,b.length?`Tránh: ${b.join('; ')}.`:'']}
  if(sh.length&&!near){const s=sh[0],g=Object.keys(s.w).filter(k=>s.w[k]>0).map(k=>TN[k].toLowerCase()),b=Object.keys(s.w).filter(k=>s.w[k]<0).map(k=>TN[k].toLowerCase()),z={hoa:'18–30 m²',lan:'45–90 m²',st:'từ 95 m²'}[s.id]||'thử 18–30 m² (phỏng đoán)';return[`${star(s)}: vốn ${vn(cost(s))} triệu, chừng ${s.d} ngày. Diện tích ${z}.`,`Nên chọn: ${g.join(', ')}.`,`Tránh: ${b.join(', ')}.`,s.h||'',s.g?'Vốn xem trong game. Chỗ nên chọn và diện tích là phỏng đoán.':'']}
  const stop=new Set(['tiệm','nên','nào','gì','như','thế','là','cho','có','mở','làm','sao','bao','nhiêu','hoa']),W=c.trim().split(' ').filter(w=>w.length>1&&!stop.has(w));
