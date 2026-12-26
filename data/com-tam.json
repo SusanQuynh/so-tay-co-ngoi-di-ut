@@ -23,10 +23,28 @@
           "tuKhoa": ["bếp tối", "chuẩn bị", "làm trước", "món"]
         },
         {
-          "ten": "Ướp sườn",
-          "noiDung": "Tối đa 30 miếng. Kéo khay sườn tươi vào thau, kéo ngón qua lại để dần vừa tay, đừng để rách. Giữ tay vào bát, chai để nêm sả, hành tỏi, đường, nước mắm, mật ong, dầu. Chạm thịt để nếm, xoa bóp cho thấm đều rồi bọc màng. Phải ngấm 4 tiếng nên đừng ướp sát sáng.",
-          "nguon": "Hướng dẫn trong game",
-          "tuKhoa": ["ướp", "gia vị", "cách làm", "món"]
+          "ten": "Ướp sườn 1: dần thịt",
+          "noiDung": "Ở Bếp tối, chạm hộp Ướp sườn. Kéo khay sườn tươi vào thau: mỗi khay 10 miếng, thau tối đa 30. Kéo ngón qua lại để dần, mỗi miếng 3 tới 5 nhát là vừa, từ 8 nhát là rách.",
+          "nguon": "Mây Cơ trong game",
+          "tuKhoa": ["ướp", "dần", "rách", "cách làm", "món"]
+        },
+        {
+          "ten": "Ướp sườn 2: nêm",
+          "noiDung": "Giữ tay vào bát, chai để nêm. Sả, hành tỏi, nước mắm nhiều nhất; đường ít hơn chút; mật ong và dầu chừng một nửa. Mấy mẻ đầu có vòng xanh dưới thứ đã vừa. Chạm thịt để nếm, tới khi báo mặn vừa, ngọt vừa.",
+          "nguon": "Mây Cơ trong game",
+          "tuKhoa": ["ướp", "gia vị", "nêm", "nếm"]
+        },
+        {
+          "ten": "Ướp sườn 3: xoa bóp, bọc màng",
+          "noiDung": "Xoa bóp khắp thau cho thấm đều rồi bọc màng. Đồ ướp ít quá thì thấm chậm. Nêm đủ trước khi bóp, vì rót thêm sau thì phần đã thấm loãng đi.",
+          "nguon": "Mây Cơ trong game",
+          "tuKhoa": ["ướp", "xoa bóp", "bọc màng"]
+        },
+        {
+          "ten": "Ướp sườn 4: để ngấm",
+          "noiDung": "Cần 4 tới 30 tiếng, tính tới 6 giờ sáng. Ướp từ tối là vừa, sau 2 giờ sáng thì không kịp. Mẻ từ 70 điểm thì đĩa bạn tự nướng mới tới được 5 sao, người bán nướng cũng ít bị hụt sao.",
+          "nguon": "Mây Cơ trong game",
+          "tuKhoa": ["ướp", "ngấm", "mấy tiếng", "bao lâu"]
         },
         {
           "ten": "Hấp chả",
@@ -295,7 +313,7 @@
   "meo": [
     {
       "ten": "Tối: vào bếp",
-      "noiDung": "Từ 22 giờ, càng sớm càng tốt. Ướp sườn trước vì phải ngấm 4 tiếng, rồi hấp chả, làm bì, pha một thố nước mắm. Đặt gạo và trứng cho ngày mai.",
+      "noiDung": "Từ 22 giờ, càng sớm càng tốt. Ướp sườn trước, muộn nhất 2 giờ sáng, vì phải ngấm 4 tiếng, rồi hấp chả, làm bì, pha một thố nước mắm. Đặt gạo và trứng cho ngày mai.",
       "nguon": "Rút ra từ hướng dẫn trong game",
       "tuKhoa": []
     },
