@@ -75,12 +75,15 @@ main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 <section id="v-hoa" hidden><div class="two"><div class="ctl"><div><label for="mo">Đang tháng mấy trong game?</label><select id="mo"></select><div class="chips" id="tet" style="margin-top:10px"></div></div><div><h2>Khách mua dịp gì?</h2><div class="chips" id="occ" style="margin-top:10px"></div></div><div><h2>Khách dặn tông màu?</h2><p class="s">Không dặn thì bỏ qua. Bấm lại để bỏ chọn.</p><div class="chips" id="tone" style="margin-top:10px"></div></div></div>
 <div class="res" id="fres"></div></div><div><h2>Hoặc chọn một loại hoa</h2><div class="chips" id="flw" style="margin-top:10px"></div></div><div><h2>Hoa theo mùa</h2><p class="s">Tháng dương lịch trong game. Hoa không có ở đây thì bán quanh năm.</p><div class="sea" id="sea"></div></div></section>
 <style>.tips{display:grid;gap:0}.tips article{padding:14px 0;border-top:2px solid var(--line)}.cost{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px 12px;align-items:center;margin-top:12px}.cost label{font-weight:400}</style>
-<section id="v-com-tam" hidden><div class="two"><div><h2>Mẹo cho quán cơm</h2><p class="s">Chưa có nguồn nào ghi giá món hay lời lỗ của cơm tấm. Xem dòng nhỏ dưới mỗi mẹo để biết lấy từ đâu.</p><div class="tips" id="com-tips" style="margin-top:12px"></div></div>
-<div><h2>Mở quán</h2><div class="tips" id="com-info" style="margin-top:12px"></div><h2 style="margin-top:28px">Chuẩn bị các món</h2><p class="s">Công thức ngoài đời, chưa kiểm chứng trong game. Game có thể làm đơn giản hơn.</p><div class="tips" id="com-cook" style="margin-top:12px"></div></div></div></section>
+<style>.tb{width:100%;border-collapse:collapse;margin-top:12px}.tb th,.tb td{padding:9px 0;border-top:2px solid var(--line);text-align:right}.tb th:first-child,.tb td:first-child{text-align:left}.tb th{font-size:14px;border-top:0}.gd details{border-top:2px solid var(--line)}.gd summary{padding:14px 0;font-weight:700;font-size:18px;cursor:pointer}.gd article:first-of-type{border-top:0;padding-top:0}</style>
+<section id="v-com-tam" hidden><div class="two"><div><h2>Nên làm mỗi ngày</h2><div class="tips" id="com-tips" style="margin-top:12px"></div>
+<h2 style="margin-top:28px">Lời mỗi đĩa (nghìn)</h2><table class="tb" id="com-menu"></table><p class="s" style="margin-top:8px">Bán đúng giá chợ, dùng hàng nhập sẵn, một vá cơm mỗi đĩa. Chưa trừ than, đồ kèm, hộp, điện, lương và tiền thuê.</p></div>
+<div><h2>Hướng dẫn chi tiết</h2><p class="s">Tóm tắt từ mục Tiệm cơm tấm trong game. Bấm từng phần để mở.</p><div class="gd" id="com-guide" style="margin-top:12px"></div>
+<h2 style="margin-top:28px">Quán và chỗ thuê</h2><div class="tips" id="com-info" style="margin-top:12px"></div></div></div></section>
 <section id="v-xoi" hidden><div class="two"><div><h2>Mẹo cho tiệm xôi</h2><p class="s">Chưa có nguồn nào ghi giá món hay lời lỗ của xôi. Xem dòng nhỏ dưới mỗi mẹo để biết lấy từ đâu.</p><div class="tips" id="xoi-tips" style="margin-top:12px"></div></div>
 <div><h2>Mở tiệm</h2><div class="tips" id="xoi-info" style="margin-top:12px"></div></div></div></section>
 <section id="v-meo" hidden><div class="two"><div><h2>Mẹo đã ghi</h2><div class="tips" id="tips" style="margin-top:12px"></div></div>
-<div><h2>Vốn mở tiệm (triệu)</h2><p class="s">Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.0. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo.</p><div class="cost" id="cost"></div><button id="rst" style="margin-top:14px">Trả về giá gốc</button></div></div></section>
+<div><h2>Vốn mở tiệm (triệu)</h2><p class="s">Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.0. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Xôi và cơm tấm nếu không sửa thì tự tính theo diện tích.</p><div class="cost" id="cost"></div><button id="rst" style="margin-top:14px">Trả về giá gốc</button></div></div></section>
 </main>
 <script>
 {
@@ -98,8 +101,8 @@ const TN=Object.fromEntries(TR.map(t=>[t[0],t[1]]));
 const SH=[
 {id:'hoa',n:'Hoa tươi',c:8.7,d:4,w:{bv:3,cho:2.5,chua:2.5,mt:-1,bo:-1.5,hem:-1.5},k:['tiệm hoa','hoa tươi']},
 {id:'lan',n:'Lan, cây cảnh',c:8.2,d:4,w:{vp:3,mt:2,oto:2,hem:-1,bo:-1.5},k:['tiệm lan','cây cảnh']},
-{id:'xoi',n:'Xôi, bánh mì',c:9.8,d:3,g:1,w:{truong:2,tro:2,vp:2,cho:1.5,dc:1,bo:-1.5,hem:-1},k:['xôi','bánh mì'],h:'Cách làm: tối hôm trước nấu nhân, sáng sớm đồ xôi, khách gọi gì xới gói đó.'},
-{id:'com',n:'Cơm tấm',c:9.8,d:3,g:1,w:{vp:2,bv:2,tro:2,cho:1,dc:1,bo:-1.5,hem:-1},k:['cơm tấm','quán cơm','tiệm cơm','ướp','sườn','mỡ hành','bì chả','chả trứng','đồ chua'],h:'Cách làm: nhóm lò than, lật sườn kẻo cháy, ốp trứng, thêm bì chả, rưới mỡ hành.'},
+{id:'xoi',n:'Xôi, bánh mì',c:9.8,d:3,g:1,w:{truong:2,tro:2,vp:2,cho:1.5,dc:1,bo:-1.5,hem:-1},k:['xôi','bánh mì'],pm:.1,b0:8,h:'Cách làm: tối hôm trước nấu nhân, sáng sớm đồ xôi, khách gọi gì xới gói đó.'},
+{id:'com',n:'Cơm tấm',c:9.8,d:3,g:1,w:{vp:2,bv:2,tro:2,cho:1,dc:1,bo:-1.5,hem:-1},k:['cơm tấm','quán cơm','tiệm cơm','ướp','sườn','mỡ hành','bì chả','chả trứng','hấp chả','làm bì','đồ chua','ốp la','nước mắm','nồi cơm','bếp tối'],pm:.1,b0:8,extra:1,h:'Nồi cơm bắt buộc, mua thêm 1 triệu. Chỉ bạn tự nướng với đồ tự làm mới lên 5 sao.'},
 {id:'tra',n:'Trà nho nhỏ',c:14.7,d:3,g:1,w:{truong:2,tro:2,vp:2,hem:-2},k:['trà sữa','trà nho nhỏ','tiệm trà']},
 {id:'may',n:'May áo dài',c:19.5,d:3,g:1,w:{dc:2,cho:2,bo:-1.5,goc:-1,mt:-1,hem:-1},k:['tiệm may','áo dài']},
 {id:'nuoc',n:'Quán nước miền Tây',c:19.5,d:8,g:1,w:{dc:2,cho:2,truong:2,bo:-1.5,hem:-1},k:['quán nước','tiệm nước']},
@@ -186,41 +189,95 @@ const TIPS=[
 ['Gói sẵn cho mai','Tiệm hoa thuê giờ gói sẵn hoa cho ngày mai được.','Bản 2.3.0','gói sẵn hoa ngày mai'],
 ['Đi máy bay','Cần sức khỏe từ 50 trở lên.','Bản 2.3.0','bay sức khỏe đà lạt quảng châu'],
 ['Tiệm váy cưới','Loại tiệm mới, có phố váy cưới ở Quảng Châu. Chưa rõ vốn mở và chỗ hợp nên chưa đưa vào xếp hạng.','Bản 2.3.0','váy cưới tiệm mới']];
-// mẹo riêng từng tiệm đồ ăn, mỗi tiệm một tab. GEN: cẩm nang viết cho tiệm nói chung hoặc tiệm khác, chưa có nguồn riêng cho cơm tấm và xôi
+// thực đơn cơm tấm: [món, giá chợ, thành phần], tiền nghìn. FC: giá nhập một phần từ khay bán sẵn; cơm: 1 kg gạo 18k ra 10 vá
+const FC={com:1.8,suon:13,bi:2.5,cha:3.5,op:3.3,xx:7},MENU=[['Cơm sườn',35,['suon']],['Sườn bì chả',47,['suon','bi','cha']],['Sườn ốp la',41,['suon','op']],['Đặc biệt',53,['suon','bi','cha','op']],['Sườn bì',40,['suon','bi']],['Bì chả',37,['bi','cha']],['Hai sườn',53,['suon','suon']],['Cơm xá xíu',38,['xx']],['Sườn xá xíu',48,['suon','xx']]];
+const menu=MENU.map(([n,g,p])=>{const v=p.reduce((a,x)=>a+FC[x],FC.com);return{n,g,v,l:g-v}}).sort((a,b)=>b.l-a.l);
+// mẹo riêng từng tiệm đồ ăn, mỗi tiệm một tab. groups của cơm tấm lấy từ hướng dẫn trong game. GEN: cẩm nang viết cho tiệm nói chung, dùng cho xôi
 const GEN=[
 ['Đừng bỏ quán quá lâu','Vắng quá 12 ngày một tháng thì tiền lời những ngày vắng hụt 30%. Vắng quá 18 ngày thì hụt 70–90% và nhân viên dễ nghỉ.','Cẩm nang, mẹo chung','vắng|bỏ quán'],
-['Chọn quản lý','Từ tiệm thứ hai trở đi thì tuyển quản lý trông quán. Chu đáo: thêm 7% khách, khách chịu chờ hơn 25%, lương thêm 10%. Tính toán: thêm 3% tiền lời. Tránh Tay hòm: lấy trộm 8% doanh thu.','Cẩm nang, mẹo chung','quản lý|nhân viên|thuê người'],
-['Người thời vụ','Mỗi tiệm tối đa 2 người, tối đa 7 ngày, lương ×1,5. Chỉ nên thuê cho đợt đông khách.','Cẩm nang, mẹo chung','thời vụ|nhân viên|thuê người'],
 ['Thuế','Cơm tấm và xôi không nằm trong 4 loại nên đưa vào công ty (hoa, lan, bánh kem, may). Để ở Hộ kinh doanh cho nhẹ thuế.','Cẩm nang, mẹo chung','thuế|công ty|hộ kinh doanh'],
 ['Chọn chỗ','Số của tiệm hoa: gần bệnh viện thêm 30% khách, gần chợ thêm 25%, trong hẻm bớt 15%. Tiệm bán đồ ăn có thể khác, dùng để tham khảo.','Cẩm nang, số tiệm hoa','vị trí|số khách'],
 ['Trước khi dời quán','Ghi tiền lời 7 ngày. Chỉ dời khi chỗ mới có thể lời thêm nhiều hơn phần tiền thuê tăng, và đủ bù phí mở lại.','Phỏng đoán','dời|chuyển chỗ'],
 ['Nhập nguyên liệu','Mấy ngày đầu nhập vừa phải. Hết hàng sớm thì hôm sau nhập thêm, còn dư thì xem có hỏng không rồi giảm bớt.','Phỏng đoán','nhập hàng|nguyên liệu']];
 const FOOD={
-com:{q:'mẹo cơm tấm',cook:[
-['Làm trước, làm sau','Làm trước khi bán: ướp sườn, trộn bì, hấp chả, pha nước mắm, ngâm đồ chua. Làm lúc bán: nướng sườn, ốp trứng, múc cơm, rưới mỡ hành.','công thức ngoài đời, trong game có thể khác','chuẩn bị|làm trước|món'],
-['Ướp thịt','Gia vị: nước mắm, đường, nước tương, dầu hào, tiêu. Ướp đường hoặc mật ong trước, rồi mới cho đồ mặn. Để ít nhất 2–4 tiếng, qua đêm trong tủ lạnh càng thấm. Thịt ướp ngọt dễ cháy nên lật thường xuyên.','công thức ngoài đời, trong game có thể khác','ướp|gia vị|sườn'],
-['Sườn nướng','Than cháy đều, hết khói rồi mới đặt sườn. Lật thường xuyên, phết thêm nước ướp cho khỏi khô.','công thức ngoài đời, trong game có thể khác','nướng|sườn|than'],
-['Cơm','Vo gạo tấm, ngâm 20–30 phút, nấu ít nước hơn gạo thường để hạt tơi.','công thức ngoài đời, trong game có thể khác','nấu cơm|gạo|món'],
-['Bì','Da heo luộc chín, thái sợi mỏng, trộn với thính gạo và chút tỏi.','công thức ngoài đời, trong game có thể khác','bì|thính|món'],
-['Chả trứng','Trứng vịt trộn thịt băm và nấm mèo, hấp chín, phết lòng đỏ lên mặt rồi hấp thêm chút nữa.','công thức ngoài đời, trong game có thể khác','chả|chả trứng|món'],
-['Trứng ốp','Chiên lửa vừa cho lòng trắng chín, lòng đỏ còn mềm.','công thức ngoài đời, trong game có thể khác','trứng ốp|ốp trứng|món'],
-['Mỡ hành','Hành lá cắt nhỏ, đổ mỡ hoặc dầu nóng lên, thêm chút muối.','công thức ngoài đời, trong game có thể khác','mỡ hành|món'],
-['Nước mắm và đồ chua','Nước mắm pha đường, nước, chanh, tỏi, ớt cho chua ngọt. Cà rốt, củ cải ngâm giấm đường. Ăn kèm dưa leo, cà chua.','công thức ngoài đời, trong game có thể khác','nước mắm|đồ chua|món']],
+com:{q:'mẹo cơm tấm',groups:[
+['Bếp tối: ướp sườn, chả, bì',[
+['Bếp tối mở khi nào','Từ 22 giờ tới 4 giờ sáng, nút Bếp tối ở thẻ tiệm, tab Buổi tối. Có ba việc làm tay: ướp sườn, hấp chả, làm bì, mỗi việc một mẻ. Tối không vào bếp thì sáng không có đồ tự làm.','Hướng dẫn trong game','bếp tối|chuẩn bị|làm trước|món'],
+['Ướp sườn','Tối đa 30 miếng. Kéo khay sườn tươi vào thau, kéo ngón qua lại để dần vừa tay, đừng để rách. Giữ tay vào bát, chai để nêm sả, hành tỏi, đường, nước mắm, mật ong, dầu. Chạm thịt để nếm, xoa bóp cho thấm đều rồi bọc màng. Phải ngấm 4 tiếng nên đừng ướp sát sáng.','Hướng dẫn trong game','ướp|gia vị|cách làm|món'],
+['Hấp chả','Một khuôn 10 miếng: 0,4 kg thịt xay, 3 trứng trộn bún tàu, nấm mèo, nước mắm, thêm 1 lòng đỏ quết mặt. Khuấy đều, đổ khuôn, vuốt phẳng, hấp chừng 25 phút. Xiên que thấy nước hồng nhạt thì quết lòng đỏ, quết sớm bị chìm. Nước trong, chả co tách khuôn là chín. Nhấc lúc còn sống là bỏ cả khuôn.','Hướng dẫn trong game','hấp chả|chả trứng|bì chả|cách làm|món'],
+['Làm bì','Một mẻ 20 phần: 0,5 kg da heo, 0,25 kg thịt nạc luộc sẵn. Vuốt dọc để thái sợi mảnh, đều, rắc thính vừa tay rồi đảo đều.','Hướng dẫn trong game','làm bì|da heo|bì chả|cách làm|món'],
+['Pha nước mắm','Chạm chai nước mắm ở kệ là xong một thố 40 chén, mất 10 phút. Đồ pha có sẵn, không phải nhập.','Hướng dẫn trong game','nước mắm|cách làm|món'],
+['Tự làm có rẻ hơn không','Không. Chả tự làm chừng 5,6k một miếng, mua sẵn 3,5k. Bì tự làm chừng 3,1k một phần, mua sẵn 2,5k. Đổi lại đĩa mới lên được 5 sao và khách sành ăn không chê.','Tính từ giá nhập và tiền ga trong game','tự làm|rẻ hơn'],
+['Làm thêm giữa giờ bán','Chọn Làm việc khác rồi Vào bếp, chỉ dùng nguyên liệu có trong kho. Chả và bì chừng 35 phút, nước mắm 10 phút, sườn ướp phải chờ 4 tiếng.','Hướng dẫn trong game','giữa giờ|làm thêm'],
+['Để qua ngày mất điểm','Mỗi ngày: bì mất 10, sườn ướp 6, chả 5, nước mắm 3. Làm vừa đủ bán hôm sau, nhất là bì.','Hướng dẫn trong game','qua ngày|để lâu|mất điểm'],
+['Mẻ làm dở','Bấm Bỏ mẻ này ở phiếu chấm, hoặc nút kho góc phải rồi chạm dấu X. Nguyên liệu đã dùng thì mất.','Hướng dẫn trong game','bỏ mẻ|làm dở']]],
+['Nướng sườn, ốp la, xếp đĩa',[
+['Vỉ than','Giữa vỉ nóng nhất, hai đầu nguội hơn. Đầu trái không có than: để sườn chín ở đó giữ ấm, không cháy thêm nhưng khô dần.','Hướng dẫn trong game','nướng|vỉ|than|sườn cháy'],
+['Lúc nào lật','Nhìn khói: trắng là đang vàng, xám là sắp cháy. Lửa vừa, lật một lần khoảng giữa chừng là hai mặt vàng đều.','Hướng dẫn trong game','nướng|lật|khói|sườn cháy'],
+['Ấn thử độ chín','Giữ ngón trên miếng: mềm nhũn là sống, đàn hồi là sắp chín, chắc tay là chín, cứng là khô.','Hướng dẫn trong game','nướng|chín|ấn thử'],
+['Lửa bùng','Mỡ nhỏ xuống than làm bùng lửa, cháy mặt dưới. Thấy bùng thì kéo miếng ra chỗ khác. Không cần quạt than.','Hướng dẫn trong game','nướng|lửa bùng|sườn cháy'],
+['Ốp la','Lòng trắng đông, lòng đỏ còn chảy là đẹp. Để lâu thì cạnh cháy, lòng đỏ chín.','Hướng dẫn trong game','ốp la|trứng'],
+['Xếp đĩa','Ăn tại chỗ lấy Đĩa, mang về lấy Hộp xốp. Đĩa nào cũng có đồ chua, dưa leo cà chua, nước mắm. Có sườn thì rưới mỡ hành, trừ khách dặn không hành. Kéo đĩa lên khách để giao.','Hướng dẫn trong game','xếp đĩa|mỡ hành|đồ chua']]],
+['Cách được 5 sao',[
+['Thang điểm','Từ 88 điểm là 5 sao, 72 là 4 sao, 53 là 3 sao.','Hướng dẫn trong game','sao|điểm'],
+['Muốn 5 sao','Phải tự nướng và dùng đồ tự làm từ 70 điểm trở lên. Sườn, bì, chả, xá xíu nhập sẵn thì tối đa 4 sao. Người bán nướng cũng tối đa 4 sao.','Hướng dẫn trong game','sao|điểm'],
+['Cộng và trừ','Nước mắm tự pha: cộng 3. Làm trái lời khách dặn: trừ 12. Cũng bị trừ khi thiếu món, quên nước mắm hay đồ chua, mang về mà bỏ đĩa, để khách chờ lâu. Sườn sống hoặc cháy đen bị trừ nặng.','Hướng dẫn trong game','sao|điểm|trừ điểm'],
+['Khách sành ăn','Cô Ba bán hàng ăn và dân văn phòng hay nhận ra đồ mua sẵn rồi trừ điểm. Đồ tự làm ngon thì không bị chê.','Hướng dẫn trong game','sành ăn|khách']]],
+['Khách và giờ bán',[
+['Giờ bán','6 giờ tới 21 giờ. Đông nhất là giờ cơm trưa và cơm tối, buổi sáng lai rai, đầu chiều vắng.','Hướng dẫn trong game','giờ bán|mở cửa|đông khách|mấy giờ'],
+['Ai gọi gì','Chú xe ôm, anh giao hàng: hai sườn, thêm cơm. Dân văn phòng: đặc biệt. Ông cụ, bà Tư: bì chả, không hành.','Hướng dẫn trong game','khách|gọi món'],
+['Ai thích gì','Chú xe ôm, anh tập gym: sườn xém. Ông cụ, bà Tư: sườn mềm, lòng đỏ chín. Chị văn phòng, cô giáo soi kỹ và chờ ít; ông cụ, bà Tư dễ tính, chờ lâu.','Hướng dẫn trong game','khách|dặn'],
+['Đơn hộp cơm trưa','Từ ngày 5, người văn phòng gần đó đặt vài hộp, shipper lấy sau một hai hôm, giữ tối đa 3 đơn. Thiếu cơm, sườn, hộp xốp hoặc để chờ quá lâu thì hỏng đơn, mất sao.','Hướng dẫn trong game','đơn|hộp cơm|shipper'],
+['Sốp pi Phút','Mở gian tối nay thì sáng mai có đơn, đông giờ trưa và chiều tối. Tiền về qua app, sàn ăn một phần.','Hướng dẫn trong game','đơn|sốp pi|app'],
+['Hai buổi đầu khai trương','Hàng xóm ghé mừng, chịu chờ lâu và không chê đắt.','Hướng dẫn trong game','khai trương'],
+['Khách ngồi ăn','Chạm khách, chọn Mời vào khi còn ghế. Hết ghế thì khách đổi sang mang về hoặc đi.','Hướng dẫn trong game','bàn ghế|ngồi ăn']]],
+['Giá bán và thực đơn',[
+['Tăng giá bao nhiêu','Khách xem cả đơn đắt thêm bao nhiêu so với giá chợ. Thành phố lớn: thêm tới 8k vẫn như thường, thêm 40k không ai mua. Đô thị: 6k và 30k. Tỉnh: 4k và 20k. Tiệm nhiều sao thì khách chịu đắt hơn.','Hướng dẫn trong game','giá bán|tăng giá|bán đắt|giá món'],
+['Giảm giá','Rẻ hơn giá chợ thì thêm tới 25% khách, tính theo giá trung bình các món đang bán.','Hướng dẫn trong game','giá bán|giảm giá|bán rẻ|giá món'],
+['Đổi thực đơn','Nút Thực đơn ở tab Buổi tối, có tác dụng từ sáng mai. Giá từ 50% tới 200% giá chợ. Bỏ một món thì khoảng nửa số khách gọi món đó sẽ đi.','Hướng dẫn trong game','thực đơn|menu|bỏ món'],
+['Xá xíu','Phải bật ở Thực đơn mới bán. Xá xíu nhập theo khay nên đĩa tối đa 4 sao.','Hướng dẫn trong game','xá xíu']]],
+['Nhập hàng',[
+['Nhập lúc nào','Buổi tối ở thẻ tiệm, trả tiền ngay, sáng mai giao. Riêng sườn tươi, thịt xay, da heo, thịt nạc đặt tối nay là dùng được ngay trong bếp tối.','Hướng dẫn trong game','nhập hàng|nguyên liệu'],
+['Hàng dùng ngay','Sườn ướp sẵn 65k khay 5 miếng, bì 25k khay 10 phần, xá xíu 35k khay 5 phần: để 2 ngày. Chả trứng 35k khay 10 miếng: 3 ngày.','Hướng dẫn trong game','nhập hàng|giá nhập|hạn'],
+['Nguyên liệu tự làm','Thịt xay 100k/kg, da heo 60k/kg, thịt nạc 110k/kg: để 2 ngày. Trứng gà 30k vỉ 10 quả: 10 ngày. Gạo tấm 18k/kg: 30 ngày. Ngày giao tính là một ngày, quá hạn là bỏ.','Hướng dẫn trong game','nguyên liệu|giá nhập|hạn|gạo'],
+['Nồi cơm','Bắt buộc, mỗi tiệm một nồi, mua ở TTTM, gian Kinh doanh. Nồi thường 1 triệu, nấu 5 kg một lần. Nồi cỡ đại 3 triệu, 12 kg, cơm ngon hơn nên khách chấm cao hơn. Đổi nồi thì được thu lại nửa giá.','Hướng dẫn trong game','nồi cơm|nấu cơm|gạo'],
+['Điện, ga','Nồi thường 6k một lần cắm, ủ ấm 4k mỗi ngày; nồi cỡ đại 9k và 5k. Ga: hấp chả hoặc luộc bì 4k một mẻ, ốp la 300 đồng một quả.','Hướng dẫn trong game','tiền điện|tiền ga'],
+['Trợ lý nhập hộ','Bật Tự nhập hàng rồi chọn chip tiệm cơm tấm. Người Kỹ tính nhập vừa đủ, người Xông xáo nhập rộng tay, người non tay dễ dư hàng.','Hướng dẫn trong game','trợ lý|nhập hàng']]],
+['Người bán',[
+['Số người','Tuyển tối đa 4. Người bán chỉ chuyển qua lại giữa các tiệm cơm tấm, có tác dụng từ sáng mai.','Hướng dẫn trong game','nhân viên|thuê người|người bán'],
+['Khi bạn vắng','Người bán tự nướng, 3,5 phút một đĩa, tối đa 4 sao, có khi kém một sao. Hết cơm hoặc hết hộp thì khách về, nhưng không chấm sao.','Hướng dẫn trong game','nhân viên|người bán|vắng'],
+['Khi bạn đứng xe','Người bán nhận khách chờ lâu mà bạn chưa nhận. Chạm khách, chọn Để tôi làm để tự phục vụ khách đó.','Hướng dẫn trong game','nhân viên|người bán|đứng xe'],
+['Ăn trưa','Từ 14 giờ. Hôm cả tiệm ăn cơm nhà mà bạn đứng xe 14–15 giờ thì bạn cũng được một đĩa, khỏi tiền ăn trưa.','Hướng dẫn trong game','ăn trưa']]],
+['Nội thất',[
+['Tiệm đẹp','5 triệu + 150k/m². Khách ghé thêm 3%, người khá giả nhất chịu đắt thêm gấp 1,4.','Hướng dẫn trong game','nội thất|nâng cấp|trang trí'],
+['Nhà hàng','Thêm 12 triệu + 350k/m² sau bước Tiệm đẹp. Khách ghé thêm 6%, người khá giả nhất chịu đắt thêm gấp 1,9.','Hướng dẫn trong game','nội thất|nâng cấp|trang trí'],
+['Lưu ý','Không hạ cấp, không chở đi được. Trả mặt bằng thì chỉ lấy lại nửa tiền nâng. Khách bình dân vẫn chê đắt như cũ.','Hướng dẫn trong game','nội thất|nâng cấp|trang trí']]],
+['Mở, đổi, trả mặt bằng',[
+['Tiền dựng','8 triệu + 100k/m², chưa gồm nồi cơm. Thợ làm 2 ngày, thêm một ngày mỗi 25 m². Làm gấp tốn gấp rưỡi, còn nửa số ngày. Những ngày thợ làm được miễn tiền thuê.','Hướng dẫn trong game','vốn|tiền dựng|mở quán'],
+['Lúc nhận tiệm','Có đĩa sứ, 50 hộp xốp. Chưa có nồi cơm, gạo, sườn, bàn ghế.','Hướng dẫn trong game','mở quán|nhận tiệm'],
+['Đổi xôi và cơm tấm','Phải dựng lại từ đầu, sổ tiệm cũ đóng.','Hướng dẫn trong game','đổi tiệm|dựng lại|dời'],
+['Trả mặt bằng','Đồ ăn giữ 14 ngày chờ tiệm cơm tấm khác nhận, quá hạn thì mất; thanh lý được nửa giá vốn. Hộp xốp, bàn ghế chuyển sang tiệm xôi hoặc cơm tấm đều được.','Hướng dẫn trong game','trả mặt bằng|dời'],
+['Hai tiệm cùng khu','Hai tiệm cơm tấm cùng khu chia khách nhiều. Cơm tấm và xôi cùng khu chỉ chia ít.','Hướng dẫn trong game','cùng khu|chia khách']]]],
 tips:[
-['Thứ tự làm một đĩa','Nhóm lò than, nướng sườn và lật cho khéo kẻo cháy, ốp trứng, múc cơm, thêm bì chả, cuối cùng rưới mỡ hành.','Trang chính thức','cách làm|nướng|sườn'],
-['Từ xe đẩy lên tiệm','Có thể bán bằng xe đẩy trước, đủ vốn thì dọn vào tiệm có bàn ghế.','Trang chính thức','xe đẩy'],
-['Canh sườn trước, việc khác sau','Sườn là món dễ cháy nên lật xong mới ốp trứng, múc cơm. Đông khách thì đừng nướng nhiều miếng hơn mức bạn lật kịp.','Phỏng đoán','cháy|sườn|đông khách'],
-...GEN]},
+['Tối: vào bếp','Từ 22 giờ, càng sớm càng tốt. Ướp sườn trước vì phải ngấm 4 tiếng, rồi hấp chả, làm bì, pha một thố nước mắm. Đặt gạo và trứng cho ngày mai.','Rút ra từ hướng dẫn trong game',''],
+['Trưa và tối: tự đứng xe','Đây là lúc đông nhất, và chỉ bạn tự nướng mới lên được 5 sao. Đầu chiều vắng thì giao người bán.','Rút ra từ hướng dẫn trong game',''],
+['Tăng giá trong mức khách không để ý','Thêm tối đa 8k ở thành phố lớn, 6k ở đô thị, 4k ở tỉnh cho cả đơn.','Rút ra từ hướng dẫn trong game',''],
+['Đừng để hết cơm, hết hộp xốp','Thiếu một trong hai là khách bỏ về và hỏng đơn hộp cơm trưa.','Rút ra từ hướng dẫn trong game',''],
+['Khoan nâng nội thất','Chỗ 18 m² lên Tiệm đẹp tốn 7,7 triệu mà khách chỉ thêm 3%, bù lại có thêm người khá giả. Để sau khi quán đã đông.','Rút ra từ hướng dẫn trong game','']]},
 xoi:{q:'mẹo xôi',tips:[
 ['Tối hôm trước','Vào bếp làm nhân: thịt kho, gà xé, xá xíu, đỗ xanh, hành phi.','Trang chính thức','cách làm|làm nhân|nấu nhân|nhân xôi|buổi tối|tối hôm trước'],
 ['Sáng sớm','Đồ xôi rồi bán ngay cho người đi làm, đi học. Khách gọi gì thì xới gói đó.','Trang chính thức','cách làm|đồ xôi|buổi sáng|sáng sớm'],
 ['Từ xe đẩy lên tiệm','Có thể bán bằng xe đẩy trước, đủ vốn thì dọn vào tiệm có bàn ghế.','Trang chính thức','xe đẩy'],
 ['Mở cửa sớm','Khách chính là người đi làm, đi học nên buổi sáng có thể là lúc đông nhất. Làm nhân xong thì ngủ sớm để kịp dậy.','Phỏng đoán','mở cửa|giờ bán|đông khách'],
 ['Chia nhân theo sức bán','Nhân phải làm từ tối nên khó thêm giữa buổi. Ghi loại nào hết trước, tối sau làm loại đó nhiều hơn.','Phỏng đoán','làm nhân|nấu nhân|nhân xôi|hết hàng'],
+['Vốn và thợ','Dựng tiệm 8 triệu + 100k/m². Thợ làm 2 ngày, thêm một ngày mỗi 25 m², được miễn tiền thuê những ngày đó.','Hướng dẫn trong game, mục cơm tấm','vốn|tiền dựng'],
+['Đông hơn cơm tấm','Xôi đông khách hơn cơm tấm nhưng mỗi phần rẻ hơn.','Hướng dẫn trong game, mục cơm tấm','đông khách'],
+['Tăng giá bao nhiêu','Cơm tấm chịu đắt gấp đôi xôi, nên với xôi: thành phố lớn thêm tới 4k, đô thị 3k, tỉnh 2k thì khách vẫn như thường.','Suy ra từ mục cơm tấm trong game','giá bán|tăng giá'],
 ...GEN]}};
 let S={t:[],m2:'',rent:'',hd:'',cash:'',gain:'',near:[],nm:'',kv:'',shop:'',mine:{},ads:[],cost:{},occ:OCC[0][0],fl:'',mo:0,tet:false,tone:''};
 const KEY='diut-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const cost=s=>num(S.cost[s.id])??s.c;
+// xôi và cơm tấm: 8 triệu + 100k/m² theo hướng dẫn trong game; extra: nồi cơm bắt buộc, tính vào tiền cần có
+const cost=(s,o=S)=>num(S.cost[s.id])??(s.pm&&num(o.m2)?Math.round((s.b0+s.pm*num(o.m2))*10)/10:s.c);
 // tiệm của mình ở gần: cùng khu vực, cùng tên đường, hoặc tự bật tắt
 const plain=x=>bare(clean(x||'')).trim(),road=n=>plain(n).replace(/^(so |hem |ngo |duong )+/,'').replace(/^[\d/ ]+[a-z]? /,'').replace(/^(hem |ngo |duong )+/,'').trim();
 const auto=(o,x)=>!!((plain(o.kv)&&plain(o.kv)===plain(x.kv))||(road(o.n??o.nm).length>2&&road(o.n??o.nm)===road(x.n)));
@@ -234,9 +291,9 @@ function rate(o){const mine=link(o);const a=num(o.m2);const R=SH.map(s=>{let p=0
  if(s.g&&a!=null&&a<18)note.push('chưa rõ có mở được dưới 18 m² không');
  const at=mine.filter(x=>x.shop===s.id).map(x=>x.n),dup=at.length>0||(o.near||[]).includes(s.id);if(dup)note.push(at.length?'bạn đã có ở '+at.join(', '):'gần đó đã có');
  return{s,p,up,dn,note,out,dup,off:out||dup}});
- return R.sort((x,y)=>x.off-y.off||y.p-x.p||cost(x.s)-cost(y.s)||x.s.d-y.s.d)}
+ return R.sort((x,y)=>x.off-y.off||y.p-x.p||cost(x.s,o)-cost(y.s,o)||x.s.d-y.s.d)}
 const word=p=>p>=4?'Rất hợp':p>=2?'Hợp':p>=.5?'Tạm được':'Không nên';
-const need=(s,o=S)=>cost(s)+(num(o.rent)||0)*2/1000+1;
+const need=(s,o=S)=>cost(s,o)+(s.extra||0)+(num(o.rent)||0)*2/1000+1;
 function money(s){const c=num(S.cash),n=need(s);if(c==null)return`Nên có khoảng ${vn(n)} triệu`;if(c>=n)return`Đủ tiền mở ngay (cần khoảng ${vn(n)} triệu)`;const g=num(S.gain),w=g?`, chừng ${Math.ceil((n-c)/g)} tuần nữa`:'';return`Cần khoảng ${vn(n)} triệu, còn thiếu ${vn(n-c)} triệu${w}`}
 // kết luận thuê: [mức, tiêu đề, lý do]
 function decide(o){
@@ -289,7 +346,7 @@ function draw(){
  $('sea').innerHTML=FN.filter(sea).sort((x,y)=>(inSea(y)===true)-(inSea(x)===true)).map(f=>`<div><b>${esc(f[0].toUpperCase()+f.slice(1))}</b><span>${seaText(f)}${{true:', <b>đang có</b>',false:', hết mùa'}[inSea(f)]||''}</span></div>`).join('')}
 const rhint=()=>{const t=$('rent').value.trim(),k=toK(t);$('rh').textContent=!t?'Tiền thuê: gõ 500 là 500 nghìn, gõ 1,2 là 1,2 triệu.':k?`Tiền thuê đang hiểu là ${kText(k)} mỗi tuần.`:'Chưa hiểu số tiền thuê này. Gõ kiểu 500 hoặc 1,2.'};
 function foodView(id){const s=SH.find(s=>s.id===id),l=f=>Object.keys(s.w).filter(k=>f(s.w[k])).map(k=>TN[k].toLowerCase()).join(', '),M=S.ads.filter(x=>x.shop===id);
- $(id+'-info').innerHTML=[['Tiệm của bạn',M.length?M.map(x=>`${esc(x.n)}: ${esc(x.m2||'?')} m², ${num(x.rent)?kText(x.rent)+'/tuần':'chưa rõ tiền thuê'}${x.t.filter(t=>s.w[t]).length?'. '+x.t.filter(t=>s.w[t]).map(t=>TN[t]+(s.w[t]>0?' (cộng)':' (trừ)')).join(', '):''}`).join('<br>'):`Chưa có. Lưu mặt bằng ở tab Chọn tiệm rồi chọn ${s.n}.`,''],['Vốn mở',`${vn(cost(s))} triệu, chừng ${s.d} ngày.`,'Xem trong game bản 2.2.9, chỗ 18 m². Sửa được ở tab Mẹo.'],['Chỗ nên chọn',l(v=>v>0)+'.','Phỏng đoán'],['Chỗ nên tránh',l(v=>v<0)+'.','Phỏng đoán']].map(t=>`<article><h3>${t[0]}</h3><p>${t[1][0].toUpperCase()+t[1].slice(1)}</p>${t[2]?`<small>${t[2]}</small>`:''}</article>`).join('')}
+ $(id+'-info').innerHTML=[['Tiệm của bạn',M.length?M.map(x=>`${esc(x.n)}: ${esc(x.m2||'?')} m², ${num(x.rent)?kText(x.rent)+'/tuần':'chưa rõ tiền thuê'}${x.t.filter(t=>s.w[t]).length?'. '+x.t.filter(t=>s.w[t]).map(t=>TN[t]+(s.w[t]>0?' (cộng)':' (trừ)')).join(', '):''}`).join('<br>'):`Chưa có. Lưu mặt bằng ở tab Chọn tiệm rồi chọn ${s.n}.`,''],['Vốn mở',num(S.cost[id])!=null?`${vn(cost(s))} triệu theo giá bạn đã sửa${s.extra?', thêm nồi cơm 1 triệu':''}.`:`8 triệu + 100 nghìn mỗi m². Chỗ 18 m² là 9,8 triệu${s.extra?', thêm nồi cơm thành 10,8 triệu':''}.`,'Hướng dẫn trong game. Sửa được ở tab Mẹo.'],['Chỗ nên chọn',l(v=>v>0)+'.','Phỏng đoán'],['Chỗ nên tránh',l(v=>v<0)+'.','Phỏng đoán']].map(t=>`<article><h3>${t[0]}</h3><p>${t[1][0].toUpperCase()+t[1].slice(1)}</p>${t[2]?`<small>${t[2]}</small>`:''}</article>`).join('')}
 function calc(){Object.keys(FOOD).forEach(foodView);rhint();const v=verdict(),any=S.t.some(t=>!/st$/.test(t)),b=any&&v.best;$('sl').textContent=b?'Tiệm hợp nhất':any?'Kết quả':'Chưa có thông tin';$('sn').textContent=b?star(b.s):any?'Chờ chỗ khác':'Chọn mặt bằng';$('pic').innerHTML=b?`<svg viewBox="0 0 100 124" fill="none" aria-hidden="true">${P[b.s.id]}</svg>`:'';
  const a=num(S.m2),r=num(S.rent),k=a&&r?r/a:0;const mo=SH.find(s=>s.id===S.shop),rm=mo&&v.R.find(r=>r.s===mo),dc=mo?['yes','Đang mở '+mo.n,[rm.out?'Tin ghi chỗ này không mở được loại tiệm này, bạn kiểm tra lại.':`Mức hợp với chỗ này: ${word(rm.p).toLowerCase()}.`,...(rm.dup?['Gần đó có tiệm cùng loại, dễ giành khách nhau.']:[])]]:decide(S);$('say').innerHTML=`<div class="big dec ${dc[0]}">${dc[1]}</div><ul>${dc[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`+(any?[...text(v,1),any?flow():'',k?`Giá thuê ${Math.round(k)} nghìn/m² mỗi tuần, ${k<30?'rẻ':k<=60?'trung bình':'đắt'} so với các tin tuần 15.`:'']:[]).filter(Boolean).map((x,i)=>`<p${i?'':' style="font-weight:600"'}>${esc(x)}</p>`).join('');
  $('rank').innerHTML=v.R.map(r=>`<div class="row${r.off||r.p<.5?' no':''}"><b>${star(r.s)}</b><span class="r">${r.out?'Không mở được':r.dup?'Đã có gần đó':word(r.p)}</span><div class="bar"><i style="width:${r.off?4:Math.max(4,Math.min(100,r.p/7*100))}%"></i></div><span class="s">${vn(cost(r.s))} triệu, chừng ${r.s.d} ngày${r.up.length?'. Cộng: '+r.up.join(', '):''}${r.dn.length?'. Trừ: '+r.dn.join(', '):''}${r.note.length?'. Lưu ý: '+r.note.join(', '):''}</span></div>`).join('');
@@ -297,7 +354,9 @@ function calc(){Object.keys(FOOD).forEach(foodView);rhint();const v=verdict(),an
 const opt=v=>'<option value="">Chưa mở</option>'+SH.map(s=>`<option value="${s.id}"${s.id===v?' selected':''}>${s.n}</option>`).join('');$('shop').innerHTML=opt('');
 const IDS=['nm','kv','shop','m2','rent','hd','cash','gain'];const fill=()=>IDS.forEach(i=>$(i).value=i==='rent'?kBox(S.rent):S[i]);
 const costs=()=>{$('cost').innerHTML=SH.map(s=>`<label for="c-${s.id}">${s.n}</label><input id="c-${s.id}" data-c="${s.id}" inputmode="decimal" value="${esc(S.cost[s.id]??vn(s.c))}">`).join('')};
-const art=t=>`<article><h3>${t[0]}</h3><p>${t[1]}</p><small>${t[2]}</small></article>`;for(const id in FOOD){$(id+'-tips').innerHTML=FOOD[id].tips.map(art).join('');if(FOOD[id].cook)$(id+'-cook').innerHTML=FOOD[id].cook.map(t=>`<article><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('')}
+const art=t=>`<article><h3>${t[0]}</h3><p>${t[1]}</p><small>${t[2]}</small></article>`;for(const id in FOOD){$(id+'-tips').innerHTML=FOOD[id].tips.map(art).join('');}
+$('com-guide').innerHTML=FOOD.com.groups.map((g,i)=>`<details${i?'':' open'}><summary>${g[0]}</summary><div class="tips">${g[1].map(t=>`<article><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('')}</div></details>`).join('');
+$('com-menu').innerHTML='<tr><th scope="col">Món</th><th scope="col">Giá</th><th scope="col">Vốn</th><th scope="col">Lời</th></tr>'+menu.map(m=>`<tr><td>${m.n}</td><td>${m.g}</td><td>${vn(m.v)}</td><td><b>${vn(m.l)}</b></td></tr>`).join('');
 $('tips').innerHTML=TIPS.map(art).join('')+'<article><small>Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.0. Trang chính thức: congoicuadiut.online. Bản 2.3.0: bảng Có gì mới trong game.</small></article>';
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k];
 const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d={...b.dataset};fn(d);draw();save();if(d.k)[...$(id).querySelectorAll('button')].find(x=>x.dataset.k===d.k)?.focus()});
@@ -376,8 +435,8 @@ function ask(q){let c=clean(q),pl=bare(c)===c;const has=k=>{const x=clean(k);if(
  const mq=c.match(/ (?:tháng|thang) (\d+) /);if(!fl&&!oc.length&&!sh.length&&has('hoa')&&(mq?+mq[1]>=1&&+mq[1]<=12:has('mùa'))){const mo=mq?+mq[1]:S.mo,L=FN.filter(f=>sea(f)&&sea(f)!=='tet'&&inSea(f,mo)===true);return mo?[`Tháng ${mo} có hoa theo mùa: ${L.join(', ')||'không có loại nào'}.`,'Hoa quanh năm vẫn bán. Chợ Tết có thêm: '+FN.filter(f=>sea(f)==='tet').join(', ')+'.']:FN.filter(sea).map(f=>`${cap(f)}: ${seaText(f)}.`)}
  if(oc.length){S.occ=oc[0][0];S.fl='';S.tone='';draw();save();return oc.slice(0,2).flatMap(o=>[`${o[0]}: dùng ${o[1].join(', ')}.`,`Tránh ${o[2].join(', ')}.`])}
  if(fl&&!sh.length){S.fl=fl;draw();save();const g=OCC.filter(o=>o[1].includes(fl)).map(o=>o[0]),b=OCC.filter(o=>o[2].includes(fl)).map(o=>o[0]);return[...fInfo(fl),`${cap(fl)} hợp: ${g.join('; ')||'chưa ghi'}.`,b.length?`Tránh: ${b.join('; ')}.`:'']}
- const fd=FOOD[sh[0]?.id];if(fd&&!near&&!dt){const all=has('mẹo')||has('tips')||has('tip')||has('kinh nghiệm'),hit=[...(fd.cook||[]),...fd.tips].filter(t=>t[3].split('|').some(k=>k==='thuế'?/ thuế /.test(c):has(k)));if(all||hit.length)return(all?fd.tips:hit).map(t=>`${t[0]}: ${t[1]}${t[2]==='Trang chính thức'?'':` (${t[2]})`}`)}
- if(sh.length&&!near){const s=sh[0],g=Object.keys(s.w).filter(k=>s.w[k]>0).map(k=>TN[k].toLowerCase()),b=Object.keys(s.w).filter(k=>s.w[k]<0).map(k=>TN[k].toLowerCase()),z={hoa:'18–30 m²',lan:'45–90 m²',st:'từ 95 m²'}[s.id]||'thử 18–30 m² (phỏng đoán)';return[`${star(s)}: vốn ${vn(cost(s))} triệu, chừng ${s.d} ngày. Diện tích ${z}.`,`Nên chọn: ${g.join(', ')}.`,`Tránh: ${b.join(', ')}.`,s.h||'',s.g?'Vốn xem trong game. Chỗ nên chọn và diện tích là phỏng đoán.'+(FOOD[s.id]?` Hỏi “${FOOD[s.id].q}” để xem thêm.`:''):'']}
+ const s0=sh[0]?.id,fd=FOOD[s0];if(fd&&!near&&!dt){const all=has('mẹo')||has('tips')||has('tip')||has('kinh nghiệm'),hit=[...(fd.groups||[]).flatMap(g=>g[1]),...fd.tips].filter(t=>t[3]&&t[3].split('|').some(k=>k==='thuế'?/ thuế /.test(c):has(k)));if(s0==='com'&&(has('lời')||has('lãi')||has('giá món')||has('thực đơn')))return['Lời mỗi đĩa, chưa trừ than, lương, tiền thuê:',...menu.map(m=>`${m.n}: bán ${m.g}k, vốn ${vn(m.v)}k, lời ${vn(m.l)}k.`)];if(all||hit.length)return(all?fd.tips:hit.slice(0,5)).map(t=>`${t[0]}: ${t[1]}${/^(Trang chính thức|Hướng dẫn trong game|Rút ra)/.test(t[2])?'':` (${t[2]})`}`)}
+ if(sh.length&&!near){const s=sh[0],g=Object.keys(s.w).filter(k=>s.w[k]>0).map(k=>TN[k].toLowerCase()),b=Object.keys(s.w).filter(k=>s.w[k]<0).map(k=>TN[k].toLowerCase()),z={hoa:'18–30 m²',lan:'45–90 m²',st:'từ 95 m²'}[s.id]||'thử 18–30 m² (phỏng đoán)';return[`${star(s)}: vốn ${vn(cost(s))} triệu, chừng ${s.d} ngày. Diện tích ${z}.`,`Nên chọn: ${g.join(', ')}.`,`Tránh: ${b.join(', ')}.`,s.h||'',s.g?(s.pm?'Vốn theo hướng dẫn trong game':'Vốn xem trong game')+'. Chỗ nên chọn và diện tích là phỏng đoán.'+(FOOD[s.id]?` Hỏi “${FOOD[s.id].q}” để xem thêm.`:''):'']}
  const stop=new Set(['tiệm','nên','nào','gì','như','thế','là','cho','có','mở','làm','sao','bao','nhiêu','hoa']),W=c.trim().split(' ').filter(w=>w.length>1&&!stop.has(w));
  const T=TIPS.map(t=>{let x=clean(t[0]+' '+t[1]+' '+t[3]);if(pl)x=bare(x);return[W.filter(w=>x.includes(' '+w+' ')).length,t]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,2);
  return T.length?T.map(x=>x[1][0]+': '+x[1][1]):['Sổ chưa có câu trả lời. Thử hỏi về nhãn mặt bằng, tên tiệm, tên hoa hoặc dịp mua hoa.']}
