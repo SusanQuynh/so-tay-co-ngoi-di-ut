@@ -49,7 +49,7 @@ Trang mở lần đầu không có sẵn mặt bằng hay số tiền nào.
 | `FI` | 48 loại hoa và lá: giá, độ bền, mùa |
 | `TONE`, `FILL` | 8 tông màu, hoa phụ và lá |
 | `GX` | Phần cẩm nang ghi thêm cho từng dịp, hiện thành mục riêng |
-| `TIPS` | Mẹo |
+| `TIPS`, `COM` | Mẹo chung, mẹo quán cơm tấm (có ghi nguồn) |
 
 ## Nguồn và giới hạn
 
