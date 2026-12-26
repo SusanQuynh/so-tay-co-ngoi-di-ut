@@ -23,24 +23,11 @@
     {"ten": "Diện tích tiệm hoa", "noiDung": "18–30 m². Dưới 15 m² bị giảm 10%, trên 35 m² tốn tiền thuê mà lợi ít.", "nguon": "Cẩm nang", "tuKhoa": ["diện", "tích", "tiệm", "hoa", "m2"]},
     {"ten": "Diện tích tiệm lan", "noiDung": "90 m² lãi nhất. Vốn nhỏ thì 45–60 m².", "nguon": "Cẩm nang", "tuKhoa": ["diện", "tích", "tiệm", "lan", "m2"]},
     {
-      "ten": "Diện tích siêu thị",
-      "noiDung": "Bắt đầu 95–98 m², vốn khoảng 300–320 triệu. 175–200 m² đủ 132 món. 300–500 m² lãi cao nhất. Từ 200 m² phải thuê bảo vệ.",
-      "nguon": "Cẩm nang",
-      "tuKhoa": ["diện", "tích", "siêu", "thị", "m2", "bảo", "vệ"]
-    },
-    {
       "ten": "Khách sạn",
       "noiDung": "Lô 74–80 m² đủ 20 phòng. Tránh 70–73 m² vì chỉ được 15 phòng. Không xây hai khách sạn cùng hạng trong một khu.",
       "nguon": "Cẩm nang",
       "tuKhoa": ["khách", "sạn", "nhà", "nghỉ", "đất", "phòng"]
     },
-    {
-      "ten": "Mở siêu thị",
-      "noiDung": "Thuê từ 50 m², chọn mục đích Siêu thị. Tin ghi Chỉ siêu thị là mặt bằng lớn. Những ngày thợ dựng được miễn tiền thuê. Kệ, tủ không có sẵn: bấm Sắp xếp, thuê kệ, tủ mát, tủ đông, sạp rau rồi Lưu, sáng mai thợ lắp. Sau đó Nhập hàng và tuyển thu ngân, người châm hàng. Mở cửa 7 giờ tới 22 giờ.",
-      "nguon": "Mây Cơ trong game",
-      "tuKhoa": ["mở", "siêu", "thị", "kệ", "tủ", "thu", "ngân", "châm", "hàng", "giờ"]
-    },
-    {"ten": "Siêu thị", "noiDung": "Giảm 10% cho 3–4 món thiết yếu bán chạy. Hàng cận hạn giảm 50% vào khoảng 17:00.", "nguon": "Cẩm nang", "tuKhoa": ["siêu", "thị", "giảm", "giá", "cận", "hạn"]},
     {
       "ten": "Đơn hoa cưới",
       "noiDung": "Đừng đóng tiệm hoa cuối cùng khi còn đơn cưới: phải hoàn cọc và phạt thêm bằng tiền cọc. Mở tiệm hoa mới trước rồi mới đóng tiệm cũ.",
@@ -138,5 +125,5 @@
   "hoiRieng": {"tuKhoa": "váy cưới", "meo": ["Tiệm váy cưới", "Thuê đồ cưới"]},
   "nguonKhongGhi": ["Trang chính thức", "Hướng dẫn trong game", "Rút ra"],
   "ghiChuNguon": "Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.1. Trang chính thức: congoicuadiut.online. Bản 2.3.0 và 2.3.1: bảng Có gì mới trong game.",
-  "ghiChuVon": "Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.1. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Xôi và cơm tấm nếu không sửa thì tự tính theo diện tích."
+  "ghiChuVon": "Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.1. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Xôi, cơm tấm và siêu thị nếu không sửa thì tự tính theo diện tích."
 }

@@ -1,0 +1,317 @@
+{
+  "goiMo": "mẹo siêu thị",
+  "ghiChuHuongDan": "Tóm tắt từ mục Siêu thị trong game. Bấm từng phần để mở.",
+  "ghiChuDung": "Game chỉ ghi giá ở 50 m² và từ 200 m². Các mức ở giữa là ước tính chia đều. Chưa gồm hàng và kệ tủ.",
+  "ghiChuKe": "Tiền thuê ở mỗi ô là phép chia, chưa tính điện của tủ mát và tủ đông.",
+  "dienTichXem": [50, 75, 100, 150, 200, 300],
+  "ke": [
+    {"ten": "Kệ đôi", "o": 36, "thue": 300},
+    {"ten": "Tủ mát đứng", "o": 12, "thue": 800},
+    {"ten": "Tủ đông nằm", "o": 16, "thue": 500},
+    {"ten": "Sạp rau củ", "o": 6, "thue": 150}
+  ],
+  "nhom": [
+    {
+      "ten": "Mở siêu thị",
+      "meo": [
+        {
+          "ten": "Các bước mở",
+          "noiDung": "Thuê từ 50 m², chọn mục đích Siêu thị. Tin Chỉ siêu thị là mặt bằng lớn. Dựng xong thì thuê kệ tủ ở Sắp xếp, đặt hàng, tuyển thu ngân.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["mở siêu thị", "cách mở", "các bước"]
+        },
+        {
+          "ten": "Tiền dựng",
+          "noiDung": "2,3 triệu/m² ở 50 m², càng rộng càng đắt, từ 200 m² là 4,5 triệu/m². Gồm cửa kính, máy lạnh, quầy thu ngân, xe đẩy, kho. Chưa gồm kệ tủ và hàng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["tiền dựng", "vốn", "bao nhiêu tiền"]
+        },
+        {
+          "ten": "Thời gian dựng",
+          "noiDung": "7 ngày, cộng một ngày mỗi 20 m². Những ngày đó được miễn tiền thuê.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["mấy ngày", "thời gian dựng", "bao lâu"]
+        },
+        {
+          "ten": "Giờ mở cửa",
+          "noiDung": "7 giờ tới 22 giờ. Sáng sớm có nội trợ, chiều tối tan tầm đông nhất.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["giờ mở", "mở cửa", "đông khách", "mấy giờ"]
+        },
+        {
+          "ten": "Tiền ra, tiền vào",
+          "noiDung": "Tiền bán vào két lúc chốt sổ. Điện, lương trừ mỗi tối. Tiền thuê kệ tủ tính theo kỳ tiền nhà.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chốt sổ", "tiền vào", "chi phí"]
+        }
+      ]
+    },
+    {
+      "ten": "Sắp xếp kệ, tủ, quầy",
+      "meo": [
+        {
+          "ten": "Cách xếp",
+          "noiDung": "Bấm Sắp xếp, thuê kệ tủ ở khay dưới, chạm món trên sơ đồ để nhấc rồi kéo để dời. Xanh là đặt được, đỏ là không. Lưu xong thì hôm nay vẫn bán bố cục cũ, sáng mai thợ lắp.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["sắp xếp", "kệ", "bố cục"]
+        },
+        {
+          "ten": "Lối đi",
+          "noiDung": "Từ cửa phải có lối rộng từ 1 m tới mọi kệ, mọi quầy. Trước quầy thu ngân chừa 1,5 m cho khách xếp hàng. Mặt kệ bị chắn thì khách không lấy được hàng mặt đó.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["lối đi", "sắp xếp", "kệ"]
+        },
+        {
+          "ten": "Quầy thu ngân",
+          "noiDung": "Có sẵn theo diện tích: 50 m² có 1 quầy, 200 m² có 3 quầy. Thuê thêm 600 nghìn/tháng, tới 2 quầy ở 50 m² và 6 quầy ở 200 m². Mỗi quầy mở cần một thu ngân.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["quầy", "thu ngân"]
+        },
+        {
+          "ten": "Kệ nào bày gì",
+          "noiDung": "Kệ đôi: đồ khô, gia vị, bánh kẹo, hoá phẩm, nước. Tủ mát: sữa, trứng, đồ mát, nước lạnh. Tủ đông: cá viên, há cảo, kem. Sạp: rau củ quả, hư nhanh. Tủ mát và tủ đông tốn điện.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["kệ", "tủ mát", "tủ đông", "sạp", "bày"]
+        }
+      ]
+    },
+    {
+      "ten": "Khách quen, tiếng vang",
+      "meo": [
+        {
+          "ten": "Vì sao mới mở thì vắng",
+          "noiDung": "Siêu thị không chấm sao. Khách gồm khách vãng lai theo tiếng vang và khách quen. Tiếng vang lên chậm theo vài tuần, vài tháng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["vắng", "khách", "tiếng vang"]
+        },
+        {
+          "ten": "Ba vòng Hôm qua",
+          "noiDung": "Đủ hàng, Giá, Quầy ở màn siêu thị. Vòng nào đỏ là chỗ cần sửa.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["vòng đỏ", "khách", "hài lòng"]
+        },
+        {
+          "ten": "Món khách nhớ giá",
+          "noiDung": "Gạo, dầu ăn, sữa, trứng: bán đắt hơn giá gợi ý thì hài lòng tụt nhanh.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["giá bán", "nhớ giá", "hài lòng", "tăng giá"]
+        },
+        {
+          "ten": "Bày hợp khu",
+          "noiDung": "Khu dân cư, gần chợ: rau, đồ tươi. Khu văn phòng, trường: đồ uống, đồ đông lạnh. Khu trọ: mì, đồ khô rẻ.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["bày", "khu", "bán gì"]
+        },
+        {
+          "ten": "Nhỏ và to khác nhau",
+          "noiDung": "Dưới 100 m²: khách mua lặt vặt, không đòi đủ món, nên bày ít món mà luôn đủ hàng. Siêu thị to: ít lượt hơn, nhiều người đi chợ cả tuần, hoá đơn 1–2 triệu, cần đủ hàng, đủ quầy.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["diện tích", "siêu thị nhỏ", "siêu thị to", "siêu thị lớn"]
+        },
+        {
+          "ten": "Chọn phường",
+          "noiDung": "Phường nhiều nhà khá giả ghé nhiều, giỏ to. Phường nghèo đi chợ, tạp hoá nhiều hơn, ghé ít, mua ít.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["phường", "ở đâu", "khách"]
+        },
+        {
+          "ten": "Xem Số liệu",
+          "noiDung": "Nút Số liệu ở màn siêu thị, Buổi tối: nhóm bán chạy, nhóm ế, món hay hết, món hư nhiều, tồn đủ bán mấy ngày.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["số liệu", "báo cáo"]
+        }
+      ]
+    },
+    {
+      "ten": "Giá bán và khuyến mãi",
+      "meo": [
+        {
+          "ten": "Đổi giá, đổi món",
+          "noiDung": "Chạm kệ trên sơ đồ, chạm một ô rồi chọn Đổi món, Khuyến mãi hoặc Giá bán. Có tác dụng từ sáng mai.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["giá bán", "đổi món", "đổi giá"]
+        },
+        {
+          "ten": "Đắt hay rẻ hơn gợi ý",
+          "noiDung": "Đắt hơn thì ít người mua, món thiết yếu còn làm khách bớt hài lòng. Rẻ hơn thì khách mua thêm chút, lãi mỏng đi.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["giá bán", "tăng giá", "giảm giá"]
+        },
+        {
+          "ten": "Chạy khuyến mãi",
+          "noiDung": "Giảm 10%, 20% hoặc 30%, chạy 3, 7 hoặc 14 ngày, tối đa 8 món cùng lúc. Giảm món nhiều người mua thì khách vãng lai ghé thêm tới 10%.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["khuyến mãi", "giảm giá"]
+        },
+        {
+          "ten": "Coi chừng bán lỗ",
+          "noiDung": "Giảm sâu quá giá nhập là lỗ. Xem dòng Lãi còn trên tấm khuyến mãi.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["khuyến mãi", "bán lỗ", "giảm giá"]
+        }
+      ]
+    },
+    {
+      "ten": "Hàng cận date",
+      "meo": [
+        {
+          "ten": "Đặt mức giảm",
+          "noiDung": "Màn Nhập hàng, tab Chung: chọn giảm 20%, 30% hoặc 50%, có tác dụng từ sáng mai. Từ 17 giờ người làm dán nhãn phần ước không bán kịp.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cận date", "cận hạn", "hết hạn", "hàng hư"]
+        },
+        {
+          "ten": "Không đặt mức thì sao",
+          "noiDung": "Quản lý đi làm hôm đó tự dán giảm 30%. Không giảm thì lô quá hạn bỏ đi, mất giá vốn.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cận date", "cận hạn", "hàng hư"]
+        },
+        {"ten": "Món hư nhanh", "noiDung": "Rau củ quả, sữa, thịt khay.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["hư nhanh", "cận date", "hàng hư"]},
+        {
+          "ten": "Đổi hàng hết hạn",
+          "noiDung": "Nhóm hàng đang ký hợp đồng thì bên lớn nhận lại hàng hết hạn trên kệ, hoàn 50% giá.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["hết hạn", "đổi hàng", "hợp đồng"]
+        }
+      ]
+    },
+    {
+      "ten": "Nhập hàng, nhà cung cấp",
+      "meo": [
+        {
+          "ten": "Bên lớn",
+          "noiDung": "Ký 3 hoặc 6 tháng, cam kết tiền hàng mỗi tháng, đạt thì chiết khấu 2%, 4%, 6%. Được nợ 15 ngày, quá hạn thì ngừng giao.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nhà cung cấp", "nhập hàng", "hợp đồng", "chiết khấu", "nợ"]
+        },
+        {
+          "ten": "Mua lẻ",
+          "noiDung": "Giá cao hơn, giao nhanh hơn, trả khi nhận. Két thiếu thì chỉ nhận phần trả được.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["mua lẻ", "nhập hàng", "nhà cung cấp"]
+        },
+        {
+          "ten": "Kho",
+          "noiDung": "Có kho thường, mát, đông. Hàng lạnh cần tủ kho lạnh, thuê thêm ở màn Nhập hàng. Kho đầy thì không đặt thêm được.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["kho", "nhập hàng"]
+        },
+        {
+          "ten": "Ai đặt hàng",
+          "noiDung": "Có quản lý thì quản lý đặt mỗi tối theo số ngày bạn chọn. Không có thì tự bấm Đặt theo gợi ý. Trợ lý riêng không lo siêu thị.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["đặt hàng", "nhập hàng", "trợ lý", "quản lý"]
+        },
+        {
+          "ten": "Trả mặt bằng",
+          "noiDung": "Bên lớn mua lại hàng còn hạn 60% giá nhập, đang ký hợp đồng thì 70%, rau củ bỏ. Nợ nhà cung cấp phải trả hết một lần.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["trả mặt bằng", "đóng cửa"]
+        }
+      ]
+    },
+    {
+      "ten": "Người làm",
+      "meo": [
+        {
+          "ten": "Ca làm và tuyển",
+          "noiDung": "Hai ca: 7:00–14:30 và 14:30–22:00. Tuyển ở màn Người làm hoặc Buổi tối, tab Siêu thị, sáng mai có hồ sơ.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["ca làm", "tuyển", "nhân viên", "người làm"]
+        },
+        {
+          "ten": "Lương mỗi ca",
+          "noiDung": "Thu ngân 200 nghìn, châm hàng 185 nghìn, bảo vệ 180 nghìn. Quản lý 450 nghìn/ngày. Đây là giá ở đô thị: thành phố lớn ×1,3, tỉnh ×0,8.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["lương", "nhân viên", "thu ngân", "châm hàng", "bảo vệ", "quản lý"]
+        },
+        {
+          "ten": "Cần những ai",
+          "noiDung": "Mỗi quầy mở một thu ngân. Dưới 100 m² mặc định không có người châm hàng, thu ngân tự châm. Từ 200 m² cần bảo vệ mỗi ca, thiếu thì khách bớt hài lòng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nhân viên", "người làm", "châm hàng", "bảo vệ", "mấy người"]
+        },
+        {
+          "ten": "Quản lý làm gì",
+          "noiDung": "Xếp người thay ca nghỉ, đặt hàng mỗi tối, dán giảm hàng cận date, gửi báo cáo tuần tối Chủ nhật. Muốn tự đặt hàng thì tắt Đặt hàng mỗi tối ở thẻ quản lý.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["quản lý"]
+        },
+        {
+          "ten": "Thưởng quản lý",
+          "noiDung": "10–30% lương tháng, thưởng ở chat Mét trong 7 ngày sau tổng kết tháng. Lâu không thưởng, không tăng lương thì quản lý có lúc xin tăng lương, từ chối mà không thưởng lại thì có khi xin nghỉ.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["quản lý", "thưởng"]
+        },
+        {
+          "ten": "Cơm ca",
+          "noiDung": "Bao mỗi người một bữa mỗi ca: thành phố lớn 35–100 nghìn, đô thị 25–65 nghìn, tỉnh 20–45 nghìn. Ăn trưa từ 11 giờ, ăn tối từ 18 giờ, lúc đó quầy bớt người.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cơm ca", "ăn trưa", "lương"]
+        }
+      ]
+    },
+    {
+      "ten": "Tự đứng quầy",
+      "meo": [
+        {
+          "ten": "Quét và tính tiền",
+          "noiDung": "Chạm từng món để quét. Rau củ đặt lên cân rồi In tem. Tiền mặt thì chạm tờ tiền cho đủ số cần thối: thối dư lệch két, thối thiếu khách đòi. Chuyển khoản, thẻ chỉ một chạm.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["đứng quầy", "quét", "thối tiền", "tính tiền"]
+        },
+        {
+          "ten": "Đứng ở đâu",
+          "noiDung": "Còn quầy trống thì bạn mở thêm một quầy. Quầy nào cũng có người thì bạn thay một thu ngân, người đó đi châm hàng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["đứng quầy", "quầy"]
+        },
+        {
+          "ten": "Đồng hồ",
+          "noiDung": "Màn sơ đồ chạy nhanh gấp đôi, có khách ở quầy của bạn thì chậm lại.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["đứng quầy", "đồng hồ"]
+        }
+      ]
+    }
+  ],
+  "meo": [
+    {"ten": "Nhìn ba vòng Hôm qua", "noiDung": "Đủ hàng, Giá, Quầy. Sửa vòng đỏ trước.", "nguon": "Rút ra từ hướng dẫn trong game", "tuKhoa": []},
+    {
+      "ten": "Không để ô trống",
+      "noiDung": "Khách tìm không thấy là mất lượt. Ưu tiên món bán chạy và đồ tươi.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": []
+    },
+    {
+      "ten": "Giữ giá gạo, dầu ăn, sữa, trứng",
+      "noiDung": "Đừng vượt giá gợi ý. Lấy lãi ở món khác.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": []
+    },
+    {
+      "ten": "Chiều tối mở đủ quầy",
+      "noiDung": "Giờ tan tầm đông nhất. Thiếu người thì tự đứng quầy, vì khách chờ lâu sẽ bỏ giỏ.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": []
+    },
+    {
+      "ten": "Tối đặt hàng cho mai",
+      "noiDung": "Không có quản lý thì tự bấm Đặt theo gợi ý. Trợ lý riêng không làm việc này.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": []
+    },
+    {
+      "ten": "Giảm 10% vài món thiết yếu",
+      "noiDung": "Chọn 3–4 món bán chạy để kéo khách. Hàng cận hạn giảm 50% từ 17 giờ.",
+      "nguon": "Cẩm nang",
+      "tuKhoa": ["khuyến mãi"]
+    },
+    {
+      "ten": "Diện tích nên thuê",
+      "noiDung": "Vốn vừa thì 95–98 m², tổng vốn khoảng 300–320 triệu. 175–200 m² bày đủ 132 món. 300–500 m² lãi cao nhất.",
+      "nguon": "Cẩm nang",
+      "tuKhoa": ["diện tích", "m2"]
+    }
+  ]
+}

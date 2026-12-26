@@ -9,6 +9,7 @@ Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.1). Giao di�
 - Tra hoa theo 26 dịp, kèm mùa bán, giá nhập và số ngày để được. Chọn tháng trong game để biết hoa nào hết mùa.
 - Chọn thêm tông màu khách dặn để lọc hoa vừa đúng dịp vừa đúng tông.
 - Tab cơm tấm theo hướng dẫn trong game: việc mỗi ngày, lời mỗi đĩa, bếp tối, nướng, sao, giá, nhập hàng.
+- Tab siêu thị: việc mỗi ngày, tiền dựng và số ngày theo diện tích, tiền thuê kệ tủ, hướng dẫn trong game, vốn và siêu thị đã mở.
 - Tab nấu ăn: 52 công thức ở Bếp trong game, lọc theo loại món và đồ đang có.
 - Tab tiệm xôi: mẹo có ghi nguồn, vốn, chỗ nên chọn và quán đã mở.
 - Mẹo và vốn mở tiệm (sửa được giá).
@@ -77,6 +78,7 @@ Lệnh này báo lỗi cú pháp, thiếu trường, trùng tên và tên hoa, n
 | `data/hoa.json` | Hoa: giá, độ bền, mùa; tông màu; hoa phụ và lá; dịp nên dùng, nên tránh, phần cẩm nang ghi thêm |
 | `data/com-tam.json` | Thực đơn, giá nhập mỗi phần, hướng dẫn và mẹo cơm tấm |
 | `data/xoi.json` | Mẹo tiệm xôi |
+| `data/sieu-thi.json` | Hướng dẫn và mẹo siêu thị, loại kệ tủ và tiền thuê, các diện tích hiện trong bảng tiền dựng |
 | `data/nau-an.json` | Công thức, loại món, tên gọi khác của nguyên liệu, mẹo nấu |
 | `data/meo.json` | Mẹo chung (`meoChung` hiện cả ở tab Xôi), dòng ghi nguồn, phiên bản game của giá vốn |
 
@@ -85,6 +87,7 @@ Lệnh này báo lỗi cú pháp, thiếu trường, trùng tên và tên hoa, n
 - Số liệu mặt bằng: cẩm nang người chơi congoicuadiut.my.to, không ghi phiên bản.
 - Mùa hoa, giá nhập, độ bền: cẩm nang trên; 9 loại hoa theo mùa đã đối chiếu với ảnh chợ hoa đêm trong game.
 - Vốn mở tiệm: ảnh chụp trong game bản 2.2.9, tuần 15, chỗ 18 m².
+- Siêu thị: theo hướng dẫn trong game. Game chỉ ghi tiền dựng ở 50 m² và từ 200 m², các mức ở giữa do trang chia đều; 30 triệu hàng và kệ tủ là ước tính.
 - Tiệm váy cưới (bản 2.3.0) chưa có số liệu nên chưa xếp hạng.
 - Tiệm có dấu `*` là phỏng đoán.
 - Điểm xếp hạng và ngưỡng thuê do công cụ tự đặt, không phải công thức của game.
