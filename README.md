@@ -9,7 +9,7 @@ Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.1). Giao di�
 - Tra hoa theo 26 dịp, kèm mùa bán, giá nhập và số ngày để được. Chọn tháng trong game để biết hoa nào hết mùa.
 - Chọn thêm tông màu khách dặn để lọc hoa vừa đúng dịp vừa đúng tông.
 - Tab cơm tấm theo hướng dẫn trong game: việc mỗi ngày, lời mỗi đĩa, bếp tối, nướng, sao, giá, nhập hàng.
-- Tab tiệm lan: cách chọn lan (bấm yêu cầu của đơn để biết mua gì, độ nở, mua ở đâu), việc mỗi ngày, bảng chấm điểm chậu, giá bán, tiền dựng, số ngày, sức chứa theo diện tích và hướng dẫn trong game.
+- Tab tiệm lan: cách chọn lan (bấm yêu cầu của đơn, nhập số chậu và cây đã có trong kho để biết cần đặt bao nhiêu cây, độ nở, mua ở đâu), việc mỗi ngày, bảng chấm điểm chậu, giá bán, tiền dựng, số ngày, sức chứa theo diện tích và hướng dẫn trong game.
 - Tab siêu thị: việc mỗi ngày, tiền dựng và số ngày theo diện tích, tiền thuê kệ tủ, hướng dẫn trong game.
 - Tab nấu ăn: 52 công thức ở Bếp trong game, lọc theo loại món và đồ đang có.
 - Tab tiệm xôi: mẹo có ghi nguồn.

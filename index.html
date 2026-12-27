@@ -92,7 +92,7 @@ main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 <div id="loc-the-o"><span class="lb" id="lb-the"></span><div class="chips" id="loc-the" role="group" aria-labelledby="lb-the"></div></div>
 <div><span class="lb" id="lb-mau"><small id="loc-toi"></small></span><div class="chips" id="loc-mau" role="group" aria-labelledby="lb-mau"></div></div>
 <div><span class="lb" id="lb-mien"></span><div class="chips" id="loc-mien" role="group" aria-labelledby="lb-mien"></div></div>
-<div class="o"><div><label for="loc-thang"></label><select id="loc-thang"></select></div><div><label for="loc-dem"></label><input id="loc-dem" inputmode="numeric" autocomplete="off"></div><div><label for="loc-bong"></label><input id="loc-bong" inputmode="numeric" autocomplete="off"></div><button id="loc-xoa"></button></div></div>
+<div class="o"><div><label for="loc-soChau"></label><input id="loc-soChau" inputmode="numeric" autocomplete="off"></div><div><label for="loc-co"></label><input id="loc-co" inputmode="numeric" autocomplete="off"></div><div><label for="loc-thang"></label><select id="loc-thang"></select></div><div><label for="loc-dem"></label><input id="loc-dem" inputmode="numeric" autocomplete="off"></div><div><label for="loc-bong"></label><input id="loc-bong" inputmode="numeric" autocomplete="off"></div><button id="loc-xoa"></button></div></div>
 <div class="kq" id="loc-kq" aria-live="polite"></div><p class="s" id="loc-gc"></p>
 <div class="gd" style="margin-top:12px"><details><summary id="loc-vs"></summary><div class="tips" id="lan-chon"></div></details></div>
 <h2 style="margin-top:28px" id="h-lan-hangNgay"></h2><div class="tips" id="lan-tips" style="margin-top:12px"></div>
@@ -111,28 +111,32 @@ main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 $('f').addEventListener('submit',e=>e.preventDefault());
-// bộ lọc cách chọn lan: F là locLan, c là các yêu cầu đã chọn (để trống được). dem, bong: số hoặc null
+// bộ lọc cách chọn lan: F là locLan, c là các yêu cầu đã chọn (để trống được). dem, bong, soChau, co: số hoặc null
 // <locTinh>
 function locTinh(F,c){
  const sub=(x,o)=>x.replace(/\{(\w+)\}/g,(m,k)=>o[k]??m),tim=(a,m)=>a.find(x=>x.ma===m),C=F.cau,N=F.nhan,O=F.no;
  const chau=tim(F.chau,c.chau),the=tim(F.the,c.the),mien=tim(F.mien,c.mien),mau=c.mau.map(m=>tim(F.mau,m)).filter(Boolean);
  const ten=mau.map(m=>m.ten.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' và $1'),trong=F.mauTetThang.includes(c.thang)?F.mauTet:F.mauBoTrong,vom=!!chau?.khay;
- let mua=!chau?(ten?ten[0].toUpperCase()+ten.slice(1):trong):sub(C[(vom?'khay':'mua')+(ten?'':'Trong')],{canh:chau.canh,khay:Math.max(chau.khay??0,mau.length),mau:ten||trong});
- if(vom&&mau.length>1)mua+='. '+C.chum;
+ // 1 cành là 1 cây; chậu vòm đặt theo khay, mỗi khay một tông. can: số cần, dat: số còn phải đặt. Chưa chọn chậu thì chưa tính
+ const soChau=c.soChau??1,co=c.co??0,canhKhay=F.canhMoiKhay,can=chau&&(vom?Math.max(Math.ceil(soChau*chau.canh/canhKhay),mau.length):soChau*chau.canh);
+ const dat=chau&&Math.max(0,can-co),du=dat===0,kho=co&&chau?sub(C.daCo,{can,co}):'';
+ let mua=!chau?sub(C.chuaChau,{mau:ten?ten[0].toUpperCase()+ten.slice(1):trong}):du?sub(C.du,{kho}):sub(C[(vom?'khay':'mua')+(ten?'':'Trong')],{so:dat,khay:dat,canhKhay,mau:ten||trong,kho});
+ if(chau&&mau.length>1)mua+='. '+(vom?C.chum:C.chia);
  // mỗi đêm nở r bông: miền lạnh vào mùa lạnh thì chậm, mùa nóng thì nhanh. 1e-9 để khỏi lệch vì số lẻ
  const T=c.bong??O.bongMau,n=c.dem??0,r=O.lanhThang.includes(c.thang)&&c.mien===O.lanhMien?O.lanh:O.nongThang.includes(c.thang)?O.nong:1;
  const tren=d=>Math.floor(T*O.den-d*r+1e-9);let cho=0;while(tren(n-cho)<0)cho++;
- let lo=Math.max(0,Math.ceil(T*O.tu-n*r-1e-9)),hi=tren(n);
- // cây ít bông: không số nguyên nào lọt vào khoảng thì lấy số gần giữa khoảng nhất
- if(!cho&&lo>hi)lo=hi=Math.min(T,Math.max(0,Math.round((O.tu+O.den)/2*T-n*r)));
- const no=lo===hi?String(lo):`${lo}–${hi}`;
- const noi=!mien||c.dem==null?(vom?C.noiChungVom:C.noiChung):c.dem>=mien.dem?(c.dem===mien.dem?C.vuaSat:C.vua):vom?sub(C.vomTre,{mien:mien.ten,dem:mien.dem}):C.cho;
+ // cây ít bông: không số nguyên nào lọt vào khoảng thì lấy số gần giữa khoảng nhất. som: còn sớm quá
+ const khoang=(d,som)=>{let a=Math.max(0,Math.ceil(T*O.tu-d*r-1e-9)),b=tren(d);if(!som&&a>b)a=b=Math.min(T,Math.max(0,Math.round((O.tu+O.den)/2*T-d*r)));return[a,b]},chu=([a,b])=>a===b?String(a):`${a}–${b}`;
+ const[lo,hi]=khoang(n,cho);
+ const noi=!mien||c.dem==null?(vom?sub(C.noiChungVom,{canhKhay}):C.noiChung):c.dem>=mien.dem?(c.dem===mien.dem?C.vuaSat:C.vua):vom?sub(C.vomTre,{mien:mien.ten,dem:mien.dem}):C.cho;
  const dep=mau.length&&chau?.chauDep!==false?F.chauDep.filter(d=>mau.every(m=>d.hop.includes(m.ma))).map(d=>d.ten).join(', '):'';
+ // đủ cây trong kho thì không còn chuyện mua: chỉ ghi độ nở phải đạt tới ngày lấy
  const dong=[[N.mua,mua],[N.dang,chau?.dang??(the?the.canh:F.theBoTrong)],
-  [N.no,cho?sub(C.noSom,{dem:cho}):sub(c.dem==null?C.noNgay:C.no,{no,tong:T})],[N.noiMua,noi]];
- if(chau)dong.push([N.chau,chau.mua]);
+  [N.no,du?sub(C.noNgay,{no:chu(khoang(0)),tong:T}):cho?sub(C.noSom,{dem:cho}):sub(c.dem==null?C.noNgay:C.no,{no:chu([lo,hi]),tong:T})]];
+ if(!du)dong.push([N.noiMua,noi]);
+ if(chau)dong.push([N.chau,soChau>1?sub(C.nhieuChau,{so:soChau,chau:chau.mua}):chau.mua]);
  if(dep)dong.push([N.chauDep,dep]);
- if(chau&&mau.length<2)dong.push([N.gia,sub(mau.length?C.gia:C.giaTrong,{gia:Math.round(chau.gia*(mau[0]?.heSo??1))})]);
+ if(chau&&mau.length<2){const gia=Math.round(chau.gia*(mau[0]?.heSo??1)),moi=sub(mau.length?C.gia:C.giaTrong,{gia});dong.push([N.gia,soChau>1?sub(C.giaTong,{gia:moi,tong:gia*soChau}):moi])}
  return{dong,lo,hi,cho};
 }
 // </locTinh>
@@ -271,25 +275,26 @@ const LL=dLan.locLan,LOC={chau:'',the:'',mau:[],mien:'',thang:null},loc={...LOC}
 $('loc-h').textContent=LL.tieuDe;$('loc-hd').textContent=LL.huongDan;$('loc-gc').textContent=LL.ghiChu;$('loc-bong').placeholder=LL.no.bongMau;
 for(const k of['chau','the','mien'])$('lb-'+k).textContent=LL.o[k];
 $('lb-mau').prepend(LL.o.mau+' ');
-for(const k of['thang','dem','bong'])document.querySelector(`label[for=loc-${k}]`).textContent=LL.o[k];
-const GH=LL.gioiHan;$('loc-dem').placeholder=`${GH.dem.tu}–${GH.dem.den}`;$('loc-xoa').textContent=LL.xoa;$('loc-vs').textContent=LL.viSao;
+for(const k of['soChau','co','thang','dem','bong'])document.querySelector(`label[for=loc-${k}]`).textContent=LL.o[k];
+const GH=LL.gioiHan;$('loc-dem').placeholder=`${GH.dem.tu}–${GH.dem.den}`;for(const k of['soChau','co'])$('loc-'+k).placeholder=GH[k].tu;$('loc-xoa').textContent=LL.xoa;$('loc-vs').textContent=LL.viSao;
 for(const[k,v]of Object.entries(dLan.tieuDe))$('h-lan-'+k).textContent=v;
 $('loc-thang').innerHTML='<option value="">Chưa chọn</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}">Tháng ${i+1}</option>`).join('');
-const toiDa=()=>LL.chau.find(x=>x.ma===loc.chau)?.mauToiDa??GH.mauToiDa;
+const chauChon=()=>LL.chau.find(x=>x.ma===loc.chau),toiDa=()=>chauChon()?.mauToiDa??GH.mauToiDa;
 // ô số: để trống hoặc ngoài khoảng thì coi như chưa nhập, ô ngoài khoảng được tô viền
 const soO=(id,{tu:a,den:b})=>{const e=$(id),t=e.value.trim(),ok=/^\d+$/.test(t)&&+t>=a&&+t<=b;e.setAttribute('aria-invalid',!!t&&!ok);return ok?+t:null};
-function locVe(){const c=LL.chau.find(x=>x.ma===loc.chau),thang=loc.thang??S.mo;
+function locVe(){const c=chauChon(),thang=loc.thang??S.mo;
  for(const k of['chau','the','mien'])$('loc-'+k).innerHTML=LL[k].map(x=>btn(loc[k]===x.ma,x.ma,x.ten)).join('');
  $('loc-mau').innerHTML=LL.mau.map(x=>btn(loc.mau.includes(x.ma),x.ma,x.ten)).join('');$('loc-toi').textContent=sub(LL.toiDa,{so:toiDa()});
- $('loc-the-o').hidden=!!c?.dang;$('loc-thang').value=thang||'';
- $('loc-kq').innerHTML=locTinh(LL,{...loc,thang,dem:soO('loc-dem',GH.dem),bong:soO('loc-bong',GH.bong)}).dong.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')}
+ $('loc-the-o').hidden=!!c?.dang;document.querySelector('label[for=loc-co]').textContent=LL.o[c?.khay?'coKhay':'co'];$('loc-thang').value=thang||'';
+ $('loc-kq').innerHTML=locTinh(LL,{...loc,thang,dem:soO('loc-dem',GH.dem),bong:soO('loc-bong',GH.bong),soChau:soO('loc-soChau',GH.soChau),co:soO('loc-co',GH.co)}).dong.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')}
 const locOn=(k,fn)=>$('loc-'+k).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.k;fn(m);locVe();[...$('loc-'+k).querySelectorAll('button')].find(x=>x.dataset.k===m)?.focus()});
-for(const k of['chau','the','mien'])locOn(k,m=>{loc[k]=loc[k]===m?'':m;loc.mau=loc.mau.slice(-toiDa())});
+// đổi giữa chậu vòm và chậu khác thì xóa số đã có: đơn vị khác nhau (khay, cây)
+for(const k of['chau','the','mien'])locOn(k,m=>{const vom=!!chauChon()?.khay;loc[k]=loc[k]===m?'':m;loc.mau=loc.mau.slice(-toiDa());if(vom!==!!chauChon()?.khay)$('loc-co').value=''});
 // chọn quá số tông thì bỏ tông chọn trước nhất
 locOn('mau',m=>loc.mau=loc.mau.includes(m)?loc.mau.filter(x=>x!==m):[...loc.mau,m].slice(-toiDa()));
 $('loc-thang').onchange=e=>{loc.thang=+e.target.value;locVe()};
-for(const id of['loc-dem','loc-bong'])$(id).addEventListener('input',locVe);
-$('loc-xoa').onclick=()=>{Object.assign(loc,LOC);$('loc-dem').value=$('loc-bong').value='';locVe()};
+for(const id of['loc-soChau','loc-co','loc-dem','loc-bong'])$(id).addEventListener('input',locVe);
+$('loc-xoa').onclick=()=>{Object.assign(loc,LOC);for(const k of['soChau','co','dem','bong'])$('loc-'+k).value='';locVe()};
 const tb=(h,r)=>'<tr>'+h.map(x=>`<th scope="col">${esc(x)}</th>`).join('')+'</tr>'+r.map(r=>'<tr>'+r.map(x=>`<td>${esc(x)}</td>`).join('')+'</tr>').join('');
 {const s=SH.find(s=>s.id==='lan'),c=dLan.sucChua,kep=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(+v.toFixed(6))));
  $('lan-diem').innerHTML=tb(dLan.cot.diem,dLan.diem.map(d=>[d.ten,d.diem,d.cach]));
