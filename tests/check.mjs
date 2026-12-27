@@ -39,7 +39,12 @@ check(D.xoi,{goiMo:'s',ghiChu:'s',meo:[tip]},'xoi');
 check(D['sieu-thi'],{goiMo:'s',ghiChuHuongDan:'s',ghiChuDung:'s',ghiChuKe:'s',dienTichXem:['n'],ke:[{ten:'s',o:'n',thue:'n'}],nhom:[{ten:'s',meo:[tip]}],meo:[tip]},'sieu-thi');
 check(D.lan,{goiMo:'s',ghiChuHuongDan:'s',ghiChuDung:'s',ghiChuDiem:'s',ghiChuGia:'s',dienTichXem:['n'],
  sucChua:{cayMoiM2:'n',cayNho:'n',cayTo:'n',m2MoiChau:'n',chauNho:'n',chauTo:'n'},diem:[{ten:'s',diem:'n',cach:'s'}],gia:[{ten:'s',gia:'n'}],
- nhom:[{ten:'s',meo:[tip]}],chonLan:[tip],meo:[tip]},'lan');
+ nhom:[{ten:'s',meo:[tip]}],chonLan:[tip],meo:[tip],
+ locLan:{tieuDe:'s',huongDan:'s',chau:[{ma:'s',ten:'s',canh:'n',gia:'n',mua:'s',mauToiDa:'n','khay?':'n'}],the:[{ma:'s',ten:'s',canh:'s'}],theBoTrong:'s',theMini:'s',theVom:'s',
+  mau:[{ma:'s',ten:'s',heSo:'n'}],mauBoTrong:'s',mauTet:'s',mauTetThang:['n'],mien:[{ma:'s',ten:'s',dem:'n'}],
+  no:{tu:'n',den:'n',bongMau:'n',lanhThang:['n'],lanhMien:'s',lanh:'n',nongThang:['n'],nong:'n'},chauDep:[{ten:'s',hop:['s']}],ghiChu:'s',
+  nhan:{mua:'s',dang:'s',no:'s',noiMua:'s',chau:'s',chauDep:'s',gia:'s'},
+  cau:{mua:'s',muaTrong:'s',khay:'s',khayTrong:'s',chum:'s',no:'s',noNgay:'s',noSom:'s',vua:'s',vuaSat:'s',cho:'s',vomTre:'s',noiChung:'s',noiChungVom:'s',gia:'s',giaTrong:'s'}}},'lan');
 check(D['nau-an'],{loai:map('s'),cach:map('s'),rauThem:'s',tenRieng:['s'],
  mon:[{ten:'s',phan:'n',loai:'s',cach:'s',nguyenLieu:['s'],'themRau?':'b','donVi?':'s','hoiChat?':'b'}],
  tenKhac:map(['s']),meo:[{ten:'s',noiDung:'s'}],ghiChu:'s',ghiChuTu:'s'},'nau-an');
@@ -109,4 +114,30 @@ const html=read('index.html');
 const titles=[...M.meo,...M.meoChung,...X.meo,...C.meo,...C.nhom.flatMap(g=>g.meo),...U.meo,...U.nhom.flatMap(g=>g.meo),...N.meo,...lanTips].map(t=>t.ten);
 for(const s of new Set([...N.mon.map(d=>d.ten),...titles,...occs,...flowers]))if(s.trim().includes(' ')&&!ALLOW.has(s))ok(!html.includes(s),`index.html còn nội dung: "${s}"`);
 ok(/connect-src 'self' https:\/\/api\.github\.com;/.test(html),'CSP connect-src chưa đúng');
+// bộ lọc cách chọn lan (locLan trong data/lan.json)
+const F=L.locLan;
+for(const k of['chau','the','mau','mien']){ok(F[k].length,`locLan.${k}: trống`);uniq(F[k].map(x=>x.ma),`locLan.${k}: mã`);uniq(F[k].map(x=>x.ten),`locLan.${k}: tên`)}
+F.chauDep.forEach(c=>inSet(c.hop,new Set(F.mau.map(m=>m.ma)),`locLan.chauDep ${c.ten}`));uniq(F.chauDep.map(c=>c.ten),'locLan.chauDep');
+ok(F.no.tu>0&&F.no.tu<F.no.den&&F.no.den<=1,'locLan.no: cần 0 < tu < den <= 1');ok(F.no.lanh>0&&F.no.nong>0,'locLan.no: lanh, nong phải lớn hơn 0');
+ok(Number.isInteger(F.no.bongMau)&&F.no.bongMau>=1&&F.no.bongMau<=30,'locLan.no.bongMau: cần số 1–30');
+for(const k of['mauTetThang','lanhThang','nongThang'])ok((F[k]??F.no[k]).every(m=>Number.isInteger(m)&&m>=1&&m<=12),`locLan.${k}: tháng phải từ 1 tới 12`);
+ok(F.mien.every(m=>m.dem>0),'locLan.mien: dem phải lớn hơn 0');inSet([F.no.lanhMien],new Set(F.mien.map(m=>m.ma)),'locLan.no.lanhMien');
+F.mau.forEach(m=>ok(m.heSo>0,`locLan.mau ${m.ten}: heSo`));
+for(const c of F.chau){const ten=c.ma==='mini'?'Lan mini':c.khay?`Lan vòm ${c.canh} cành`:`Lan ${c.canh} cành`,g=L.gia.find(g=>g.ten===ten);
+ ok(g&&g.gia===c.gia,`locLan.chau ${c.ten}: giá không khớp bảng gia "${ten}"`);ok(c.canh>0&&c.mauToiDa>=1&&(!c.khay||c.khay*10===c.canh),`locLan.chau ${c.ten}: canh, khay, mauToiDa không hợp lệ`)}
+for(const[k,names]of Object.entries({mua:['canh','mau'],muaTrong:['canh','mau'],khay:['khay','mau'],khayTrong:['khay','mau'],chum:[],no:['no','tong'],noNgay:['no','tong'],noSom:['dem'],vua:[],vuaSat:[],cho:[],vomTre:['mien','dem'],noiChung:[],noiChungVom:[],gia:['gia'],giaTrong:['gia']}))
+ for(const[all,name]of F.cau[k].matchAll(/\{([^{}]*)\}/g))ok(names.includes(name),`locLan.cau.${k}: không có ${all}`);
+// hàm tính của bộ lọc nằm giữa hai dòng đánh dấu trong index.html
+const code=html.match(/\/\/ <locTinh>\n([\s\S]*?)\/\/ <\/locTinh>/);
+ok(code,'index.html: thiếu hàm locTinh');
+if(code&&!bad.length){const locTinh=new Function(code[1]+'return locTinh')(),goc={chau:'',the:'',mau:[],mien:'',thang:0,dem:null,bong:null};
+ const t=(c,w)=>{const r=locTinh(F,{...goc,...c});for(const k in w)ok(r[k]===w[k],`locTinh ${JSON.stringify(c)}: ${k} là ${r[k]}, cần ${w[k]}`);ok(r.dong.every(d=>d.every(x=>x&&!/NaN|undefined|null|[{}]/.test(x))),`locTinh ${JSON.stringify(c)}: dòng hỏng`)};
+ t({},{lo:7,hi:9,cho:0});t({dem:0},{lo:7,hi:9});t({dem:4},{lo:3,hi:5});t({mien:'bac',thang:1,dem:5},{lo:4,hi:6});t({thang:6,dem:4},{lo:2,hi:4});
+ t({dem:12},{cho:3});t({bong:1},{lo:1,hi:1});
+ // chậu mini không có kiểu Quảng Châu; mỗi khay lan chỉ một tông nên chậu vòm nhiều tông cần thêm khay
+ const dg=(c,k)=>locTinh(F,{...goc,...c}).dong.find(d=>d[0]===k)?.[1];
+ ok(dg({chau:'mini',mau:['trang']},F.nhan.chauDep)===undefined,'locTinh: chậu mini không có kiểu Quảng Châu');
+ ok(dg({chau:'c3',mau:['trang']},F.nhan.chauDep),'locTinh: 3 cành trắng phải có chậu hợp tông');
+ for(const[c,m,k]of[['v20',[],2],['v20',['trang','tim','hong','vang'],4],['v30',['trang'],3],['v30',['trang','tim','hong','vang'],4]])ok(dg({chau:c,mau:m},F.nhan.mua).startsWith(k+' khay'),`locTinh ${c} ${m.length} tông: cần ${k} khay`);
+ for(const c of['',...F.chau.map(x=>x.ma)])for(const th of['',...F.the.map(x=>x.ma)])for(const mau of[[],['vang'],['vang','trang']])for(const mien of['','nam','bac'])for(const dem of[null,0,3,30])for(const bong of[null,1,30])t({chau:c,the:th,mau,mien,dem,bong,thang:12},{})}
 done();

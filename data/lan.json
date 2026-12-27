@@ -557,6 +557,67 @@
       ]
     }
   ],
+  "locLan": {
+    "tieuDe": "Cách chọn lan",
+    "huongDan": "Bấm yêu cầu của đơn. Không rõ thì bỏ trống.",
+    "chau": [
+      {"ma": "mini", "ten": "Mini", "canh": 1, "gia": 500, "mua": "chậu sứ mini 60 nghìn", "mauToiDa": 1},
+      {"ma": "c3", "ten": "3 cành", "canh": 3, "gia": 1300, "mua": "chậu sứ 120 nghìn", "mauToiDa": 2},
+      {"ma": "c5", "ten": "5 cành", "canh": 5, "gia": 2100, "mua": "chậu sứ 200 nghìn", "mauToiDa": 2},
+      {"ma": "v20", "ten": "Vòm 20", "canh": 20, "gia": 6700, "mua": "chậu khảm 900 nghìn", "mauToiDa": 4, "khay": 2},
+      {"ma": "v30", "ten": "Vòm 30", "canh": 30, "gia": 10200, "mua": "chậu khảm 1,5 triệu", "mauToiDa": 4, "khay": 3}
+    ],
+    "the": [
+      {"ma": "dung", "ten": "Đứng", "canh": "Toàn cành đứng, có cành dài để giữa"},
+      {"ma": "thac", "ten": "Thác", "canh": "1 cành đứng dài để giữa, còn lại cành rủ dài"},
+      {"ma": "thacben", "ten": "Thác một bên", "canh": "Cành rủ cho một bên, cành đứng cho bên kia"},
+      {"ma": "ru", "ten": "Rủ cả chậu", "canh": "Toàn cành rủ"}
+    ],
+    "theBoTrong": "Toàn cành đứng, có cành dài để giữa",
+    "theMini": "Cành đứng dài",
+    "theVom": "Dáng nào cũng được, chỉnh từng chùm lúc ghép",
+    "mau": [
+      {"ma": "trang", "ten": "Trắng", "heSo": 1},
+      {"ma": "tim", "ten": "Tím", "heSo": 1},
+      {"ma": "hong", "ten": "Hồng phấn", "heSo": 1.1},
+      {"ma": "timdo", "ten": "Tím đỏ", "heSo": 1.15},
+      {"ma": "dom", "ten": "Trắng đốm tím", "heSo": 1.2},
+      {"ma": "vang", "ten": "Vàng", "heSo": 1.25}
+    ],
+    "mauBoTrong": "Trắng hoặc tím, rẻ nhất",
+    "mauTet": "Trắng, tím rẻ nhất. Khách Tết hay xin tím đỏ, vàng",
+    "mauTetThang": [12, 1],
+    "mien": [{"ma": "nam", "ten": "Nam", "dem": 1}, {"ma": "trung", "ten": "Trung", "dem": 2}, {"ma": "bac", "ten": "Bắc", "dem": 3}],
+    "no": {"tu": 0.7, "den": 0.95, "bongMau": 10, "lanhThang": [12, 1, 2], "lanhMien": "bac", "lanh": 0.6, "nongThang": [5, 6, 7, 8], "nong": 1.25},
+    "chauDep": [
+      {"ten": "men lam", "hop": ["trang", "tim"]},
+      {"ten": "men rạn ngọc", "hop": ["trang", "hong"]},
+      {"ten": "phấn hồng", "hop": ["hong", "tim", "trang"]},
+      {"ten": "men đỏ vẽ vàng", "hop": ["vang", "trang"]},
+      {"ten": "đen sen vàng", "hop": ["vang", "trang", "timdo"]},
+      {"ten": "vàng phượng", "hop": ["tim", "trang", "dom", "timdo"]}
+    ],
+    "ghiChu": "Số bông là ước tính vì mỗi cây nở nhanh chậm khác nhau. Phân vân thì lấy cây nở nhiều hơn: nở hết nụ vẫn được 16 trên 20 điểm.",
+    "nhan": {"mua": "Mua", "dang": "Dáng cành", "no": "Đang nở", "noiMua": "Mua ở đâu", "chau": "Chậu", "chauDep": "Chậu kiểu Quảng Châu hợp tông", "gia": "Giá bán mức Vừa"},
+    "cau": {
+      "mua": "{canh} cành {mau}",
+      "muaTrong": "{canh} cành. {mau}",
+      "khay": "{khay} khay 10 cành {mau}",
+      "khayTrong": "{khay} khay 10 cành. {mau}",
+      "chum": "Mỗi khay một tông, mỗi tông ít nhất 2 chùm",
+      "no": "{no} bông trên cây {tong} bông",
+      "noNgay": "Tới ngày lấy phải nở {no} trên {tong} bông",
+      "noSom": "Còn sớm quá, chờ thêm {dem} đêm nữa hãy mua",
+      "vua": "Vựa Đà Lạt, rẻ hơn",
+      "vuaSat": "Vựa Đà Lạt, đặt ngay: cành tới đúng sáng khách lấy, phải ghép trong ngày",
+      "cho": "Gian lan ở Chợ hoa, đắt gấp 1,35 mà có liền",
+      "vomTre": "Vựa Đà Lạt không kịp ({mien} cần {dem} đêm), Chợ hoa không bán khay",
+      "noiChung": "Đơn còn xa thì vựa Đà Lạt, đơn gấp thì gian lan ở Chợ hoa",
+      "noiChungVom": "Mua khay 10 cành ở vựa Đà Lạt, đặt sớm",
+      "gia": "{gia} nghìn",
+      "giaTrong": "{gia} nghìn (trắng, tím)"
+    }
+  },
   "chonLan": [
     {
       "ten": "Độ nở",
