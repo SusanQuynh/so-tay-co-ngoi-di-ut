@@ -622,7 +622,7 @@
     "tieuDe": "Cách chọn lan, cây cảnh",
     "huongDan": "Bấm yêu cầu của đơn. Không rõ thì bỏ trống.",
     "chau": [
-      {"ma": "mini", "ten": "Mini", "can": {"dung": 1}, "canh": 1, "gia": 500, "mua": "chậu sứ mini 60 nghìn", "mauToiDa": 1, "dang": "Cành đứng dài", "chauDep": false},
+      {"ma": "mini", "ten": "Mini", "can": {"dungDai": 1}, "canh": 1, "gia": 500, "mua": "chậu sứ mini 60 nghìn", "mauToiDa": 1, "dang": "Cành đứng dài", "chauDep": false},
       {"ma": "c3", "ten": "3 cành", "cay": true, "tenCay": "3 cây", "canh": 3, "gia": 1300, "mua": "chậu sứ 120 nghìn", "mauToiDa": 2},
       {"ma": "c5", "ten": "5 cành", "cay": true, "tenCay": "5 cây", "canh": 5, "gia": 2100, "mua": "chậu sứ 200 nghìn", "mauToiDa": 2},
       {
@@ -647,23 +647,23 @@
       }
     ],
     "the": [
-      {"ma": "dung", "ten": "Đứng", "canh": "Toàn cành đứng, có cành dài để giữa", "can": {"c3": {"dung": 3}, "c5": {"dung": 5}}},
+      {"ma": "dung", "ten": "Đứng", "canh": "Cành đứng dài để giữa, cành đứng ngắn hai bên", "can": {"c3": {"dungDai": 1, "dungNgan": 2}, "c5": {"dungDai": 1, "dungNgan": 4}}},
       {
         "ma": "thac",
         "ten": "Thác",
-        "canh": "1 cành đứng dài để giữa, còn lại cành rủ dài",
-        "can": {"c3": {"dung": 1, "ru": 2}, "c5": {"dung": 1, "ru": 4}}
+        "canh": "Cành đứng dài để giữa, cành rủ dài hai bên",
+        "can": {"c3": {"dungDai": 1, "ruDai": 2}, "c5": {"dungDai": 1, "ruDai": 4}}
       },
       {
         "ma": "thacben",
         "ten": "Thác một bên",
-        "canh": "Cành rủ cho một bên, cành đứng cho bên kia",
+        "canh": "Cành rủ cho một bên, cành đứng cho bên kia, dài ngắn tùy ý",
         "can": {"c3": {"dung": 2, "ru": 1}, "c5": {"dung": 3, "ru": 2}},
         "doan": true
       },
-      {"ma": "ru", "ten": "Rủ cả chậu", "canh": "Toàn cành rủ", "can": {"c3": {"ru": 3}, "c5": {"ru": 5}}}
+      {"ma": "ru", "ten": "Rủ cả chậu", "canh": "Toàn cành rủ, dài ngắn tùy ý", "can": {"c3": {"ru": 3}, "c5": {"ru": 5}}}
     ],
-    "theBoTrong": "Toàn cành đứng, có cành dài để giữa",
+    "theBoTrong": "Cành đứng dài để giữa, cành đứng ngắn hai bên",
     "mau": [
       {"ma": "trang", "ten": "Trắng", "heSo": 1},
       {"ma": "tim", "ten": "Tím", "heSo": 1},
@@ -736,8 +736,8 @@
       {"ma": "luoiho", "ten": "Lưỡi hổ", "cayXanh": true, "day": 7},
       {"ma": "phattai", "ten": "Phát tài", "cayXanh": true, "day": 4}
     ],
-    "kieu": {"dung": "cành đứng", "ru": "cành rủ", "cao": "cây cao", "thap": "cây thấp", "bang": "cây bằng nhau"},
-    "kieuNgan": {"dung": "đứng", "ru": "rủ", "cao": "cao", "thap": "thấp", "bang": "bằng nhau"},
+    "kieu": {"dungDai": "cành đứng dài", "dungNgan": "cành đứng ngắn", "ruDai": "cành rủ dài", "dung": "cành đứng", "ru": "cành rủ", "cao": "cây cao", "thap": "cây thấp", "bang": "cây bằng nhau"},
+    "kieuNgan": {"dungDai": "đứng dài", "dungNgan": "đứng ngắn", "ruDai": "rủ dài", "dung": "đứng", "ru": "rủ", "cao": "cao", "thap": "thấp", "bang": "bằng nhau"},
     "bang": {"tieuDe": "Mỗi chậu cần mấy cành, mấy cây", "cot": ["Thế", "Chậu 3", "Chậu 5"]},
     "theCay": [
       {"ma": "thap", "ten": "Tháp", "canh": "Cây cao để giữa, cây thấp ra hai bên", "can": {"c3": {"cao": 1, "thap": 2}, "c5": {"cao": 1, "thap": 4}}},
@@ -770,7 +770,7 @@
     },
     {
       "ten": "Dáng cành",
-      "noiDung": "Thế đứng: toàn cành đứng. Thế thác: 1 cành đứng dài để giữa, còn lại cành rủ dài. Đơn không dặn thế thì mua cành đứng, có cành dài để giữa. Cành đứng dài làm được cả lan mini.",
+      "noiDung": "Có 4 dáng: đứng dài, đứng ngắn, rủ dài, rủ ngắn. Thế đứng: đứng dài để giữa, đứng ngắn hai bên. Thế thác: đứng dài để giữa, rủ dài hai bên. Rủ ngắn để dành cho Rủ cả chậu, Thác một bên. Lan mini dùng đứng dài. Đơn không dặn thế thì mua như thế đứng.",
       "nguon": "Rút ra từ hướng dẫn trong game",
       "tuKhoa": ["chọn lan", "chọn cành", "dáng", "thế lan"]
     },

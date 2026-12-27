@@ -152,7 +152,7 @@ const chkCan=(can,pot,at)=>{ok(pot,`${at}: không có chậu`);if(!pot)return;co
  ok(k.length>=1&&k.length<=2&&k.every(x=>Number.isInteger(can[x])&&can[x]>0),`${at}: cần 1 hoặc 2 kiểu, số nguyên dương`);ok(k.reduce((a,x)=>a+can[x],0)===pot.canh,`${at}: tổng phải là ${pot.canh}`)};
 for(const th of[...F.the,...F.theCay]){ok(Object.keys(th.can).sort().join()===cayPots.map(c=>c.ma).sort().join(),`thế ${th.ten}: can cần đủ các chậu ${cayPots.map(c=>c.ma)}`);for(const[m,can]of Object.entries(th.can))chkCan(can,potOf(m),`thế ${th.ten}.${m}`)}
 for(const c of F.chau)if(c.can)chkCan(c.can,c,`chậu ${c.ten}`);
-ok(F.chau.filter(c=>c.ma==='mini').every(c=>c.can?.dung===1),'chậu mini: cần 1 cành đứng');
+ok(F.chau.filter(c=>c.ma==='mini').every(c=>c.can?.dungDai===1),'chậu mini: cần 1 cành đứng dài');
 inSet([F.theBoTrongMa],new Set(F.the.map(x=>x.ma)),'theBoTrongMa');inSet([F.theCayBoTrongMa],new Set(F.theCay.map(x=>x.ma)),'theCayBoTrongMa');
 ok(!F.loai[0].cayXanh,'locLan.loai: mục đầu phải là Lan (mặc định)');
 for(const l of F.loai)if(l.cayXanh){ok(l.day>0,`loại ${l.ten}: thiếu day`);for(const[m,v]of Object.entries(l.gia??{})){const n=potOf(m)?.canh,g=L.gia.find(g=>g.ten===`${l.ten} ${n} cây`);ok(g&&g.gia===v,`loại ${l.ten}.${m}: giá không khớp bảng gia`)}}
@@ -181,10 +181,10 @@ if(code&&!bad.length){const locTinh=new Function(code[1]+'return locTinh')(),goc
  for(const[c,m,k]of[['v20',[],2],['v20',['trang','tim','hong','vang'],4],['v30',['trang'],3],['v30',['trang','tim','hong','vang'],4]])ok(dg({chau:c,mau:m},F.nhan.mua).startsWith(k+' khay'),`locTinh ${c} ${m.length} tông: cần ${k} khay`);
  // số cây cần đặt, chia theo kiểu cành: 1 cành là 1 cây, chậu vòm tính theo khay một tông
  const N=F.nhan,la=(c,k,w)=>ok(dg(c,k)===w,`locTinh ${JSON.stringify(c)}: "${k}" là "${dg(c,k)}", cần "${w}"`);
- la({chau:'c5',mau:['vang'],soChau:3},N.mua,'15 cây vàng: 15 cành đứng (mỗi chậu 5 đứng)');
- la({chau:'c5'},N.mua,'5 cây: 5 cành đứng. Trắng hoặc tím, rẻ nhất');
+ la({chau:'c5',mau:['vang'],soChau:3},N.mua,'15 cây vàng: 3 cành đứng dài, 12 cành đứng ngắn (mỗi chậu 1 đứng dài, 4 đứng ngắn)');
+ la({chau:'c5'},N.mua,'5 cây: 1 cành đứng dài, 4 cành đứng ngắn. Trắng hoặc tím, rẻ nhất');
  la({chau:'v20',mau:['trang'],soChau:2},N.mua,'4 khay 10 cành trắng');
- la({chau:'c5',mau:['vang','trang'],soChau:2},N.mua,'10 cây vàng và trắng: 10 cành đứng (mỗi chậu 5 đứng). Chia màu theo đơn');
+ la({chau:'c5',mau:['vang','trang'],soChau:2},N.mua,'10 cây vàng và trắng: 2 cành đứng dài, 8 cành đứng ngắn (mỗi chậu 1 đứng dài, 4 đứng ngắn). Chia màu theo đơn');
  for(const[c,m,n,k]of[['v20',4,1,4],['v20',4,3,6],['v30',2,1,3],['v20',0,100,200]])ok(dg({chau:c,mau:['trang','tim','hong','vang'].slice(0,m),soChau:n},N.mua).startsWith(k+' khay'),`locTinh ${c} ×${n}, ${m} tông: cần ${k} khay`);
  la({},N.mua,'Trắng hoặc tím, rẻ nhất. Chọn cỡ chậu để tính số cây');
  la({mau:['vang'],soChau:3},N.mua,'Vàng. Chọn cỡ chậu để tính số cây');
@@ -197,11 +197,11 @@ if(code&&!bad.length){const locTinh=new Function(code[1]+'return locTinh')(),goc
  // cành đứng, cành rủ: tách theo thế, chưa dặn thế thì theo thế mặc định
  const kq=c=>locTinh(F,{...goc,...c}),line=(c,k,w)=>{const v=kq(c).dong.find(d=>d[0]===k)?.[1];ok(v===w,`locTinh ${JSON.stringify(c)}: "${k}" là "${v}", cần "${w}"`)},ghi=(c,w)=>{t(c,{});ok((kq(c).ghi===F.ghiChuDoan)===w&&(w||!kq(c).ghi),`locTinh ${JSON.stringify(c)}: ghi chú ước tính sai`)};
  const la3={chau:'c5',the:'thac',mau:['vang'],soChau:3};
- line(la3,N.mua,'15 cây vàng: 3 cành đứng, 12 cành rủ (mỗi chậu 1 đứng, 4 rủ)');ghi(la3,false);
- line({chau:'c3',the:'thac'},N.mua,'3 cây: 1 cành đứng, 2 cành rủ. Trắng hoặc tím, rẻ nhất');
+ line(la3,N.mua,'15 cây vàng: 3 cành đứng dài, 12 cành rủ dài (mỗi chậu 1 đứng dài, 4 rủ dài)');ghi(la3,false);
+ line({chau:'c3',the:'thac'},N.mua,'3 cây: 1 cành đứng dài, 2 cành rủ dài. Trắng hoặc tím, rẻ nhất');
  line({chau:'c5',the:'ru',mau:['vang']},N.mua,'5 cây vàng: 5 cành rủ');
  const lech={chau:'c5',the:'thacben',mau:['vang'],soChau:2};line(lech,N.mua,'10 cây vàng: ~6 cành đứng, ~4 cành rủ (mỗi chậu ~3 đứng, ~2 rủ)');ghi(lech,true);
- line({chau:'mini',mau:['vang']},N.mua,'1 cây vàng: 1 cành đứng');ghi({chau:'mini',the:'thacben'},false);line({chau:'v20',the:'thac',mau:['vang']},N.mua,'2 khay 10 cành vàng');ghi({chau:'v30',the:'thacben'},false);
+ line({chau:'mini',mau:['vang']},N.mua,'1 cây vàng: 1 cành đứng dài');ghi({chau:'mini',the:'thacben'},false);line({chau:'v20',the:'thac',mau:['vang']},N.mua,'2 khay 10 cành vàng');ghi({chau:'v30',the:'thacben'},false);
  // cây xanh
  const kt={loai:'kimtien',chau:'c5',soChau:3};
  line(kt,N.mua,'15 cây kim tiền: 3 cây cao, 12 cây thấp (mỗi chậu 1 cao, 4 thấp)');line(kt,N.cach,'Cây cao để giữa, cây thấp ra hai bên');line(kt,N.chonCay,'Từ 7 nhánh trở lên (theo cẩm nang)');
