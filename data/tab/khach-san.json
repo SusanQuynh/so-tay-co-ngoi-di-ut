@@ -1,7 +1,7 @@
 {
   "ten": "Khách sạn",
   "ghiChu": "Theo cẩm nang, chưa so với hướng dẫn trong game.",
-  "tuKhoa": ["vốn", "khách sạn", "nhà nghỉ"],
+  "tuKhoa": ["khách sạn", "nhà nghỉ"],
   "meo": [],
   "nhom": [
     {
@@ -11,7 +11,7 @@
           "ten": "Khách sạn",
           "noiDung": "Lô 74–80 m² đủ 20 phòng. Tránh 70–73 m² vì chỉ được 15 phòng. Không xây hai khách sạn cùng hạng trong một khu.",
           "nguon": "Cẩm nang",
-          "tuKhoa": ["khách", "sạn", "nhà", "nghỉ", "đất", "phòng"]
+          "tuKhoa": ["vốn", "khách", "sạn", "nhà", "nghỉ", "đất", "phòng"]
         },
         {
           "ten": "Cách mua đất",
