@@ -199,8 +199,8 @@ if(code&&!bad.length){const locTinh=new Function(code[1]+'return locTinh')(),goc
  const la3={chau:'c5',the:'thac',mau:['vang'],soChau:3};
  line(la3,N.mua,'15 cây vàng: 3 cành đứng dài, 12 cành rủ dài (mỗi chậu 1 đứng dài, 4 rủ dài)');ghi(la3,false);
  line({chau:'c3',the:'thac'},N.mua,'3 cây: 1 cành đứng dài, 2 cành rủ dài. Trắng hoặc tím, rẻ nhất');
- line({chau:'c5',the:'ru',mau:['vang']},N.mua,'5 cây vàng: 5 cành rủ');
- const lech={chau:'c5',the:'thacben',mau:['vang'],soChau:2};line(lech,N.mua,'10 cây vàng: ~6 cành đứng, ~4 cành rủ (mỗi chậu ~3 đứng, ~2 rủ)');ghi(lech,true);
+ line({chau:'c5',the:'ru',mau:['vang']},N.mua,'5 cây vàng: 5 cành rủ dài/ngắn');
+ const lech={chau:'c5',the:'thacben',mau:['vang'],soChau:2};line(lech,N.mua,'10 cây vàng: ~6 cành đứng dài/ngắn, ~4 cành rủ dài/ngắn (mỗi chậu ~3 đứng dài/ngắn, ~2 rủ dài/ngắn)');ghi(lech,true);
  line({chau:'mini',mau:['vang']},N.mua,'1 cây vàng: 1 cành đứng dài');ghi({chau:'mini',the:'thacben'},false);line({chau:'v20',the:'thac',mau:['vang']},N.mua,'2 khay 10 cành vàng');ghi({chau:'v30',the:'thacben'},false);
  // cây xanh
  const kt={loai:'kimtien',chau:'c5',soChau:3};

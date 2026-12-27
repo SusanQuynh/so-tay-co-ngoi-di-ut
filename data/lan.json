@@ -736,8 +736,8 @@
       {"ma": "luoiho", "ten": "Lưỡi hổ", "cayXanh": true, "day": 7},
       {"ma": "phattai", "ten": "Phát tài", "cayXanh": true, "day": 4}
     ],
-    "kieu": {"dungDai": "cành đứng dài", "dungNgan": "cành đứng ngắn", "ruDai": "cành rủ dài", "dung": "cành đứng", "ru": "cành rủ", "cao": "cây cao", "thap": "cây thấp", "bang": "cây bằng nhau"},
-    "kieuNgan": {"dungDai": "đứng dài", "dungNgan": "đứng ngắn", "ruDai": "rủ dài", "dung": "đứng", "ru": "rủ", "cao": "cao", "thap": "thấp", "bang": "bằng nhau"},
+    "kieu": {"dungDai": "cành đứng dài", "dungNgan": "cành đứng ngắn", "ruDai": "cành rủ dài", "dung": "cành đứng dài/ngắn", "ru": "cành rủ dài/ngắn", "cao": "cây cao", "thap": "cây thấp", "bang": "cây bằng nhau"},
+    "kieuNgan": {"dungDai": "đứng dài", "dungNgan": "đứng ngắn", "ruDai": "rủ dài", "dung": "đứng dài/ngắn", "ru": "rủ dài/ngắn", "cao": "cao", "thap": "thấp", "bang": "bằng nhau"},
     "bang": {"tieuDe": "Mỗi chậu cần mấy cành, mấy cây", "cot": ["Thế", "Chậu 3", "Chậu 5"]},
     "theCay": [
       {"ma": "thap", "ten": "Tháp", "canh": "Cây cao để giữa, cây thấp ra hai bên", "can": {"c3": {"cao": 1, "thap": 2}, "c5": {"cao": 1, "thap": 4}}},
