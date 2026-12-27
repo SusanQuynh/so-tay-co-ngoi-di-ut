@@ -1,0 +1,19 @@
+{
+  "ten": "Tiệm may",
+  "tiem": "may",
+  "conThieu": "Chưa có hướng dẫn trong game cho tiệm này. Chụp mục Hướng dẫn của tiệm gửi vào để bổ sung.",
+  "meo": [],
+  "nhom": [
+    {
+      "ten": "Cách làm",
+      "meo": [
+        {
+          "ten": "Các bước may",
+          "noiDung": "Đo người, cắt vải, may xong cho khách thử.",
+          "nguon": "Trang chính thức",
+          "tuKhoa": ["cách làm", "đo", "may", "thử đồ"]
+        }
+      ]
+    }
+  ]
+}

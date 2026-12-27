@@ -1,0 +1,18 @@
+{
+  "ten": "Váy cưới",
+  "conThieu": "Chưa có hướng dẫn trong game cho tiệm này. Chụp mục Hướng dẫn của tiệm gửi vào để bổ sung.",
+  "meo": [],
+  "nhom": [
+    {
+      "ten": "Đã biết",
+      "meo": [
+        {
+          "ten": "Tiệm váy cưới",
+          "noiDung": "Khách phần lớn đặt trước 2–3 tháng. Nhận lịch được cả khi chưa có váy, nhập về sau. Váy có nhãn Kín đáo, Hở nhẹ, Quyến rũ: chọn đúng ý khách. Chưa rõ vốn mở và chỗ hợp nên chưa đưa vào xếp hạng.",
+          "nguon": "Bản 2.3.0 và 2.3.3",
+          "tuKhoa": ["váy", "cưới", "tiệm", "mới"]
+        }
+      ]
+    }
+  ]
+}

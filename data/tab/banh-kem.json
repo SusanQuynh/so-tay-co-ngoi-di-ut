@@ -1,0 +1,36 @@
+{
+  "ten": "Bánh kem",
+  "tiem": "banh",
+  "conThieu": "Chưa có hướng dẫn trong game cho tiệm này. Chụp mục Hướng dẫn của tiệm gửi vào để bổ sung.",
+  "meo": [],
+  "nhom": [
+    {
+      "ten": "Cách làm",
+      "meo": [
+        {
+          "ten": "Làm bánh",
+          "noiDung": "Chọn cốt, phết kem, làm viền, trang trí rồi viết chữ. Xong thì bày tủ kính.",
+          "nguon": "Trang chính thức",
+          "tuKhoa": ["làm bánh", "cách làm", "phết kem"]
+        },
+        {
+          "ten": "Đơn đặt trước",
+          "noiDung": "Khách đặt thì hẹn ngày tới lấy. Đông khách thì thuê thợ làm phụ.",
+          "nguon": "Trang chính thức",
+          "tuKhoa": ["đặt trước", "thợ", "đơn"]
+        }
+      ]
+    },
+    {
+      "ten": "Bán thêm",
+      "meo": [
+        {
+          "ten": "Bánh cho khách sạn nhà",
+          "noiDung": "Có khách sạn thì gói phòng sinh nhật tự lấy bánh từ tiệm bạn: vốn 120 nghìn, mua ngoài 250 nghìn.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["khách sạn", "sinh nhật"]
+        }
+      ]
+    }
+  ]
+}

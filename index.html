@@ -29,15 +29,18 @@ header{background:var(--wall);color:var(--wink);padding:20px 0 0}
 form{display:flex;gap:8px;margin:12px 0}form button{flex:none}
 form input{background:var(--bg);color:var(--ink);border-color:transparent}
 #ans{background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:12px}
-nav{display:flex;gap:4px}nav a{flex:1;text-align:center;padding:12px 6px;border-radius:14px 14px 0 0;color:inherit;text-decoration:none;font-weight:600}
-@media(max-width:899px){nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0}nav a{padding:10px 0;font-size:14px;white-space:nowrap}}
+nav .g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;min-height:44px}nav .g button{min-height:44px;padding:4px 2px;border:2px solid transparent;border-radius:14px;background:none;font-size:14px;font-weight:600;line-height:1.2}
+nav .g button[aria-current=true]{border-color:currentColor}
+nav .t{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:8px}nav a{flex:1 0 auto;display:grid;place-items:center;min-height:40px;padding:4px 8px;border-radius:14px 14px 0 0;color:inherit;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+/* nhóm chỉ có một tab: nút nhóm là tab luôn, nối liền với trang */
+nav.mot .g button[aria-current=true]{border-color:var(--bg);border-radius:14px 14px 0 0;background:var(--bg);color:var(--ink)}
 nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 </style>
 <header><div class="in"><div class="top"><h1>Sổ tay dì út</h1><div class="cash"><label for="cash">Tiền hiện có</label><div><input id="cash" inputmode="decimal" autocomplete="off" placeholder="0"><span>triệu</span></div></div></div>
 <form id="f"><input id="q" aria-label="Câu hỏi" autocomplete="off" placeholder="Gần chợ, trong hẻm mở tiệm gì?"><button class="go">Hỏi</button></form>
 <div id="ans" role="status" hidden></div>
-<nav><a href="#mat-bang">Chọn tiệm</a><a href="#hoa">Tra hoa</a><a href="#lan">Tiệm lan</a><a href="#com-tam">Cơm tấm</a><a href="#xoi">Xôi</a><a href="#sieu-thi">Siêu thị</a><a href="#nau-an">Nấu ăn</a><a href="#meo">Mẹo</a></nav></div></header>
+<nav><div class="g"></div></nav></div></header>
 <div class="in" id="err" role="alert" hidden style="padding-top:22px;padding-bottom:56px"><p id="em" style="margin-bottom:12px"></p><button class="go" id="er">Thử lại</button></div>
 <main class="in" hidden>
 <style>
@@ -149,7 +152,7 @@ function locTinh(F,c){
 // </locTinh>
 // chạy sau khi tải xong data/*.json
 const run=D=>{
-const dTiem=D.tiem,dHoa=D.hoa,dCom=D['com-tam'],dXoi=D.xoi,dSt=D['sieu-thi'],dNau=D['nau-an'],dMeo=D.meo,dLan=D.lan;
+const dTiem=D.tiem,dHoa=D.hoa,dCom=D['com-tam'],dXoi=D.xoi,dSt=D['sieu-thi'],dNau=D['nau-an'],dMeo=D.meo,dLan=D.lan,dMenu=D.menu;
 const sub=(x,o)=>x.replace(/\{(\w+)\}/g,(m,k)=>o[k]??m);
 document.querySelector('main').hidden=false;
 Object.entries({nhan:dTiem.ghiChuNhan,hang:dTiem.ghiChuXepHang,mua:dHoa.ghiChuMua,loi:dCom.ghiChuLoi,hd:dCom.ghiChuHuongDan,xoi:dXoi.ghiChu,'st-hd':dSt.ghiChuHuongDan,'st-dung':dSt.ghiChuDung,'st-ke':dSt.ghiChuKe,'lan-hd':dLan.ghiChuHuongDan,'lan-diem':dLan.ghiChuDiem,'lan-gia':dLan.ghiChuGia,'lan-dung':dLan.ghiChuDung,ck:dNau.ghiChu,tu:dNau.ghiChuTu,von:dMeo.ghiChuVon}).forEach(([k,v])=>$('p-'+k).textContent=v);
@@ -182,7 +185,11 @@ const sea=f=>FI[f]?.[3]||0,seaText=f=>{const m=sea(f);return m==='tet'?'chợ T�
 // true: đang bán, false: hết mùa, null: chưa chọn tháng nên chưa biết
 const inSea=(f,mo=S.mo,tet=S.tet)=>{const m=sea(f);if(!m)return true;if(m==='tet')return tet?true:mo?false:null;if(!mo)return null;return m[0]<=m[1]?mo>=m[0]&&mo<=m[1]:mo>=m[0]||mo<=m[1]};
 const fInfo=f=>{const i=FI[f];return i?[`Tông ${toneOf(f)}. Giá nhập ${vn(i[0])} nghìn/cành. Để ngoài ${i[1]} ngày, ${i[2]?`trong tủ mát ${i[2]} ngày`:'sợ lạnh nên đừng cho vào tủ mát'}.`,sea(f)?`Chỉ bán ${sea(f)==='tet'?dHoa.choTet:seaText(f)}${{true:', đang có ở chợ',false:', hiện hết mùa'}[inSea(f)]||''}.`:'Bán quanh năm.']:[]};
-const row=sep=>t=>[t.ten,t.noiDung,t.nguon,t.tuKhoa.join(sep)],TIPS=dMeo.meo.map(row(' '));
+const row=sep=>t=>[t.ten,t.noiDung,t.nguon,t.tuKhoa.join(sep)];
+// tab dữ liệu (data/tab/*.json), theo thứ tự trong menu
+const V=dMenu.nhom.flatMap(g=>g.tab),TAB=V.filter(id=>D.tab[id]).map(id=>({id,...D.tab[id]})),tabTips=t=>[...(t.meo||[]),...t.nhom.flatMap(g=>g.meo)];
+// hoiTen: tab hỏi được bằng tên tiệm (trừ tiệm hoa đã có luật riêng). RIENG: mẹo của các tab đó, GAN: mẹo còn lại
+const hoiTen=t=>!!(t.tuKhoa||(t.tiem&&t.tiem!=='hoa')),mau=L=>L.map(row(' ')),GAN=mau([...TAB.filter(t=>!hoiTen(t)).flatMap(tabTips),...dMeo.meo]),RIENG=mau(TAB.filter(hoiTen).flatMap(tabTips)),TIPS=[...GAN,...RIENG];
 // thực đơn cơm tấm: [món, giá chợ, thành phần], tiền nghìn. FC: giá nhập một phần từ khay bán sẵn; cơm: 1 kg gạo 18k ra 10 vá
 const FC=dCom.giaPhan,MENU=dCom.thucDon.map(m=>[m.ten,m.gia,m.gom]);
 const menu=MENU.map(([n,g,p])=>{const v=p.reduce((a,x)=>a+FC[x],FC.com);return{n,g,v,l:g-v}}).sort((a,b)=>b.l-a.l);
@@ -267,7 +274,10 @@ function draw(){
  $('mo').value=S.mo||'';$('tet').innerHTML=btn(S.tet,'tet','Đang có chợ hoa Tết');
  $('sea').innerHTML=FN.filter(sea).sort((x,y)=>(inSea(y)===true)-(inSea(x)===true)).map(f=>`<div><b>${esc(f[0].toUpperCase()+f.slice(1))}</b><span>${seaText(f)}${{true:', <b>đang có</b>',false:', hết mùa'}[inSea(f)]||''}</span></div>`).join('')}
 const rhint=()=>{const t=$('rent').value.trim(),k=toK(t);$('rh').textContent=!t?'Tiền thuê: gõ 500 là 500 nghìn, gõ 1,2 là 1,2 triệu.':k?`Tiền thuê đang hiểu là ${kText(k)} mỗi tuần.`:'Chưa hiểu số tiền thuê này. Gõ kiểu 500 hoặc 1,2.'};
-function calc(){rhint();const v=verdict(),any=S.t.some(t=>!/st$/.test(t)),b=any&&v.best;$('sl').textContent=b?'Tiệm hợp nhất':any?'Kết quả':'Chưa có thông tin';$('sn').textContent=b?star(b.s):any?'Chờ chỗ khác':'Chọn mặt bằng';$('pic').innerHTML=b?`<svg viewBox="0 0 100 124" fill="none" aria-hidden="true">${P[b.s.id]||''}</svg>`:'';
+// thẻ vốn, chỗ của tiệm trên tab dữ liệu; dòng không có số liệu thì bỏ
+function the(){const L=dMenu.the;for(const t of TAB){const s=SH.find(s=>s.id===t.tiem);if(!s)continue;const ds=ok=>Object.keys(s.w).filter(k=>ok(s.w[k])).map(k=>TN[k].toLowerCase()).join(', ');
+ $('the-'+t.id).innerHTML=[[L.von,cost(s)!=null&&sub(L.trieu,{so:vn(cost(s))})],[L.ngay,days(s)&&sub(L.ngayDung,{so:days(s)})],[L.dienTich,s.dt],[L.nen,ds(w=>w>0)],[L.tranh,ds(w=>w<0)]].filter(x=>x[1]).map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')+(s.g?`<p class="s">${esc(L.phongDoan)}</p>`:'')}}
+function calc(){rhint();the();const v=verdict(),any=S.t.some(t=>!/st$/.test(t)),b=any&&v.best;$('sl').textContent=b?'Tiệm hợp nhất':any?'Kết quả':'Chưa có thông tin';$('sn').textContent=b?star(b.s):any?'Chờ chỗ khác':'Chọn mặt bằng';$('pic').innerHTML=b?`<svg viewBox="0 0 100 124" fill="none" aria-hidden="true">${P[b.s.id]||''}</svg>`:'';
  const a=num(S.m2),r=num(S.rent),k=a&&r?r/a:0;const mo=SH.find(s=>s.id===S.shop),rm=mo&&v.R.find(r=>r.s===mo),dc=mo?['yes','Đang mở '+mo.n,[rm.out?'Tin ghi chỗ này không mở được loại tiệm này, bạn kiểm tra lại.':`Mức hợp với chỗ này: ${word(rm.p).toLowerCase()}.`,...(rm.dup?['Gần đó có tiệm cùng loại, dễ giành khách nhau.']:[])]]:decide(S);$('say').innerHTML=`<div class="big dec ${dc[0]}">${esc(dc[1])}</div><ul>${dc[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`+(any?[...text(v,1),any?flow():'',k?`Giá thuê ${Math.round(k)} nghìn/m² mỗi tuần, ${k<dTiem.giaThue.re?'rẻ':k<=dTiem.giaThue.dat?'trung bình':'đắt'} so với ${dTiem.giaThue.soVoi}.`:'']:[]).filter(Boolean).map((x,i)=>`<p${i?'':' style="font-weight:600"'}>${esc(x)}</p>`).join('');
  $('rank').innerHTML=v.R.map(r=>`<div class="row${r.off||r.p<.5?' no':''}"><b>${esc(star(r.s))}</b><span class="r">${r.out?'Không mở được':r.dup?'Đã có gần đó':word(r.p)}</span><div class="bar"><i style="width:${r.off?4:Math.max(4,Math.min(100,r.p/7*100))}%"></i></div><span class="s">${vn(cost(r.s))} triệu, chừng ${days(r.s)} ngày${r.up.length?'. Cộng: '+esc(r.up.join(', ')):''}${r.dn.length?'. Trừ: '+esc(r.dn.join(', ')):''}${r.note.length?'. Lưu ý: '+esc(r.note.join(', ')):''}</span></div>`).join('');
  $('saved').innerHTML=S.ads.map((x,i)=>{const t=rate(x).find(r=>!r.off&&r.p>=.5);return`<div><button data-i="${i}"><b>${esc(x.n)}</b><br><span class="s">${x.kv?esc(x.kv)+', ':''}${esc(x.m2||'?')} m², ${num(x.rent)?kText(x.rent)+'/tuần':'chưa rõ tiền thuê'}. ${t?'Hợp nhất: '+esc(star(t.s)):'Không nổi bật'}</span><br>${x.shop?`<b>Đang mở ${esc(SH.find(s=>s.id===x.shop).n)}</b>`:`<b class="dec ${decide(x)[0]}" style="font-size:15px">${esc(decide(x)[1])}</b>`}${link(x).length?`<br><span class="s">Gần tiệm của bạn: ${link(x).map(y=>esc(SH.find(s=>s.id===y.shop).n)+' ở '+esc(y.n)).join(', ')}</span>`:''}</button><button class="x" data-x="${i}" aria-label="Xóa ${esc(x.n)}">Xóa</button><select id="s-${i}" data-s="${i}" aria-label="Tiệm đã mở ở ${esc(x.n)}">${opt(x.shop)}</select></div>`}).join('')||'<p class="s">Chưa lưu mặt bằng nào.</p>'}
@@ -316,7 +326,11 @@ const tb=(h,r)=>'<tr>'+h.map(x=>`<th scope="col">${esc(x)}</th>`).join('')+'</tr
  $('st-dung').innerHTML=tb(['Diện tích m²','Tiền dựng triệu','Số ngày'],dSt.dienTichXem.map(a=>[a,vn(build(s.dung,a)),days(s,{m2:a})]));
  $('st-ke').innerHTML=tb(['Loại','Số ô','Thuê (nghìn)','Mỗi ô (nghìn)'],dSt.ke.map(k=>[k.ten,k.o,k.thue,vn(k.thue/k.o)]))}
 $('com-menu').innerHTML='<tr><th scope="col">Món</th><th scope="col">Giá</th><th scope="col">Vốn</th><th scope="col">Lời</th></tr>'+menu.map(m=>`<tr><td>${esc(m.n)}</td><td>${esc(m.g)}</td><td>${vn(m.v)}</td><td><b>${vn(m.l)}</b></td></tr>`).join('');
-$('tips').innerHTML=TIPS.map(art).join('')+`<article><small>${esc(dMeo.ghiChuNguon)}</small></article>`;
+$('tips').innerHTML=dMeo.meo.map(row(' ')).map(art).join('')+`<article><small>${esc(dMeo.ghiChuNguon)}</small></article>`;
+// dựng section cho từng tab dữ liệu
+for(const t of TAB){const e=document.createElement('section'),list=a=>`<div class="tips">${a.map(row(' ')).map(art).join('')}</div>`;e.id='v-'+t.id;e.hidden=true;
+ e.innerHTML=`<div style="max-width:720px"><h2>${esc(t.ten)}</h2>${t.ghiChu?`<p class="s">${esc(t.ghiChu)}</p>`:''}${SH.some(s=>s.id===t.tiem)?`<div class="kq" id="the-${t.id}"></div>`:''}<div class="gd" style="margin-top:12px">${t.meo?.length?list(t.meo):''}${t.nhom.map((g,i)=>`<details${i?'':' open'}><summary>${esc(g.ten)}</summary>${list(g.meo)}</details>`).join('')}</div>${t.conThieu?`<p class="s" style="margin-top:12px">${esc(t.conThieu)}</p>`:''}</div>`;
+ document.querySelector('main').append(e)}
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k];
 const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d={...b.dataset};fn(d);draw();save();if(d.k)[...$(id).querySelectorAll('button')].find(x=>x.dataset.k===d.k)?.focus()});
 on('tr',d=>{S.t=tog(S.t,d.k);const z={okst:'nost',nost:'okst'}[d.k];if(z&&S.t.includes(d.k))S.t=S.t.filter(x=>x!==z)});on('near',d=>S.near=tog(S.near,d.k));on('occ',d=>{S.occ=d.k;S.fl='';look()});on('tone',d=>{S.tone=S.tone===d.k&&!S.fl?'':d.k;S.fl='';look()});on('flw',d=>{S.fl=d.k;look()});
@@ -401,13 +415,18 @@ function ask(q){let c=clean(q),pl=bare(c)===c;const has=k=>{const x=clean(k);if(
  if(oc.length){S.occ=oc[0][0];S.fl='';S.tone='';draw();save();return oc.slice(0,2).flatMap(o=>[`${o[0]}: dùng ${o[1].join(', ')}.`,`Tránh ${o[2].join(', ')}.`])}
  if(dLan.hoi.chon.some(has)&&!sh.length)return FOOD.lan.them.map(line);
  if(fl&&!sh.length){S.fl=fl;draw();save();const g=OCC.filter(o=>o[1].includes(fl)).map(o=>o[0]),b=OCC.filter(o=>o[2].includes(fl)).map(o=>o[0]);return[...fInfo(fl),`${cap(fl)} hợp: ${g.join('; ')||'chưa ghi'}.`,b.length?`Tránh: ${b.join('; ')}.`:'']}
- const s0=sh[0]?.id,fd=FOOD[s0];if(fd&&!near&&!dt){const all=has('mẹo')||has('tips')||has('tip')||has('kinh nghiệm'),hit=every(fd).filter(t=>t[3]&&t[3].split('|').some(k=>k==='thuế'?/ thuế /.test(c):k==='khách'?/ kh[aá]ch (?!s[aạ]n )/.test(c):has(k)));if(s0==='com'&&(has('lời')||has('lãi')||has('giá món')||has('thực đơn')))return[dCom.dauTraLoiLoi,...menu.map(m=>`${m.n}: bán ${m.g}k, vốn ${vn(m.v)}k, lời ${vn(m.l)}k.`)];if(all||hit.length)return(all?fd.tips:hit.slice(0,5)).map(line)}
+ const trung=k=>k==='thuế'?/ thuế /.test(c):k==='khách'?/ kh[aá]ch (?!s[aạ]n )/.test(c):has(k),khop=(L,bo=[])=>L.filter(t=>t[3]&&t[3].split('|').some(k=>!bo.some(n=>clean(n).includes(clean(k)))&&trung(k))),xin=has('mẹo')||has('tips')||has('tip')||has('kinh nghiệm');
+ const s0=sh[0]?.id,fd=FOOD[s0];if(fd&&!near&&!dt){const all=xin,hit=khop(every(fd));if(s0==='com'&&(has('lời')||has('lãi')||has('giá món')||has('thực đơn')))return[dCom.dauTraLoiLoi,...menu.map(m=>`${m.n}: bán ${m.g}k, vốn ${vn(m.v)}k, lời ${vn(m.l)}k.`)];if(all||hit.length)return(all?fd.tips:hit.slice(0,5)).map(line)}
+ // tiệm của tab dữ liệu: gọi tên tiệm kèm từ khóa mẹo, "mẹo" hoặc "cách làm". Chữ trong tên tiệm không tính là từ khóa
+ if(!fd&&!near&&!dt)for(const t of TAB.filter(hoiTen)){const s=SH.find(s=>s.id===t.tiem),ten=[...(s?.k||[]),...(t.tuKhoa||[])];if(!(s&&sh[0]===s)&&!(t.tuKhoa?.some(has)&&(!s||!sh.length)))continue;
+  const L=tabTips(t).map(row('|')),hit=khop(L,ten),R=xin?L:hit.length?hit.slice(0,5):has('cách làm')?L:[];if(R.length)return R.map(line)}
  if(sh.length&&!near){const s=sh[0],g=Object.keys(s.w).filter(k=>s.w[k]>0).map(k=>TN[k].toLowerCase()),b=Object.keys(s.w).filter(k=>s.w[k]<0).map(k=>TN[k].toLowerCase()),z=s.dt||dTiem.dienTichThu;return[`${star(s)}: vốn ${vn(cost(s))} triệu, chừng ${days(s)} ngày. Diện tích ${z}.`,`Nên chọn: ${g.join(', ')}.`,`Tránh: ${b.join(', ')}.`,s.dung?`Vốn trên ${dTiem.sieuThi.ghiChuVon}.`:'',s.h||'',s.g?(s.pm?dTiem.nguonVon.huongDan:dTiem.nguonVon.trongGame)+'. '+dTiem.nguonVon.phongDoan+(FOOD[s.id]?` Hỏi “${FOOD[s.id].q}” để xem thêm.`:''):'']}
  const stop=new Set(['tiệm','nên','nào','gì','như','thế','là','cho','có','mở','làm','sao','bao','nhiêu','hoa']),W=c.trim().split(' ').filter(w=>w.length>1&&!stop.has(w));
  const tu=(p,L)=>L.map(t=>[p+t[0][0].toLowerCase()+t[0].slice(1),...t.slice(1)]);
  const cham=t=>{let x=clean(t[0]+' '+t[1]+' '+t[3]);if(pl)x=bare(x);return[W.filter(w=>x.includes(' '+w+' ')).length,t]};
  // mẹo tiệm lan rất nhiều chữ: chỉ nhận khi khớp đủ mọi từ, từ 2 từ trở lên, để không giành câu hỏi khác
- const T=[...[...TIPS,...tu('Siêu thị, ',[...FOOD.st.tips,...FOOD.st.groups.flatMap(g=>g[1])])].map(cham),...(has('hoa')&&!has('lan')?[]:tu(dLan.hoi.tienTo,every(FOOD.lan))).map(cham).filter(x=>x[0]>1&&x[0]===W.length)].filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,2);
+ // trung: tên mẹo đúng bằng câu hỏi thì xếp trước, rồi tới mẹo có nhiều từ khóa khớp hơn (kho). Mẹo RIENG cũng phải khớp đủ mọi từ, hỏi đúng một từ thì được
+ const kho=t=>{const k=clean(t[3]),x=pl?bare(k):k;return W.filter(w=>x.includes(' '+w+' ')).length},du=x=>x[0]===W.length,dung=t=>(pl?bare(clean(t[0])):clean(t[0]))===c,T=[...[...GAN,...tu('Siêu thị, ',[...FOOD.st.tips,...FOOD.st.groups.flatMap(g=>g[1])])].map(cham),...(has('hoa')&&!has('lan')?[]:tu(dLan.hoi.tienTo,every(FOOD.lan))).map(cham).filter(x=>x[0]>1&&du(x)),...RIENG.map(cham).filter(x=>du(x)&&(x[0]>1||c.trim()===W[0]))].filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||dung(b[1])-dung(a[1])||kho(b[1])-kho(a[1])).slice(0,2);
  return T.length?T.map(x=>x[1][0]+': '+x[1][1]):['Sổ chưa có câu trả lời. Thử hỏi về nhãn mặt bằng, tên tiệm, tên hoa hoặc dịp mua hoa.']}
 $('f').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;const L=ask(q).filter(Boolean);$('ans').hidden=false;$('ans').innerHTML=L.map((x,i)=>`<p${i?'':' style="font-weight:600"'}>${esc(x)}</p>`).join('');$('q').blur()});
 // công thức ở Bếp: t loại (khóa của CT), w cách nấu, x = thêm rau tùy ý
@@ -432,7 +451,13 @@ function askCook(c,has){if(['cơm tấm','quán cơm','tiệm','xôi','siêu th�
  let h=DISH.filter(d=>{const n=d.n.toLowerCase();return d.hc?c.includes(` ${n} `)||v&&has(n):has(n)});h=h.filter(d=>!h.some(e=>e!==d&&e.n.toLowerCase().includes(d.n.toLowerCase())));// gõ một phần tên, ví dụ "canh chua"
  const q=c.trim();if(!h.length&&q.includes(' '))h=DISH.filter(d=>clean(d.n).includes(` ${q} `)||bare(clean(d.n)).includes(` ${q} `));if(h.length)return h.map(d=>`${d.n}, ${pn(d)}. ${how(d)}`);
  if(!v)return;const g=ING.filter(i=>(IA[i]||[i]).some(has));if(!g.length)return;const L=DISH.filter(d=>g.every(i=>d.g.includes(i))).sort((a,b)=>b.p-a.p);return L.length?L.slice(0,6).map(d=>`${d.n}, ${pn(d)}. ${how(d)}`):['Bảng công thức không có món nào dùng đủ các thứ đó.']}
-const V=['mat-bang','hoa','lan','com-tam','xoi','sieu-thi','nau-an','meo'],view=()=>{const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];V.forEach(v=>$('v-'+v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+// menu dựng từ data/menu.json: hàng nhóm, rồi hàng tab của nhóm đang xem. last: tab xem gần nhất của từng nhóm
+const GR=dMenu.nhom,last={},nav=document.querySelector('nav'),ten=id=>D.tab[id]?.ten??dMenu.ten[id];
+nav.innerHTML=`<div class="g">${GR.map(g=>`<button type="button" data-g="${esc(g.ma)}">${esc(g.ten)}</button>`).join('')}</div>`+GR.map(g=>`<div class="t" data-s="${esc(g.ma)}">${g.tab.map(id=>`<a href="#${id}">${esc(ten(id))}</a>`).join('')}</div>`).join('');
+nav.firstChild.addEventListener('click',e=>{const b=e.target.closest('button'),g=b&&GR.find(g=>g.ma===b.dataset.g);if(g)location.hash=last[g.ma]||g.tab[0]});
+const view=()=>{const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0],g=GR.find(g=>g.tab.includes(h));last[g.ma]=h;V.forEach(v=>$('v-'+v).hidden=v!==h);
+ nav.classList.toggle('mot',g.tab.length<2);nav.querySelectorAll('.g button').forEach(b=>b.dataset.g===g.ma?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+ nav.querySelectorAll('.t').forEach(d=>d.hidden=d.dataset.s!==g.ma||g.tab.length<2);nav.querySelectorAll('a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
 addEventListener('hashchange',view);
 // trạng thái lưu trong trình duyệt có thể còn tên đã đổi hoặc bỏ trong data/: bỏ lựa chọn đó, giữ phần còn lại
 const known=x=>({...x,t:arr(x.t,isT),near:arr(x.near,isS),shop:isS(x.shop)?x.shop:''});
@@ -446,7 +471,10 @@ const fail=msg=>{['f','ans'].forEach(i=>$(i).hidden=true);document.querySelector
 $('er').onclick=()=>location.reload();
 (async()=>{let D;
  try{if(location.protocol==='file:')throw Error('file');
-  D=Object.fromEntries(await Promise.all(['tiem','hoa','com-tam','xoi','sieu-thi','nau-an','meo','lan'].map(async n=>{const q=await fetch(`data/${n}.json`,{cache:'no-cache'});if(!q.ok)throw Error(n+' '+q.status);return[n,await q.json()]})))}
+  const tai=async n=>{const q=await fetch(`data/${n}.json`,{cache:'no-cache'});if(!q.ok)throw Error(n+' '+q.status);return[n,await q.json()]};
+  D=Object.fromEntries(await Promise.all(['tiem','hoa','com-tam','xoi','sieu-thi','nau-an','meo','lan','menu'].map(tai)));
+  // tab chưa có section sẵn trong trang thì nội dung ở data/tab/<id>.json
+  D.tab=Object.fromEntries(await Promise.all(D.menu.nhom.flatMap(g=>g.tab).filter(id=>!$('v-'+id)).map(async id=>[id,(await tai('tab/'+id))[1]])))}
  catch(e){console.warn(e);return fail(location.protocol==='file:'?'Trang phải mở bằng địa chỉ web, mở thẳng file trên máy thì không đọc được nội dung.':'Không tải được nội dung. Kiểm tra mạng rồi thử lại.')}
  try{run(D)}catch(e){console.warn(e);fail('Nội dung bị lỗi, trang không mở được. Dữ liệu đã lưu của bạn vẫn còn.')}})();
 }

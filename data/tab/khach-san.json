@@ -1,0 +1,114 @@
+{
+  "ten": "Khách sạn",
+  "ghiChu": "Theo cẩm nang, chưa so với hướng dẫn trong game.",
+  "tuKhoa": ["vốn", "khách sạn", "nhà nghỉ"],
+  "meo": [],
+  "nhom": [
+    {
+      "ten": "Mua đất, chọn lô",
+      "meo": [
+        {
+          "ten": "Khách sạn",
+          "noiDung": "Lô 74–80 m² đủ 20 phòng. Tránh 70–73 m² vì chỉ được 15 phòng. Không xây hai khách sạn cùng hạng trong một khu.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["khách", "sạn", "nhà", "nghỉ", "đất", "phòng"]
+        },
+        {
+          "ten": "Cách mua đất",
+          "noiDung": "Ban ngày mở app Tìm mặt bằng, vào Đất xây dựng, bấm Tìm kiếm. Ít tin nên xem lại vài ngày. Mua trả 1 lần để có sổ đỏ.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["mua đất", "sổ đỏ"]
+        },
+        {
+          "ten": "Quen môi giới",
+          "noiDung": "Có số môi giới thì được báo lô, giữ riêng 1 tuần. Người thật thà bớt 8–15%, người ham tiền thổi giá 15–30%.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["môi giới", "mua đất"]
+        },
+        {"ten": "Gọi xây", "noiDung": "Có sổ đỏ thì buổi tối gọi anh Tư, chọn Xây dựng.", "nguon": "Cẩm nang", "tuKhoa": ["xây", "anh tư"]}
+      ]
+    },
+    {
+      "ten": "Chọn mẫu xây",
+      "meo": [
+        {
+          "ten": "Mini Hiện đại",
+          "noiDung": "Đáng tiền nhất: xây chỉ hơn Mini thường 3% mà giá phòng cao hơn 20%. Cần 6 nhân viên, vẫn có khách thuê giờ.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["mẫu", "mini", "xây"]
+        },
+        {
+          "ten": "Nhà nghỉ",
+          "noiDung": "Rẻ hơn chừng 3 tỷ, không cần bảo vệ, đông khách thuê giờ. Hợp phường bình dân, hẻm, gần bệnh viện, gần chợ.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["mẫu", "nhà nghỉ", "xây"]
+        },
+        {
+          "ten": "Cao cấp",
+          "noiDung": "Lãi cao nhất nếu ở phường giàu, lại gần khu du lịch hoặc văn phòng. Cần 9 nhân viên, không có khách thuê giờ.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["mẫu", "cao cấp", "xây"]
+        },
+        {"ten": "Chỗ đậu ô tô", "noiDung": "Làm luôn lúc xây. Xây xong mới thêm thì giá gấp 1,5.", "nguon": "Cẩm nang", "tuKhoa": ["ô tô", "đậu xe", "xây"]}
+      ]
+    },
+    {
+      "ten": "Giấy tờ",
+      "meo": [
+        {
+          "ten": "Hai giấy trong 7 ngày đầu",
+          "noiDung": "Bổ sung ngành Dịch vụ lưu trú ở Hành chính công. Xin giấy An ninh trật tự ở Công an phường: 300 nghìn, chờ 5 ngày làm việc.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["giấy tờ", "công an", "an ninh"]
+        },
+        {"ten": "Chưa có giấy mà đón khách", "noiDung": "Bị phạt 10 triệu mỗi lần.", "nguon": "Cẩm nang", "tuKhoa": ["phạt", "công an", "giấy tờ"]},
+        {
+          "ten": "Khai báo lưu trú",
+          "noiDung": "Bấm cho từng khách nhận phòng. Quên thì phạt 500 nghìn mỗi khách. Thuê lễ tân thì lễ tân tự khai.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["lưu trú", "phạt", "lễ tân"]
+        }
+      ]
+    },
+    {
+      "ten": "Giá phòng và sao",
+      "meo": [
+        {
+          "ten": "Giữ sao",
+          "noiDung": "Từ 4,7 sao thì tiếng vang lên nhanh nhất, dưới 4,0 thì tụt. Đặt giá cao hơn gợi ý bị trừ sao nặng.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["sao", "giá phòng"]
+        },
+        {
+          "ten": "Đừng treo hạng cao hơn nhà",
+          "noiDung": "Đổi hạng miễn phí ở tab Lưu trú buổi tối, nhưng nhà Mini treo hạng Cao cấp thì khách chấm 2–3 sao.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["hạng", "sao"]
+        },
+        {
+          "ten": "Khách đặt mà không tới",
+          "noiDung": "Hôm sau vào tab Đặt bấm báo App để khỏi mất hoa hồng. Có lễ tân thì lễ tân tự báo.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["không tới", "bùng phòng", "hoa hồng"]
+        }
+      ]
+    },
+    {
+      "ten": "Người làm",
+      "meo": [
+        {
+          "ten": "Nhà nghỉ khỏi xếp ca đêm",
+          "noiDung": "Lễ tân ca ngày trực luôn đêm. Dưới 6 phòng thì lễ tân dọn luôn phòng.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["nhân viên", "lễ tân", "ca đêm"]
+        },
+        {
+          "ten": "Tạp vụ ngoài",
+          "noiDung": "30 nghìn mỗi lượt. Ít phòng thì gọi ngoài rẻ hơn nuôi thêm người.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["tạp vụ", "dọn phòng", "nhân viên"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "ten": "Gia đình, đời sống",
+  "conThieu": "Phần này còn ít. Chụp hướng dẫn trong game gửi vào để bổ sung.",
+  "meo": [],
+  "nhom": [
+    {
+      "ten": "Gia đình",
+      "meo": [
+        {
+          "ten": "Con đi học",
+          "noiDung": "Đăng ký ngay tại Phố trường học trên bản đồ. Con quá tuổi thì vào thẳng lớp đúng tuổi. Tan trường điện thoại reo, bận thì nhờ vợ, chồng đưa đón.",
+          "nguon": "Bản 2.3.3",
+          "tuKhoa": ["con", "đi", "học", "trường", "đăng", "ký", "đưa", "đón"]
+        },
+        {
+          "ten": "Thuê đồ cưới",
+          "noiDung": "Ai cũng thuê được váy cưới, đồ chú rể cho tối cưới và tiệc cưới online.",
+          "nguon": "Bản 2.3.1",
+          "tuKhoa": ["thuê", "váy", "cưới", "chú", "rể", "tiệc", "cưới"]
+        }
+      ]
+    },
+    {
+      "ten": "Đi lại, sức khoẻ",
+      "meo": [
+        {"ten": "Đi máy bay", "noiDung": "Cần sức khỏe từ 50 trở lên.", "nguon": "Bản 2.3.0", "tuKhoa": ["bay", "sức", "khỏe", "đà", "lạt", "quảng", "châu"]},
+        {
+          "ten": "Đi thẳng sang tiệm khác",
+          "noiDung": "Đang ở TTTM, chợ, hồ câu hoặc kho thì đi thẳng sang tiệm khác được.",
+          "nguon": "Bản 2.3.1",
+          "tuKhoa": ["di", "chuyển", "tttm", "chợ", "hồ", "câu", "kho"]
+        }
+      ]
+    }
+  ]
+}

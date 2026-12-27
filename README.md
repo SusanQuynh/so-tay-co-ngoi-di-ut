@@ -4,7 +4,10 @@ Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.3). Giao di�
 
 ## Chức năng
 
-- Hỏi theo từ khóa, có dấu hoặc không dấu.
+- Hỏi theo từ khóa, có dấu hoặc không dấu. Mẹo của mọi tab đều hỏi được.
+- Menu theo nhóm: Chọn tiệm, Các tiệm, Tra cứu, Mẹo.
+- Tab riêng cho tiệm hoa, quán nước, trà sữa, bánh kem, kem gelato, tiệm may, váy cưới, khách sạn: vốn, số ngày, chỗ hợp (tiệm có trong bảng xếp hạng) và mẹo có ghi nguồn. Tiệm chưa có hướng dẫn thì ghi rõ còn thiếu.
+- Tab công ty, nhân viên và tab gia đình, đời sống.
 - Xếp hạng 10 tiệm theo đặc điểm mặt bằng, kèm kết luận nên hay không nên thuê.
 - Tra hoa theo 26 dịp, kèm mùa bán, giá nhập và số ngày để được. Chọn tháng trong game để biết hoa nào hết mùa.
 - Chọn thêm tông màu khách dặn để lọc hoa vừa đúng dịp vừa đúng tông.
@@ -13,7 +16,7 @@ Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.3). Giao di�
 - Tab siêu thị: việc mỗi ngày, tiền dựng và số ngày theo diện tích, tiền thuê kệ tủ, hướng dẫn trong game.
 - Tab nấu ăn: 52 công thức ở Bếp trong game, lọc theo loại món và đồ đang có.
 - Tab tiệm xôi: mẹo có ghi nguồn.
-- Mẹo và vốn mở tiệm (sửa được giá).
+- Mẹo chung và vốn mở tiệm (sửa được giá).
 - Lưu mặt bằng kèm tiệm đã mở, tự dò tiệm gần (cùng đường hoặc cùng khu vực).
 - Lưu và đọc lại mọi thứ bằng `so-tay-di-ut.json`, trong một repo GitHub private hoặc trên máy.
 
@@ -22,6 +25,8 @@ Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.3). Giao di�
 ```
 index.html       giao diện, style, logic
 data/*.json      nội dung game
+data/menu.json   nhóm, thứ tự và tên tab
+data/tab/*.json  các tab chỉ có dữ liệu
 tests/check.mjs  kiểm tra dữ liệu
 ```
 
@@ -83,6 +88,32 @@ Lệnh này báo lỗi cú pháp, thiếu trường, trùng tên và tên hoa, n
 | `data/lan.json` | Cách chọn lan, mẹo và hướng dẫn tiệm lan, bảng chấm điểm, giá bán, sức chứa và các diện tích hiện trong bảng |
 | `data/nau-an.json` | Công thức, loại món, tên gọi khác của nguyên liệu, mẹo nấu |
 | `data/meo.json` | Mẹo chung (`meoChung` hiện cả ở tab Xôi), dòng ghi nguồn, phiên bản game của giá vốn |
+| `data/menu.json` | Nhóm và tab trong menu, tên các tab có sẵn trong `index.html`, chữ trên thẻ tiệm |
+| `data/tab/<id>.json` | Một tab: tên, tiệm liên quan, nhóm mẹo, phần còn thiếu |
+
+## Thêm tab mới
+
+Không cần sửa code.
+
+1. Tạo `data/tab/<id>.json`, `id` chỉ gồm `a-z`, `0-9`, `-`.
+2. Thêm `id` đó vào `tab` của một nhóm trong `data/menu.json`.
+3. Chạy `node tests/check.mjs`.
+
+Ví dụ tối thiểu:
+
+```json
+{
+  "ten": "Tên tab",
+  "nhom": [
+    {
+      "ten": "Tên nhóm mẹo",
+      "meo": [{"ten": "Tên mẹo", "noiDung": "Nội dung.", "nguon": "Cẩm nang", "tuKhoa": ["từ khóa"]}]
+    }
+  ]
+}
+```
+
+Không bắt buộc: `ghiChu` (dòng đầu tab), `conThieu` (dòng cuối, bắt buộc khi `nhom` trống), `tiem` (`id` trong `tiem.json`, hiện thẻ vốn và chỗ hợp), `tuKhoa` (tên gọi để hỏi bằng chữ, dùng cho tab không gắn tiệm). Tên mẹo không được trùng nhau giữa các tab và `meo.json`.
 
 ## Nguồn và giới hạn
 

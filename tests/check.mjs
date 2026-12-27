@@ -1,10 +1,10 @@
 // kiểm tra data/*.json và index.html, chạy: node tests/check.mjs
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync,existsSync} from 'node:fs';
 const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8');
 const bad=[],ok=(c,m)=>{if(!c)bad.push(m)};
 const done=()=>{if(bad.length){console.error(bad.join('\n'));console.error(`\n${bad.length} lỗi`);process.exit(1)}console.log('Dữ liệu ổn');process.exit(0)};
 const D={};
-for(const n of['tiem','hoa','com-tam','xoi','sieu-thi','nau-an','meo','lan']){try{D[n]=JSON.parse(read(`data/${n}.json`))}catch(e){bad.push(`data/${n}.json: ${e.message}`)}}
+for(const n of['tiem','hoa','com-tam','xoi','sieu-thi','nau-an','meo','lan','menu']){try{D[n]=JSON.parse(read(`data/${n}.json`))}catch(e){bad.push(`data/${n}.json: ${e.message}`)}}
 if(bad.length)done();
 
 // kiểu: 's' chữ, 'n' số, 'b' đúng/sai, [kiểu] danh sách, {khóa:kiểu} bản ghi (khóa có ? là không bắt buộc), hàm tự kiểm
@@ -53,7 +53,24 @@ check(D['nau-an'],{loai:map('s'),cach:map('s'),rauThem:'s',tenRieng:['s'],
  mon:[{ten:'s',phan:'n',loai:'s',cach:'s',nguyenLieu:['s'],'themRau?':'b','donVi?':'s','hoiChat?':'b'}],
  tenKhac:map(['s']),meo:[{ten:'s',noiDung:'s'}],ghiChu:'s',ghiChuTu:'s'},'nau-an');
 check(D.meo,{meo:[tip],meoChung:[tip],hoiRieng:{tuKhoa:'s',meo:['s']},nguonKhongGhi:['s'],ghiChuNguon:'s',ghiChuVon:'s'},'meo');
+// menu và các tab chỉ có dữ liệu
+check(D.menu,{nhom:[{ma:'s',ten:'s',tab:['s']}],ten:map('s'),the:{von:'s',ngay:'s',dienTich:'s',nen:'s',tranh:'s',phongDoan:'s',trieu:'s',ngayDung:'s'}},'menu');
 if(bad.length)done();
+const M0=D.menu,ids=M0.nhom.flatMap(g=>g.tab),page=read('index.html'),TAB={};
+const coSan=i=>page.includes(`<section id="v-${i}"`);
+ids.forEach((i,x)=>{ok(/^[a-z0-9-]+$/.test(i),`menu: id tab "${i}" chỉ được có a-z, 0-9, -`);ok(ids.indexOf(i)===x,`menu: tab "${i}" nằm ở hơn một chỗ`)});
+M0.nhom.forEach((g,x)=>{ok(g.tab.length,`menu: nhóm "${g.ma}" trống`);ok(M0.nhom.findIndex(h=>h.ma===g.ma)===x,`menu: trùng mã nhóm "${g.ma}"`)});
+for(const i in M0.ten)ok(ids.includes(i)&&coSan(i),`menu.ten: "${i}" không phải tab có sẵn trong nhóm nào`);
+for(const k of['trieu','ngayDung'])ok(M0.the[k].includes('{so}'),`menu.the.${k}: thiếu {so}`);
+for(const i of ids){const f=`data/tab/${i}.json`;
+ if(coSan(i)){ok(M0.ten[i],`menu.ten: thiếu tên cho "${i}"`);ok(!existsSync(new URL(f,root)),`${f}: tab "${i}" đã có sẵn trong index.html, file này không được dùng`);continue}
+ try{TAB[i]=JSON.parse(read(f))}catch(e){bad.push(`${f}: ${e.message}`)}}
+for(const f of readdirSync(new URL('data/tab/',root)))ok(f.endsWith('.json')&&ids.includes(f.slice(0,-5))&&!coSan(f.slice(0,-5)),`data/tab/${f}: file mồ côi, không tab nào trong menu.json dùng`);
+for(const[i,t]of Object.entries(TAB))check(t,{ten:'s','ghiChu?':'s','conThieu?':'s','tiem?':'s','tuKhoa?':['s'],'meo?':[tip],nhom:[{ten:'s',meo:[tip]}]},`tab/${i}`);
+if(bad.length)done();
+const tabTips=Object.values(TAB).flatMap(t=>[...(t.meo??[]),...t.nhom.flatMap(g=>g.meo)]),allTips=[...D.meo.meo,...tabTips];
+for(const[i,t]of Object.entries(TAB)){if(t.tiem!==undefined)ok(D.tiem.tiem.some(s=>s.id===t.tiem),`tab/${i}.tiem: không có tiệm "${t.tiem}"`);
+ ok(t.nhom.length||t.conThieu,`tab/${i}: chưa có nhóm mẹo nào thì cần conThieu`);ok(t.nhom.every(g=>g.meo.length),`tab/${i}: có nhóm mẹo trống`)}
 
 const{tiem:T,hoa:H,'com-tam':C,xoi:X,'sieu-thi':U,'nau-an':N,meo:M,lan:L}=D;
 const uniq=(a,m)=>a.forEach((x,i)=>ok(a.indexOf(x)===i,`${m}: trùng "${x}"`));
@@ -62,7 +79,7 @@ const flowers=new Set(H.hoa.map(f=>f.ten)),labels=new Set(T.nhan.map(t=>t.ma)),o
 const tones=new Set(H.tong.map(t=>t.ten)),ings=new Set(N.mon.flatMap(d=>d.nguyenLieu));
 uniq(T.nhan.map(t=>t.ma),'mã nhãn');uniq(T.tiem.map(s=>s.id),'id tiệm');uniq(T.tiem.map(s=>s.ten),'tên tiệm');
 uniq(H.hoa.map(f=>f.ten),'hoa');uniq(H.dip.map(o=>o.ten),'dịp');uniq(H.tong.map(t=>t.ten),'tông');
-uniq(N.mon.map(d=>d.ten),'món');uniq(C.thucDon.map(m=>m.ten),'thực đơn');uniq(M.meo.map(t=>t.ten),'mẹo');
+uniq(N.mon.map(d=>d.ten),'món');uniq(C.thucDon.map(m=>m.ten),'thực đơn');uniq(allTips.map(t=>t.ten),'mẹo');
 H.dip.forEach(o=>{for(const k of['nen','tranh','camNangNen','camNangTranh']){inSet(o[k]??[],flowers,`dịp ${o.ten}.${k}`);uniq(o[k]??[],`dịp ${o.ten}.${k}`)}inSet(o.lanAt??[],occs,`dịp ${o.ten}.lanAt`)});
 H.tong.forEach(t=>inSet(t.hoa,flowers,`tông ${t.ten}`));uniq(H.tong.flatMap(t=>t.hoa),'hoa ở hai tông');
 inSet([...flowers],new Set(H.tong.flatMap(t=>t.hoa)),'hoa chưa có tông');
@@ -105,18 +122,23 @@ for(const[text,names,m]of[[T.dienTichHoa.ghiChuNho,nums(T.dienTichHoa),'dienTich
  for(const[all,name]of text.matchAll(/\{([^{}]*)\}/g))ok(names.includes(name),`${m}: không có ${all}, chỉ dùng được ${names.map(n=>`{${n}}`).join(' ')}`);
 ok('com'in C.giaPhan,'giaPhan: thiếu com');C.thucDon.forEach(m=>inSet(m.gom,new Set(Object.keys(C.giaPhan)),`món ${m.ten}`));
 N.mon.forEach(d=>{inSet([d.loai],new Set(Object.keys(N.loai)),d.ten);inSet([d.cach],new Set(Object.keys(N.cach)),d.ten)});
-inSet(Object.keys(N.tenKhac),ings,'tenKhac');inSet(M.hoiRieng.meo,new Set(M.meo.map(t=>t.ten)),'hoiRieng');
-// TIPS có 28 mẹo, mẹo siêu thị và tiệm lan nằm ở file riêng; bài cuối trên tab Mẹo là dòng ghi nguồn (ghiChuNguon)
-for(const[a,n,m]of[[T.tiem,10,'tiệm'],[H.hoa,48,'hoa'],[H.dip,26,'dịp'],[N.mon,52,'món'],[C.thucDon,9,'thực đơn'],[M.meo,28,'mẹo']])ok(a.length>=n,`chỉ có ${a.length} ${m}, cần ít nhất ${n}`);
+inSet(Object.keys(N.tenKhac),ings,'tenKhac');inSet(M.hoiRieng.meo,new Set(allTips.map(t=>t.ten)),'hoiRieng');
+// TIPS có ít nhất 28 mẹo (meo.json và các tab), mẹo siêu thị và tiệm lan nằm ở file riêng; bài cuối trên tab Mẹo là dòng ghi nguồn (ghiChuNguon)
+for(const[a,n,m]of[[T.tiem,10,'tiệm'],[H.hoa,48,'hoa'],[H.dip,26,'dịp'],[N.mon,52,'món'],[C.thucDon,9,'thực đơn'],[allTips,28,'mẹo']])ok(a.length>=n,`chỉ có ${a.length} ${m}, cần ít nhất ${n}`);
 
 // index.html không được còn nội dung. ALLOW: chuỗi buộc phải ở lại vì là chữ giao diện hoặc logic, kèm lý do
 // "Lưu ý": vừa là tên một mẹo cơm tấm, vừa là nhãn giao diện "Lưu ý: …" trong kết quả xếp hạng
 // "Tiền dựng": vừa là tên một mẹo siêu thị, vừa là tiêu đề bảng và tên cột trên tab Siêu thị
 // "Diện tích": vừa là tên một mẹo tiệm lan, vừa là nhãn ô nhập và tên cột trên các bảng
-const ALLOW=new Set(['Lưu ý','Tiền dựng','Diện tích']);
+// "Tra hoa": chỉ còn trong chú thích code về tab Tra hoa (section có sẵn trong trang)
+// "Siêu thị": tiêu đề, chú thích của tab Siêu thị có sẵn và tiền tố câu trả lời mẹo siêu thị, trùng tên tab
+// "Vốn mở": nằm trong tiêu đề "Vốn mở tiệm (triệu)" của tab Mẹo chung, trùng nhãn thẻ tiệm
+// "Nên chọn": câu trả lời "Nên chọn: …" khi hỏi tên tiệm, trùng nhãn thẻ tiệm
+const ALLOW=new Set(['Lưu ý','Tiền dựng','Diện tích','Tra hoa','Siêu thị','Vốn mở','Nên chọn']);
 const html=read('index.html');
-const titles=[...M.meo,...M.meoChung,...X.meo,...C.meo,...C.nhom.flatMap(g=>g.meo),...U.meo,...U.nhom.flatMap(g=>g.meo),...N.meo,...lanTips].map(t=>t.ten);
-for(const s of new Set([...N.mon.map(d=>d.ten),...titles,...occs,...flowers]))if(s.trim().includes(' ')&&!ALLOW.has(s))ok(!html.includes(s),`index.html còn nội dung: "${s}"`);
+const titles=[...allTips,...M.meoChung,...X.meo,...C.meo,...C.nhom.flatMap(g=>g.meo),...U.meo,...U.nhom.flatMap(g=>g.meo),...N.meo,...lanTips].map(t=>t.ten);
+const nhan=[...M0.nhom.map(g=>g.ten),...Object.values(M0.ten),...Object.values(TAB).map(t=>t.ten),...Object.values(M0.the)];
+for(const s of new Set([...N.mon.map(d=>d.ten),...titles,...occs,...flowers,...nhan]))if(s.trim().includes(' ')&&!ALLOW.has(s))ok(!html.includes(s),`index.html còn nội dung: "${s}"`);
 ok(/connect-src 'self' https:\/\/api\.github\.com;/.test(html),'CSP connect-src chưa đúng');
 // bộ lọc cách chọn lan (locLan trong data/lan.json)
 const F=L.locLan;

@@ -1,0 +1,134 @@
+{
+  "ten": "Công ty, nhân viên",
+  "meo": [],
+  "nhom": [
+    {
+      "ten": "Công ty",
+      "meo": [
+        {
+          "ten": "Tiệm nào nên vào công ty",
+          "noiDung": "Hoa, lan, bánh kem, may: vào để nhận đơn doanh nghiệp. Tiệm bán khách lẻ thì để ở hộ kinh doanh cho nhẹ thuế.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["công ty", "thuế", "hộ kinh doanh"]
+        },
+        {
+          "ten": "Hợp đồng trọn gói",
+          "noiDung": "Cần từ 2 trong 4 loại tiệm hoa, lan, bánh kem, may ở công ty, khai và nộp đủ thuế. Chừa sẵn tiền nhập hàng vì cuối tháng mới nhận tiền.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["trọn gói", "hợp đồng", "công ty"]
+        },
+        {
+          "ten": "Suất ăn của xôi, cơm tấm",
+          "noiDung": "Hai tiệm này thuộc công ty thì nhận được hợp đồng suất ăn.",
+          "nguon": "Bản 2.3.3",
+          "tuKhoa": ["hợp", "đồng", "suất", "ăn", "công", "ty"]
+        },
+        {
+          "ten": "Tiền bán của tiệm công ty",
+          "noiDung": "Vào thẳng tài khoản công ty, không nằm ở két tới tối. Cần tiền mặt tại tiệm thì tính trước.",
+          "nguon": "Bản 2.3.3",
+          "tuKhoa": ["tiền", "bán", "két", "tài", "khoản", "công", "ty"]
+        },
+        {
+          "ten": "Rút tiệm khỏi công ty",
+          "noiDung": "Đưa một tiệm về hộ kinh doanh chỉ mất 7 ngày, không còn khoá 12 tháng. Giải thể công ty mất 14 ngày. Phải trả phần cho người góp vốn. Còn nợ thuế, chờ thuế kiểm tra hay đang tranh chấp thì chưa rút được.",
+          "nguon": "Bản 2.3.3",
+          "tuKhoa": ["rút", "công", "ty", "giải", "thể", "hộ", "kinh", "doanh", "góp", "vốn"]
+        }
+      ]
+    },
+    {
+      "ten": "Thuế, cổ đông",
+      "meo": [
+        {
+          "ten": "Khai thiếu thuế",
+          "noiDung": "Bấm Khai bổ sung trước khi thuế báo kiểm tra thì chỉ đóng phần thiếu, không bị phạt.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["thuế", "khai", "phạt"]
+        },
+        {
+          "ten": "Kế toán riêng",
+          "noiDung": "Giúp bớt thuế đúng luật và tự gửi báo cáo quý cho cổ đông. Tuyển ngoài thì nhớ hỏi chỗ làm cũ.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["kế toán", "thuế", "cổ đông"]
+        },
+        {
+          "ten": "Có người góp vốn",
+          "noiDung": "Gửi báo cáo quý đúng hẹn, chia lời đều, đừng tiêu tiền công ty như tiền túi.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["cổ đông", "góp vốn", "báo cáo"]
+        }
+      ]
+    },
+    {
+      "ten": "Trợ lý",
+      "meo": [
+        {
+          "ten": "Trợ lý tự nhập hàng",
+          "noiDung": "Bản cũ có lỗi trợ lý không nhập hàng cho tiệm mở sau. Với tiệm đã mở, vào Tự nhập hàng chạm lại một lần.",
+          "nguon": "Bản 2.3.0",
+          "tuKhoa": ["trợ", "lý", "nhập", "hàng", "quán", "cơm"]
+        },
+        {
+          "ten": "Trợ lý quá sức",
+          "noiDung": "Cách tính đã đổi. Trợ lý lo nhiều tiệm thì xem lại nhãn Quá sức.",
+          "nguon": "Bản 2.3.0",
+          "tuKhoa": ["trợ", "lý", "nhiều", "tiệm"]
+        },
+        {
+          "ten": "Trợ lý duyệt xin nghỉ",
+          "noiDung": "Trợ lý duyệt đơn xin nghỉ giúp bạn. Phải tự bật ở Cài đặt quyền trợ lý.",
+          "nguon": "Bản 2.3.1",
+          "tuKhoa": ["trợ", "lý", "xin", "nghỉ", "phép", "nhân", "viên", "quyền"]
+        },
+        {
+          "ten": "Đơn Fakebuc",
+          "noiDung": "Có công ty thì đơn nhắn vào trang Fakebuc được trợ lý nhận giùm.",
+          "nguon": "Bản 2.3.1",
+          "tuKhoa": ["fakebuc", "đơn", "trang", "công", "ty", "trợ", "lý", "nhận"]
+        },
+        {
+          "ten": "Đơn web, Fakebuc hẹn mai",
+          "noiDung": "Nhận đơn xong thì trợ lý lo thêm hàng.",
+          "nguon": "Bản 2.3.3",
+          "tuKhoa": ["đơn", "web", "fakebuc", "mai", "trợ", "lý", "hàng"]
+        }
+      ]
+    },
+    {
+      "ten": "Nhân viên",
+      "meo": [
+        {
+          "ten": "Nhân viên",
+          "noiDung": "Tránh tật Ăn bớt: tiệm hoa mất tới 8% tiền bán. Thu ngân Nhanh tay quét nhanh hơn 20%, lương chỉ thêm 5%.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["nhân", "viên", "thuê", "người", "lương", "ăn", "bớt", "thu", "ngân"]
+        },
+        {
+          "ten": "Thủ kho",
+          "noiDung": "Lệnh chờ có nút Ưu tiên, bấm cho việc cần gấp.",
+          "nguon": "Bản 2.3.3",
+          "tuKhoa": ["thủ", "kho", "ưu", "tiên", "lệnh", "chờ"]
+        },
+        {
+          "ten": "Nhân viên gói hoa",
+          "noiDung": "Chọn Nhanh nhẹn, Cẩn thận hoặc Vui vẻ. Tránh Hay quên, Thiếu tập trung, Hậu đậu.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["nhân viên", "tuyển", "tính cách"]
+        },
+        {
+          "ten": "Quản lý chi nhánh",
+          "noiDung": "Chọn Chu đáo, Tính toán hoặc Thật thà. Tránh Tay hòm: lấy trộm 8% tiền bán.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["quản lý", "tuyển", "tính cách"]
+        },
+        {
+          "ten": "Người làm thời vụ",
+          "noiDung": "Tối đa 2 người mỗi tiệm, 7 ngày, lương gấp 1,5.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["thời vụ", "nhân viên", "lương"]
+        }
+      ]
+    }
+  ]
+}

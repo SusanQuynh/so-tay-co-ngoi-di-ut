@@ -1,0 +1,95 @@
+{
+  "ten": "Tiệm hoa",
+  "tiem": "hoa",
+  "ghiChu": "Cách buôn bán. Hoa hợp dịp nào thì xem ở tab Tra hoa.",
+  "meo": [],
+  "nhom": [
+    {
+      "ten": "Gói hoa",
+      "meo": [
+        {
+          "ten": "Gói đẹp, dễ 5 sao",
+          "noiDung": "Bó, hộp, kệ: rải đều bông là quan trọng nhất, đừng cắm tụ một cục. Chọn hoa đúng dịp và đúng tông, kèm lá xanh, thiệp hoặc băng rôn. Giỏ, vòng: che kín mút, thêm hoa phụ và lá cho dày.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["gói", "hoa", "tông", "màu", "5", "sao", "bó", "giỏ", "vòng"]
+        },
+        {
+          "ten": "Phụ kiện gói hoa",
+          "noiDung": "Thiệp nhỏ lãi ×5. Ngọc trai, bướm, bông lúa, cành thông, tim gỗ khoảng ×4.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["phụ", "kiện", "thiệp", "ngọc", "trai", "lãi"]
+        },
+        {
+          "ten": "Giữ hoa",
+          "noiDung": "Rải hoa đều khi gói. Có 7 loại hoa sợ lạnh, để ngoài: lan hồ điệp, lan dendro, lan vũ nữ, hồng môn, thiên điểu, sen, trạng nguyên.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["hoa", "héo", "tủ", "mát", "giữ", "hoa"]
+        },
+        {
+          "ten": "Gói sẵn cho mai",
+          "noiDung": "Tiệm hoa thuê giờ gói sẵn hoa cho ngày mai được.",
+          "nguon": "Bản 2.3.0",
+          "tuKhoa": ["gói", "sẵn", "hoa", "ngày", "mai"]
+        }
+      ]
+    },
+    {
+      "ten": "Giá và chỗ",
+      "meo": [
+        {
+          "ten": "Giá bán tiệm hoa",
+          "noiDung": "Chọn mức Vừa: lãi ×2,2, còn Bình dân ×1,8, mà khách không khó tính hơn.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["giá", "bán", "bình", "dân", "vừa", "lãi"]
+        },
+        {
+          "ten": "Diện tích tiệm hoa",
+          "noiDung": "18–30 m². Dưới 15 m² bị giảm 10%, trên 35 m² tốn tiền thuê mà lợi ít.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["diện", "tích", "tiệm", "hoa", "m2"]
+        },
+        {
+          "ten": "Mức Sang",
+          "noiDung": "Lãi ×2,4 nhưng khách chấm khó hơn hẳn. Chỉ lên khi đã gói quen tay.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["giá sang", "mức sang", "giá"]
+        },
+        {
+          "ten": "Chỗ lời nhất",
+          "noiDung": "Gần bệnh viện: thêm 30% khách, thuê chỉ thêm 10%. Gần chợ: thêm 25% khách, thuê thêm 15%. Gần chùa: thêm 20% khách, thuê không tăng.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["lời", "chỗ", "vị trí", "mặt bằng"]
+        },
+        {
+          "ten": "Chỗ không lời",
+          "noiDung": "Phố đi bộ thuê thêm 40% mà khách chỉ thêm 10%. Mặt tiền thuê thêm 50%, khách thêm 15%. Trong hẻm bớt 15% khách.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["chỗ", "vị trí", "mặt bằng"]
+        }
+      ]
+    },
+    {
+      "ten": "Đơn cưới và công ty",
+      "meo": [
+        {
+          "ten": "Mở đơn cưới",
+          "noiDung": "Cần 80 tiếng vang. Có xe sang thì cho thuê thêm được chừng 1,5 triệu mỗi chuyến.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["đơn cưới", "tiếng vang"]
+        },
+        {
+          "ten": "Đơn hoa cưới",
+          "noiDung": "Đừng đóng tiệm hoa cuối cùng khi còn đơn cưới: phải hoàn cọc và phạt thêm bằng tiền cọc. Mở tiệm hoa mới trước rồi mới đóng tiệm cũ.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["đóng", "tiệm", "đơn", "cưới", "hủy", "phạt", "cọc"]
+        },
+        {
+          "ten": "Đơn hoa doanh nghiệp",
+          "noiDung": "Tiệm hoa vào công ty thì nhận đơn doanh nghiệp, giá gấp 1,3 khách lẻ.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["doanh nghiệp", "công ty"]
+        }
+      ]
+    }
+  ]
+}

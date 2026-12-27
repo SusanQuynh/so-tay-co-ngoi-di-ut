@@ -1,0 +1,31 @@
+{
+  "ten": "Quán nước",
+  "tiem": "nuoc",
+  "conThieu": "Chưa có hướng dẫn trong game cho tiệm này. Chụp mục Hướng dẫn của tiệm gửi vào để bổ sung.",
+  "meo": [],
+  "nhom": [
+    {
+      "ten": "Cách làm",
+      "meo": [
+        {
+          "ten": "Pha bằng tay",
+          "noiDung": "Giữ chai để rót tới vạch, chạm hũ để múc, kéo muỗng đá thả vào ly.",
+          "nguon": "Trang chính thức",
+          "tuKhoa": ["pha", "cách làm"]
+        },
+        {"ten": "Cà phê phin", "noiDung": "Đặt phin rồi chờ cà phê nhỏ giọt.", "nguon": "Trang chính thức", "tuKhoa": ["cà phê", "phin"]}
+      ]
+    },
+    {
+      "ten": "Bán thêm",
+      "meo": [
+        {
+          "ten": "Đậu trước khách sạn nhà",
+          "noiDung": "Buổi tối đẩy xe nước ra đậu trước cửa khách sạn của bạn. Khách trọ xuống mua nước, bạn trực luôn lễ tân.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["khách sạn", "đậu xe", "chỗ bán"]
+        }
+      ]
+    }
+  ]
+}

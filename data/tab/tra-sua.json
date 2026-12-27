@@ -1,0 +1,31 @@
+{
+  "ten": "Trà sữa",
+  "tiem": "tra",
+  "conThieu": "Chưa có hướng dẫn trong game cho tiệm này. Chụp mục Hướng dẫn của tiệm gửi vào để bổ sung.",
+  "meo": [],
+  "nhom": [
+    {
+      "ten": "Cách làm",
+      "meo": [
+        {
+          "ten": "Chuẩn bị buổi sáng",
+          "noiDung": "Nấu trân châu, ủ trà trước khi mở cửa.",
+          "nguon": "Trang chính thức",
+          "tuKhoa": ["trân châu", "buổi sáng", "cách làm"]
+        },
+        {
+          "ten": "Pha từng ly",
+          "noiDung": "Làm đúng size, độ ngọt, đá và topping khách gọi.",
+          "nguon": "Trang chính thức",
+          "tuKhoa": ["pha", "topping", "size", "cách làm"]
+        },
+        {
+          "ten": "Giờ tan trường",
+          "noiDung": "Đông khách. Thuê thêm người pha cho kịp.",
+          "nguon": "Trang chính thức",
+          "tuKhoa": ["tan trường", "người pha", "nhân viên"]
+        }
+      ]
+    }
+  ]
+}
