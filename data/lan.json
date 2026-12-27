@@ -557,15 +557,27 @@
       ]
     }
   ],
+  "tieuDe": {"hangNgay": "Nên làm mỗi ngày", "diem": "Chấm điểm chậu lan", "gia": "Giá bán mức Vừa", "dienTich": "Theo diện tích", "huongDan": "Hướng dẫn chi tiết"},
+  "cot": {
+    "diem": ["Mục", "Điểm", "Đủ điểm khi"],
+    "gia": ["Chậu", "Nghìn"],
+    "dung": ["Diện tích m²", "Tiền dựng triệu", "Số ngày", "Kho cây", "Chỗ trưng"]
+  },
+  "hoi": {"tienTo": "Tiệm lan, ", "chon": ["chọn lan", "chọn hoa lan", "chọn cây lan", "chọn cành lan"]},
   "locLan": {
+    "o": {"chau": "Cỡ chậu", "the": "Thế khách dặn", "mau": "Màu", "mien": "Tiệm ở miền", "thang": "Tháng", "dem": "Mấy đêm nữa khách lấy", "bong": "Số bông mỗi cây kể cả nụ"},
+    "xoa": "Bỏ chọn",
+    "viSao": "Vì sao chọn vậy",
+    "toiDa": "(tối đa {so})",
+    "gioiHan": {"dem": {"tu": 0, "den": 30}, "bong": {"tu": 4, "den": 30}, "mauToiDa": 2},
     "tieuDe": "Cách chọn lan",
     "huongDan": "Bấm yêu cầu của đơn. Không rõ thì bỏ trống.",
     "chau": [
-      {"ma": "mini", "ten": "Mini", "canh": 1, "gia": 500, "mua": "chậu sứ mini 60 nghìn", "mauToiDa": 1},
+      {"ma": "mini", "ten": "Mini", "canh": 1, "gia": 500, "mua": "chậu sứ mini 60 nghìn", "mauToiDa": 1, "dang": "Cành đứng dài", "chauDep": false},
       {"ma": "c3", "ten": "3 cành", "canh": 3, "gia": 1300, "mua": "chậu sứ 120 nghìn", "mauToiDa": 2},
       {"ma": "c5", "ten": "5 cành", "canh": 5, "gia": 2100, "mua": "chậu sứ 200 nghìn", "mauToiDa": 2},
-      {"ma": "v20", "ten": "Vòm 20", "canh": 20, "gia": 6700, "mua": "chậu khảm 900 nghìn", "mauToiDa": 4, "khay": 2},
-      {"ma": "v30", "ten": "Vòm 30", "canh": 30, "gia": 10200, "mua": "chậu khảm 1,5 triệu", "mauToiDa": 4, "khay": 3}
+      {"ma": "v20", "ten": "Vòm 20", "canh": 20, "gia": 6700, "mua": "chậu khảm 900 nghìn", "mauToiDa": 4, "khay": 2, "dang": "Dáng nào cũng được, chỉnh từng chùm lúc ghép"},
+      {"ma": "v30", "ten": "Vòm 30", "canh": 30, "gia": 10200, "mua": "chậu khảm 1,5 triệu", "mauToiDa": 4, "khay": 3, "dang": "Dáng nào cũng được, chỉnh từng chùm lúc ghép"}
     ],
     "the": [
       {"ma": "dung", "ten": "Đứng", "canh": "Toàn cành đứng, có cành dài để giữa"},
@@ -574,8 +586,6 @@
       {"ma": "ru", "ten": "Rủ cả chậu", "canh": "Toàn cành rủ"}
     ],
     "theBoTrong": "Toàn cành đứng, có cành dài để giữa",
-    "theMini": "Cành đứng dài",
-    "theVom": "Dáng nào cũng được, chỉnh từng chùm lúc ghép",
     "mau": [
       {"ma": "trang", "ten": "Trắng", "heSo": 1},
       {"ma": "tim", "ten": "Tím", "heSo": 1},

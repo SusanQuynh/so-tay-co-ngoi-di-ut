@@ -40,7 +40,9 @@ check(D['sieu-thi'],{goiMo:'s',ghiChuHuongDan:'s',ghiChuDung:'s',ghiChuKe:'s',di
 check(D.lan,{goiMo:'s',ghiChuHuongDan:'s',ghiChuDung:'s',ghiChuDiem:'s',ghiChuGia:'s',dienTichXem:['n'],
  sucChua:{cayMoiM2:'n',cayNho:'n',cayTo:'n',m2MoiChau:'n',chauNho:'n',chauTo:'n'},diem:[{ten:'s',diem:'n',cach:'s'}],gia:[{ten:'s',gia:'n'}],
  nhom:[{ten:'s',meo:[tip]}],chonLan:[tip],meo:[tip],
- locLan:{tieuDe:'s',huongDan:'s',chau:[{ma:'s',ten:'s',canh:'n',gia:'n',mua:'s',mauToiDa:'n','khay?':'n'}],the:[{ma:'s',ten:'s',canh:'s'}],theBoTrong:'s',theMini:'s',theVom:'s',
+ tieuDe:{hangNgay:'s',diem:'s',gia:'s',dienTich:'s',huongDan:'s'},cot:{diem:['s'],gia:['s'],dung:['s']},hoi:{tienTo:'s',chon:['s']},
+ locLan:{tieuDe:'s',huongDan:'s',chau:[{ma:'s',ten:'s',canh:'n',gia:'n',mua:'s',mauToiDa:'n','khay?':'n','dang?':'s','chauDep?':'b'}],the:[{ma:'s',ten:'s',canh:'s'}],theBoTrong:'s',
+  o:{chau:'s',the:'s',mau:'s',mien:'s',thang:'s',dem:'s',bong:'s'},xoa:'s',viSao:'s',toiDa:'s',gioiHan:{dem:{tu:'n',den:'n'},bong:{tu:'n',den:'n'},mauToiDa:'n'},
   mau:[{ma:'s',ten:'s',heSo:'n'}],mauBoTrong:'s',mauTet:'s',mauTetThang:['n'],mien:[{ma:'s',ten:'s',dem:'n'}],
   no:{tu:'n',den:'n',bongMau:'n',lanhThang:['n'],lanhMien:'s',lanh:'n',nongThang:['n'],nong:'n'},chauDep:[{ten:'s',hop:['s']}],ghiChu:'s',
   nhan:{mua:'s',dang:'s',no:'s',noiMua:'s',chau:'s',chauDep:'s',gia:'s'},
@@ -118,8 +120,18 @@ ok(/connect-src 'self' https:\/\/api\.github\.com;/.test(html),'CSP connect-src 
 const F=L.locLan;
 for(const k of['chau','the','mau','mien']){ok(F[k].length,`locLan.${k}: trống`);uniq(F[k].map(x=>x.ma),`locLan.${k}: mã`);uniq(F[k].map(x=>x.ten),`locLan.${k}: tên`)}
 F.chauDep.forEach(c=>inSet(c.hop,new Set(F.mau.map(m=>m.ma)),`locLan.chauDep ${c.ten}`));uniq(F.chauDep.map(c=>c.ten),'locLan.chauDep');
+for(const c of F.chau)ok(c.dang||!(c.ma==='mini'||c.khay),`locLan.chau ${c.ten}: thiếu dang`);
+ok(!html.includes(F.toiDa.split('{so}')[0].trim()),'index.html còn chữ của tab Tiệm lan: toiDa');
 ok(F.no.tu>0&&F.no.tu<F.no.den&&F.no.den<=1,'locLan.no: cần 0 < tu < den <= 1');ok(F.no.lanh>0&&F.no.nong>0,'locLan.no: lanh, nong phải lớn hơn 0');
-ok(Number.isInteger(F.no.bongMau)&&F.no.bongMau>=1&&F.no.bongMau<=30,'locLan.no.bongMau: cần số 1–30');
+// giới hạn ô nhập: số nguyên, tu <= den; số bông mặc định phải nằm trong khoảng được nhập
+const G=F.gioiHan;
+for(const k of['dem','bong'])ok(Number.isInteger(G[k].tu)&&Number.isInteger(G[k].den)&&G[k].tu>=0&&G[k].tu<=G[k].den,`locLan.gioiHan.${k}: cần số nguyên 0 <= tu <= den`);
+ok(Number.isInteger(G.mauToiDa)&&G.mauToiDa>=1,'locLan.gioiHan.mauToiDa: cần số nguyên từ 1');
+ok(Number.isInteger(F.no.bongMau)&&F.no.bongMau>=G.bong.tu&&F.no.bongMau<=G.bong.den,`locLan.no.bongMau: cần số ${G.bong.tu}–${G.bong.den}`);
+ok(F.toiDa.includes('{so}'),'locLan.toiDa: thiếu {so}');
+for(const[all,name]of F.toiDa.matchAll(/\{([^{}]*)\}/g))ok(name==='so',`locLan.toiDa: không có ${all}`);
+for(const[k,n]of Object.entries({diem:3,gia:2,dung:5}))ok(L.cot[k].length===n,`lan.cot.${k}: cần ${n} cột`);
+ok(L.hoi.chon.length,'lan.hoi.chon: trống');
 for(const k of['mauTetThang','lanhThang','nongThang'])ok((F[k]??F.no[k]).every(m=>Number.isInteger(m)&&m>=1&&m<=12),`locLan.${k}: tháng phải từ 1 tới 12`);
 ok(F.mien.every(m=>m.dem>0),'locLan.mien: dem phải lớn hơn 0');inSet([F.no.lanhMien],new Set(F.mien.map(m=>m.ma)),'locLan.no.lanhMien');
 F.mau.forEach(m=>ok(m.heSo>0,`locLan.mau ${m.ten}: heSo`));
@@ -127,6 +139,11 @@ for(const c of F.chau){const ten=c.ma==='mini'?'Lan mini':c.khay?`Lan vòm ${c.c
  ok(g&&g.gia===c.gia,`locLan.chau ${c.ten}: giá không khớp bảng gia "${ten}"`);ok(c.canh>0&&c.mauToiDa>=1&&(!c.khay||c.khay*10===c.canh),`locLan.chau ${c.ten}: canh, khay, mauToiDa không hợp lệ`)}
 for(const[k,names]of Object.entries({mua:['canh','mau'],muaTrong:['canh','mau'],khay:['khay','mau'],khayTrong:['khay','mau'],chum:[],no:['no','tong'],noNgay:['no','tong'],noSom:['dem'],vua:[],vuaSat:[],cho:[],vomTre:['mien','dem'],noiChung:[],noiChungVom:[],gia:['gia'],giaTrong:['gia']}))
  for(const[all,name]of F.cau[k].matchAll(/\{([^{}]*)\}/g))ok(names.includes(name),`locLan.cau.${k}: không có ${all}`);
+// chữ riêng của tab Tiệm lan không được ghi cứng trong index.html. SHARED: tab khác cũng dùng
+const SHARED=new Set(['Nên làm mỗi ngày','Hướng dẫn chi tiết','Tháng','Diện tích m²','Tiền dựng triệu','Số ngày']);
+for(const s of new Set([...Object.values(F.o),F.xoa,F.viSao,F.toiDa.replace('{so}','').replace(/\)$/,'').trim(),F.tieuDe,F.huongDan,...Object.values(L.tieuDe),...Object.values(L.cot).flat(),L.hoi.tienTo,...L.hoi.chon,...F.chau.flatMap(c=>c.dang??[])]))
+ if(!SHARED.has(s))ok(!new RegExp(`[>'"\`]\\s*${s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\s*[<'"\`$]`).test(html),`index.html còn chữ của tab Tiệm lan: "${s}"`);
+ok(!/[!=]==?\s*['"]mini['"]|['"]mini['"]\s*[!=]==?/.test(html),'index.html còn luật riêng theo mã chậu mini');
 // hàm tính của bộ lọc nằm giữa hai dòng đánh dấu trong index.html
 const code=html.match(/\/\/ <locTinh>\n([\s\S]*?)\/\/ <\/locTinh>/);
 ok(code,'index.html: thiếu hàm locTinh');
