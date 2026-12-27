@@ -48,7 +48,7 @@ check(D.lan,{goiMo:'s',ghiChuHuongDan:'s',ghiChuDung:'s',ghiChuDiem:'s',ghiChuGi
   no:{tu:'n',den:'n',bongMau:'n',lanhThang:['n'],lanhMien:'s',lanh:'n',nongThang:['n'],nong:'n'},chauDep:[{ten:'s',hop:['s']}],ghiChu:'s',
   nhan:{mua:'s',dang:'s',no:'s',noiMua:'s',chau:'s',chauDep:'s',gia:'s',cach:'s',chonCay:'s',chauDepCay:'s'},
   cau:{mua:'s',muaTrong:'s',khay:'s',khayTrong:'s',chuaChau:'s',chia:'s',chum:'s',nhieuChau:'s',giaTong:'s',no:'s',noNgay:'s',noSom:'s',vua:'s',vuaSat:'s',cho:'s',vomTre:'s',noiChung:'s',noiChungVom:'s',gia:'s',giaTrong:'s',muaCay:'s',tach:'s',muc:'s',doan:'s',moiChau:'s',chonCay:'s',vuaCay:'s',vuaSatCay:'s',choCay:'s',noiChungCay:'s'}},
- hoi:{tienTo:'s',chon:['s'],camCay:{tu:['s'],nhom:'s'}}},'lan');
+ hoi:{tienTo:'s',chon:['s'],camCay:[{tu:['s'],nhom:'s'}]}},'lan');
 check(D['nau-an'],{loai:map('s'),cach:map('s'),rauThem:'s',tenRieng:['s'],
  mon:[{ten:'s',phan:'n',loai:'s',cach:'s',nguyenLieu:['s'],'themRau?':'b','donVi?':'s','hoiChat?':'b'}],
  tenKhac:map(['s']),meo:[{ten:'s',noiDung:'s'}],ghiChu:'s',ghiChuTu:'s'},'nau-an');
@@ -158,9 +158,11 @@ ok(!F.loai[0].cayXanh,'locLan.loai: mục đầu phải là Lan (mặc định)'
 for(const l of F.loai)if(l.cayXanh){ok(l.day>0,`loại ${l.ten}: thiếu day`);for(const[m,v]of Object.entries(l.gia??{})){const n=potOf(m)?.canh,g=L.gia.find(g=>g.ten===`${l.ten} ${n} cây`);ok(g&&g.gia===v,`loại ${l.ten}.${m}: giá không khớp bảng gia`)}}
 inSet(F.chauDepCay,new Set(F.chauDep.map(c=>c.ten)),'chauDepCay');uniq(F.chauDepCay,'chauDepCay');
 ok(F.bang.cot.length===1+cayPots.length,'locLan.bang.cot: cần cột Thế và mỗi chậu một cột');
-inSet([L.hoi.camCay.nhom],new Set(L.nhom.map(n=>n.ten)),'hoi.camCay.nhom');ok(L.hoi.camCay.tu.length,'hoi.camCay.tu trống');
+for(const x of L.hoi.camCay){inSet([x.nhom],new Set(L.nhom.map(n=>n.ten)),'hoi.camCay.nhom');ok(x.tu.length,'hoi.camCay.tu trống')}
+// chậu vòm: số cành theo chùm phải cộng đủ số cành của chậu, ví dụ 4 chùm 3 cành + 4 chùm 2 cành = 20
+for(const c of F.chau.filter(c=>c.khay)){const x=[...c.dang.matchAll(/(\d+) chùm (\d+) cành/g)];ok(x.reduce((a,m)=>a+m[1]*m[2],0)===c.canh&&+c.dang.match(/^\d+/)?.[0]===x.reduce((a,m)=>a+ +m[1],0),`locLan.chau ${c.ten}: số chùm không khớp`)}
 ok(!/['"](kimtien|luoiho|phattai|thacben|c3|c5)['"]/.test(html),'index.html ghi cứng mã loại, thế hoặc chậu');
-for(const s of new Set([...Object.values(F.kieu),...Object.values(F.kieuNgan),...F.loai.map(x=>x.ten),...F.theCay.flatMap(x=>[x.ten,x.canh]),F.ghiChuDoan,F.bang.tieuDe,...F.bang.cot,...Object.values(F.nhan),...Object.values(F.cau),...F.chauDepCay,L.hoi.camCay.nhom,...L.hoi.camCay.tu]))
+for(const s of new Set([...Object.values(F.kieu),...Object.values(F.kieuNgan),...F.loai.map(x=>x.ten),...F.theCay.flatMap(x=>[x.ten,x.canh]),F.ghiChuDoan,F.bang.tieuDe,...F.bang.cot,...Object.values(F.nhan),...Object.values(F.cau),...F.chauDepCay,...L.hoi.camCay.flatMap(x=>x.tu)]))
  ok(!new RegExp(`[>'"\`]\\s*${s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\s*[<'"\`$]`).test(html),`index.html ghi cứng chữ: "${s}"`);
 // chữ riêng của tab Tiệm lan không được ghi cứng trong index.html. SHARED: tab khác cũng dùng
 const SHARED=new Set(['Nên làm mỗi ngày','Hướng dẫn chi tiết','Tháng','Diện tích m²','Tiền dựng triệu','Số ngày']);

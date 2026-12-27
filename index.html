@@ -383,7 +383,7 @@ function ask(q){let c=clean(q),pl=bare(c)===c;const has=k=>{const x=clean(k);if(
  let oc=OCC.filter(o=>names(o).some(has));const lan=oc.flatMap(o=>LA[o[0]]);oc=oc.filter(o=>!lan.includes(o[0]));
  const fl=FN.filter(has).sort((a,b)=>b.length-a.length)[0],a=c.match(/(\d+) ?m ?2? /);
  const kq=askCook(c,has);if(kq)return kq;
- if(dLan.hoi.camCay.tu.some(has)&&!tr.length)return FOOD.lan.groups.find(g=>g[0]===dLan.hoi.camCay.nhom)[1].map(line);
+ const cam=!tr.length&&dLan.hoi.camCay.find(x=>x.tu.some(has));if(cam)return FOOD.lan.groups.find(g=>g[0]===cam.nhom)[1].map(line);
  const near=/ (đã có|da co) /.test(c),dt=has('diện tích')||has('bao nhiêu m2')||has('rộng');
  if(has(dMeo.hoiRieng.tuKhoa)&&!tr.length)return dMeo.hoiRieng.meo.map(n=>n+': '+TIPS.find(t=>t[0]===n)[1]);
  const rq=(has('thuê')||has('ký'))&&!has('nhân viên')&&!has('thuê người');if(rq&&!tr.length&&!oc.length&&!fl&&!sh.length){const d=decide(S);return[`Mặt bằng đang chọn: ${d[1].toLowerCase()}.`,...d[2]]}
