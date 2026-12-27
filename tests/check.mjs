@@ -40,13 +40,15 @@ check(D['sieu-thi'],{goiMo:'s',ghiChuHuongDan:'s',ghiChuDung:'s',ghiChuKe:'s',di
 check(D.lan,{goiMo:'s',ghiChuHuongDan:'s',ghiChuDung:'s',ghiChuDiem:'s',ghiChuGia:'s',dienTichXem:['n'],
  sucChua:{cayMoiM2:'n',cayNho:'n',cayTo:'n',m2MoiChau:'n',chauNho:'n',chauTo:'n'},diem:[{ten:'s',diem:'n',cach:'s'}],gia:[{ten:'s',gia:'n'}],
  nhom:[{ten:'s',meo:[tip]}],chonLan:[tip],meo:[tip],
- tieuDe:{hangNgay:'s',diem:'s',gia:'s',dienTich:'s',huongDan:'s'},cot:{diem:['s'],gia:['s'],dung:['s']},hoi:{tienTo:'s',chon:['s']},
- locLan:{tieuDe:'s',huongDan:'s',chau:[{ma:'s',ten:'s',canh:'n',gia:'n',mua:'s',mauToiDa:'n','khay?':'n','dang?':'s','chauDep?':'b'}],the:[{ma:'s',ten:'s',canh:'s'}],theBoTrong:'s',
-  o:{chau:'s',the:'s',mau:'s',mien:'s',soChau:'s',co:'s',coKhay:'s',thang:'s',dem:'s',bong:'s'},xoa:'s',viSao:'s',toiDa:'s',canhMoiKhay:'n',gioiHan:{soChau:{tu:'n',den:'n'},co:{tu:'n',den:'n'},dem:{tu:'n',den:'n'},bong:{tu:'n',den:'n'},mauToiDa:'n'},
+ tieuDe:{hangNgay:'s',diem:'s',gia:'s',dienTich:'s',huongDan:'s'},cot:{diem:['s'],gia:['s'],dung:['s']},
+ locLan:{tieuDe:'s',huongDan:'s',chau:[{ma:'s',ten:'s',canh:'n',gia:'n',mua:'s',mauToiDa:'n','khay?':'n','dang?':'s','chauDep?':'b','cay?':'b','tenCay?':'s','can?':map('n')}],the:[{ma:'s',ten:'s',canh:'s',can:map(map('n')),'doan?':'b'}],theBoTrong:'s',
+  loai:[{ma:'s',ten:'s','cayXanh?':'b','day?':'n','gia?':map('n')}],kieu:map('s'),kieuNgan:map('s'),theCay:[{ma:'s',ten:'s',canh:'s',can:map(map('n')),'doan?':'b'}],theBoTrongMa:'s',theCayBoTrongMa:'s',ghiChuDoan:'s',chauDepCay:['s'],bang:{tieuDe:'s',cot:['s']},
+  o:{loai:'s',chau:'s',the:'s',mau:'s',mien:'s',soChau:'s',thang:'s',dem:'s',bong:'s'},xoa:'s',viSao:'s',toiDa:'s',canhMoiKhay:'n',gioiHan:{soChau:{tu:'n',den:'n'},dem:{tu:'n',den:'n'},bong:{tu:'n',den:'n'},mauToiDa:'n'},
   mau:[{ma:'s',ten:'s',heSo:'n'}],mauBoTrong:'s',mauTet:'s',mauTetThang:['n'],mien:[{ma:'s',ten:'s',dem:'n'}],
   no:{tu:'n',den:'n',bongMau:'n',lanhThang:['n'],lanhMien:'s',lanh:'n',nongThang:['n'],nong:'n'},chauDep:[{ten:'s',hop:['s']}],ghiChu:'s',
-  nhan:{mua:'s',dang:'s',no:'s',noiMua:'s',chau:'s',chauDep:'s',gia:'s'},
-  cau:{mua:'s',muaTrong:'s',khay:'s',khayTrong:'s',chuaChau:'s',daCo:'s',du:'s',chia:'s',chum:'s',nhieuChau:'s',giaTong:'s',no:'s',noNgay:'s',noSom:'s',vua:'s',vuaSat:'s',cho:'s',vomTre:'s',noiChung:'s',noiChungVom:'s',gia:'s',giaTrong:'s'}}},'lan');
+  nhan:{mua:'s',dang:'s',no:'s',noiMua:'s',chau:'s',chauDep:'s',gia:'s',cach:'s',chonCay:'s',chauDepCay:'s'},
+  cau:{mua:'s',muaTrong:'s',khay:'s',khayTrong:'s',chuaChau:'s',chia:'s',chum:'s',nhieuChau:'s',giaTong:'s',no:'s',noNgay:'s',noSom:'s',vua:'s',vuaSat:'s',cho:'s',vomTre:'s',noiChung:'s',noiChungVom:'s',gia:'s',giaTrong:'s',muaCay:'s',tach:'s',muc:'s',doan:'s',moiChau:'s',chonCay:'s',vuaCay:'s',vuaSatCay:'s',choCay:'s',noiChungCay:'s'}},
+ hoi:{tienTo:'s',chon:['s'],camCay:{tu:['s'],nhom:'s'}}},'lan');
 check(D['nau-an'],{loai:map('s'),cach:map('s'),rauThem:'s',tenRieng:['s'],
  mon:[{ten:'s',phan:'n',loai:'s',cach:'s',nguyenLieu:['s'],'themRau?':'b','donVi?':'s','hoiChat?':'b'}],
  tenKhac:map(['s']),meo:[{ten:'s',noiDung:'s'}],ghiChu:'s',ghiChuTu:'s'},'nau-an');
@@ -89,7 +91,7 @@ T.tiem.forEach(s=>s.vonDung&&ok((s.vonDung.ngayGoc===undefined)===(s.vonDung.m2M
 if(v){ok(lan.von===Math.round((v.goc+v.moiM2*18)*10)/10,'tiệm lan.von phải là tiền dựng ở 18 m²');ok(lan.ngay===v.ngayGoc+Math.ceil(18/v.m2MoiNgay),'tiệm lan.ngay phải là số ngày ở 18 m²')}
 const lanTips=[...L.chonLan,...L.meo,...L.nhom.flatMap(n=>n.meo)];
 uniq(lanTips.map(t=>t.ten),'tiệm lan: tên mẹo');uniq(L.nhom.map(n=>n.ten),'tiệm lan: tên nhóm');uniq(L.diem.map(d=>d.ten),'tiệm lan: mục chấm');uniq(L.gia.map(g=>g.ten),'tiệm lan: loại chậu');
-ok(L.nhom.length===15,`tiệm lan: ${L.nhom.length} nhóm, cần 15`);ok(L.nhom.every(n=>n.meo.length),'tiệm lan: có nhóm mẹo trống');ok(L.chonLan.length&&L.meo.length,'tiệm lan: chonLan hoặc meo trống');
+ok(L.nhom.length===16,`tiệm lan: ${L.nhom.length} nhóm, cần 16`);ok(L.nhom.every(n=>n.meo.length),'tiệm lan: có nhóm mẹo trống');ok(L.chonLan.length&&L.meo.length,'tiệm lan: chonLan hoặc meo trống');
 ok(L.diem.reduce((a,d)=>a+d.diem,0)===100&&L.diem.every(d=>d.diem>0),'tiệm lan.diem: tổng phải là 100');
 ok(L.gia.length&&L.gia.every(g=>g.gia>0),'tiệm lan.gia: cần giá lớn hơn 0');
 ok(L.dienTichXem.length&&L.dienTichXem.every((a,i)=>a>0&&(!i||a>L.dienTichXem[i-1])),'tiệm lan.dienTichXem: cần số tăng dần');
@@ -118,15 +120,16 @@ for(const s of new Set([...N.mon.map(d=>d.ten),...titles,...occs,...flowers]))if
 ok(/connect-src 'self' https:\/\/api\.github\.com;/.test(html),'CSP connect-src chưa đúng');
 // bộ lọc cách chọn lan (locLan trong data/lan.json)
 const F=L.locLan;
-for(const k of['chau','the','mau','mien']){ok(F[k].length,`locLan.${k}: trống`);uniq(F[k].map(x=>x.ma),`locLan.${k}: mã`);uniq(F[k].map(x=>x.ten),`locLan.${k}: tên`)}
+for(const k of['loai','chau','the','theCay','mau','mien']){ok(F[k].length,`locLan.${k}: trống`);uniq(F[k].map(x=>x.ma),`locLan.${k}: mã`);uniq(F[k].map(x=>x.ten),`locLan.${k}: tên`)}
 F.chauDep.forEach(c=>inSet(c.hop,new Set(F.mau.map(m=>m.ma)),`locLan.chauDep ${c.ten}`));uniq(F.chauDep.map(c=>c.ten),'locLan.chauDep');
 for(const c of F.chau)ok(c.dang||!(c.ma==='mini'||c.khay),`locLan.chau ${c.ten}: thiếu dang`);
 ok(!html.includes(F.toiDa.split('{so}')[0].trim()),'index.html còn chữ của tab Tiệm lan: toiDa');
+ok(!/trong kho/i.test(F.ghiChu),'locLan.ghiChu: còn câu về số trong kho');ok(!/loc-co/.test(html),'index.html còn ô số đã có trong kho');
 ok(F.no.tu>0&&F.no.tu<F.no.den&&F.no.den<=1,'locLan.no: cần 0 < tu < den <= 1');ok(F.no.lanh>0&&F.no.nong>0,'locLan.no: lanh, nong phải lớn hơn 0');
 // giới hạn ô nhập: số nguyên, tu <= den; số bông mặc định phải nằm trong khoảng được nhập
 const G=F.gioiHan;
-for(const k of['soChau','co','dem','bong'])ok(Number.isInteger(G[k].tu)&&Number.isInteger(G[k].den)&&G[k].tu>=0&&G[k].tu<=G[k].den,`locLan.gioiHan.${k}: cần số nguyên 0 <= tu <= den`);
-ok(G.soChau.tu===1,'locLan.gioiHan.soChau: tu phải là 1 (để trống là 1 chậu)');ok(G.co.tu===0,'locLan.gioiHan.co: tu phải là 0 (để trống là chưa có)');
+for(const k of['soChau','dem','bong'])ok(Number.isInteger(G[k].tu)&&Number.isInteger(G[k].den)&&G[k].tu>=0&&G[k].tu<=G[k].den,`locLan.gioiHan.${k}: cần số nguyên 0 <= tu <= den`);
+ok(G.soChau.tu===1,'locLan.gioiHan.soChau: tu phải là 1 (để trống là 1 chậu)');
 ok(Number.isInteger(F.canhMoiKhay)&&F.canhMoiKhay>=1,'locLan.canhMoiKhay: cần số nguyên từ 1');
 ok(Number.isInteger(G.mauToiDa)&&G.mauToiDa>=1,'locLan.gioiHan.mauToiDa: cần số nguyên từ 1');
 ok(Number.isInteger(F.no.bongMau)&&F.no.bongMau>=G.bong.tu&&F.no.bongMau<=G.bong.den,`locLan.no.bongMau: cần số ${G.bong.tu}–${G.bong.den}`);
@@ -139,8 +142,26 @@ ok(F.mien.every(m=>m.dem>0),'locLan.mien: dem phải lớn hơn 0');inSet([F.no.
 F.mau.forEach(m=>ok(m.heSo>0,`locLan.mau ${m.ten}: heSo`));
 for(const c of F.chau){const ten=c.ma==='mini'?'Lan mini':c.khay?`Lan vòm ${c.canh} cành`:`Lan ${c.canh} cành`,g=L.gia.find(g=>g.ten===ten);
  ok(g&&g.gia===c.gia,`locLan.chau ${c.ten}: giá không khớp bảng gia "${ten}"`);ok(c.canh>0&&c.mauToiDa>=1&&(!c.khay||c.khay*F.canhMoiKhay===c.canh),`locLan.chau ${c.ten}: canh, khay, mauToiDa không hợp lệ`)}
-for(const[k,names]of Object.entries({mua:['so','mau','kho'],muaTrong:['so','mau','kho'],khay:['khay','canhKhay','mau','kho'],khayTrong:['khay','canhKhay','mau','kho'],chuaChau:['mau'],daCo:['can','co'],du:['kho'],chia:[],chum:[],nhieuChau:['so','chau'],giaTong:['gia','tong'],no:['no','tong'],noNgay:['no','tong'],noSom:['dem'],vua:[],vuaSat:[],cho:[],vomTre:['mien','dem'],noiChung:[],noiChungVom:['canhKhay'],gia:['gia'],giaTrong:['gia']}))
+for(const[k,names]of Object.entries({mua:['so','mau','kieu'],muaTrong:['so','mau','kieu'],khay:['khay','canhKhay','mau'],khayTrong:['khay','canhKhay','mau'],chuaChau:['mau'],chia:[],chum:[],nhieuChau:['so','chau'],giaTong:['gia','tong'],no:['no','tong'],noNgay:['no','tong'],noSom:['dem'],vua:[],vuaSat:[],cho:[],vomTre:['mien','dem'],noiChung:[],noiChungVom:['canhKhay'],gia:['gia'],giaTrong:['gia'],muaCay:['so','cay','kieu'],tach:['ds'],muc:['so','kieu'],doan:['ds'],moiChau:['ds'],chonCay:['day'],vuaCay:[],vuaSatCay:[],choCay:[],noiChungCay:[]}))
  for(const[all,name]of F.cau[k].matchAll(/\{([^{}]*)\}/g))ok(names.includes(name),`locLan.cau.${k}: không có ${all}`);
+// chia cành, cây theo kiểu: tổng mỗi can bằng số cành của chậu, kiểu phải có trong kieu, mã và tên chậu khớp
+const potOf=m=>F.chau.find(c=>c.ma===m),cayPots=F.chau.filter(c=>c.cay);
+ok(cayPots.every(c=>c.tenCay),'locLan.chau: chậu nhận cây xanh cần tenCay');
+ok(cayPots.map(c=>c.ma).join()==='c3,c5','locLan.chau: chỉ chậu c3, c5 nhận cây xanh');
+const chkCan=(can,pot,at)=>{ok(pot,`${at}: không có chậu`);if(!pot)return;const k=Object.keys(can??{});inSet(k,new Set(Object.keys(F.kieu)),`${at}: kiểu`);inSet(k,new Set(Object.keys(F.kieuNgan)),`${at}: kiểu ngắn`);
+ ok(k.length>=1&&k.length<=2&&k.every(x=>Number.isInteger(can[x])&&can[x]>0),`${at}: cần 1 hoặc 2 kiểu, số nguyên dương`);ok(k.reduce((a,x)=>a+can[x],0)===pot.canh,`${at}: tổng phải là ${pot.canh}`)};
+for(const th of[...F.the,...F.theCay]){ok(Object.keys(th.can).sort().join()===cayPots.map(c=>c.ma).sort().join(),`thế ${th.ten}: can cần đủ các chậu ${cayPots.map(c=>c.ma)}`);for(const[m,can]of Object.entries(th.can))chkCan(can,potOf(m),`thế ${th.ten}.${m}`)}
+for(const c of F.chau)if(c.can)chkCan(c.can,c,`chậu ${c.ten}`);
+ok(F.chau.filter(c=>c.ma==='mini').every(c=>c.can?.dung===1),'chậu mini: cần 1 cành đứng');
+inSet([F.theBoTrongMa],new Set(F.the.map(x=>x.ma)),'theBoTrongMa');inSet([F.theCayBoTrongMa],new Set(F.theCay.map(x=>x.ma)),'theCayBoTrongMa');
+ok(!F.loai[0].cayXanh,'locLan.loai: mục đầu phải là Lan (mặc định)');
+for(const l of F.loai)if(l.cayXanh){ok(l.day>0,`loại ${l.ten}: thiếu day`);for(const[m,v]of Object.entries(l.gia??{})){const n=potOf(m)?.canh,g=L.gia.find(g=>g.ten===`${l.ten} ${n} cây`);ok(g&&g.gia===v,`loại ${l.ten}.${m}: giá không khớp bảng gia`)}}
+inSet(F.chauDepCay,new Set(F.chauDep.map(c=>c.ten)),'chauDepCay');uniq(F.chauDepCay,'chauDepCay');
+ok(F.bang.cot.length===1+cayPots.length,'locLan.bang.cot: cần cột Thế và mỗi chậu một cột');
+inSet([L.hoi.camCay.nhom],new Set(L.nhom.map(n=>n.ten)),'hoi.camCay.nhom');ok(L.hoi.camCay.tu.length,'hoi.camCay.tu trống');
+ok(!/['"](kimtien|luoiho|phattai|thacben|c3|c5)['"]/.test(html),'index.html ghi cứng mã loại, thế hoặc chậu');
+for(const s of new Set([...Object.values(F.kieu),...Object.values(F.kieuNgan),...F.loai.map(x=>x.ten),...F.theCay.flatMap(x=>[x.ten,x.canh]),F.ghiChuDoan,F.bang.tieuDe,...F.bang.cot,...Object.values(F.nhan),...Object.values(F.cau),...F.chauDepCay,L.hoi.camCay.nhom,...L.hoi.camCay.tu]))
+ ok(!new RegExp(`[>'"\`]\\s*${s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\s*[<'"\`$]`).test(html),`index.html ghi cứng chữ: "${s}"`);
 // chữ riêng của tab Tiệm lan không được ghi cứng trong index.html. SHARED: tab khác cũng dùng
 const SHARED=new Set(['Nên làm mỗi ngày','Hướng dẫn chi tiết','Tháng','Diện tích m²','Tiền dựng triệu','Số ngày']);
 for(const s of new Set([...Object.values(F.o),F.xoa,F.viSao,F.toiDa.replace('{so}','').replace(/\)$/,'').trim(),F.tieuDe,F.huongDan,...Object.values(L.tieuDe),...Object.values(L.cot).flat(),L.hoi.tienTo,...L.hoi.chon,...F.chau.flatMap(c=>c.dang??[])]))
@@ -149,7 +170,7 @@ ok(!/[!=]==?\s*['"]mini['"]|['"]mini['"]\s*[!=]==?/.test(html),'index.html còn 
 // hàm tính của bộ lọc nằm giữa hai dòng đánh dấu trong index.html
 const code=html.match(/\/\/ <locTinh>\n([\s\S]*?)\/\/ <\/locTinh>/);
 ok(code,'index.html: thiếu hàm locTinh');
-if(code&&!bad.length){const locTinh=new Function(code[1]+'return locTinh')(),goc={chau:'',the:'',mau:[],mien:'',thang:0,dem:null,bong:null,soChau:null,co:null};
+if(code&&!bad.length){const locTinh=new Function(code[1]+'return locTinh')(),goc={chau:'',the:'',mau:[],mien:'',thang:0,dem:null,bong:null,soChau:null};
  const t=(c,w)=>{const r=locTinh(F,{...goc,...c});for(const k in w)ok(r[k]===w[k],`locTinh ${JSON.stringify(c)}: ${k} là ${r[k]}, cần ${w[k]}`);ok(r.dong.every(d=>d.every(x=>x&&!/NaN|undefined|null|[{}]/.test(x))),`locTinh ${JSON.stringify(c)}: dòng hỏng`)};
  t({},{lo:7,hi:9,cho:0});t({dem:0},{lo:7,hi:9});t({dem:4},{lo:3,hi:5});t({mien:'bac',thang:1,dem:5},{lo:4,hi:6});t({thang:6,dem:4},{lo:2,hi:4});
  t({dem:12},{cho:3});t({bong:1},{lo:1,hi:1});
@@ -158,28 +179,43 @@ if(code&&!bad.length){const locTinh=new Function(code[1]+'return locTinh')(),goc
  ok(dg({chau:'mini',mau:['trang']},F.nhan.chauDep)===undefined,'locTinh: chậu mini không có kiểu Quảng Châu');
  ok(dg({chau:'c3',mau:['trang']},F.nhan.chauDep),'locTinh: 3 cành trắng phải có chậu hợp tông');
  for(const[c,m,k]of[['v20',[],2],['v20',['trang','tim','hong','vang'],4],['v30',['trang'],3],['v30',['trang','tim','hong','vang'],4]])ok(dg({chau:c,mau:m},F.nhan.mua).startsWith(k+' khay'),`locTinh ${c} ${m.length} tông: cần ${k} khay`);
- // số cây cần đặt: 1 cành là 1 cây, chậu vòm tính theo khay một tông, trừ số đã có trong kho
+ // số cây cần đặt, chia theo kiểu cành: 1 cành là 1 cây, chậu vòm tính theo khay một tông
  const N=F.nhan,la=(c,k,w)=>ok(dg(c,k)===w,`locTinh ${JSON.stringify(c)}: "${k}" là "${dg(c,k)}", cần "${w}"`);
- la({chau:'c5',mau:['vang'],soChau:3,co:4},N.mua,'11 cây vàng (cần 15, đã có 4)');
- la({chau:'c5',mau:['vang'],soChau:3},N.mua,'15 cây vàng');
- la({chau:'c5'},N.mua,'5 cây. Trắng hoặc tím, rẻ nhất');
- la({chau:'c5',co:4},N.mua,'1 cây (cần 5, đã có 4). Trắng hoặc tím, rẻ nhất');
+ la({chau:'c5',mau:['vang'],soChau:3},N.mua,'15 cây vàng: 15 cành đứng (mỗi chậu 5 đứng)');
+ la({chau:'c5'},N.mua,'5 cây: 5 cành đứng. Trắng hoặc tím, rẻ nhất');
  la({chau:'v20',mau:['trang'],soChau:2},N.mua,'4 khay 10 cành trắng');
- la({chau:'v20',mau:['trang'],soChau:2,co:1},N.mua,'3 khay 10 cành trắng (cần 4, đã có 1)');
- for(const co of[5,6])la({chau:'c5',co},N.mua,`Đủ rồi, không cần đặt thêm (cần 5, đã có ${co})`);
- la({chau:'c5',mau:['vang','trang'],soChau:2},N.mua,'10 cây vàng và trắng. Chia màu theo đơn');
+ la({chau:'c5',mau:['vang','trang'],soChau:2},N.mua,'10 cây vàng và trắng: 10 cành đứng (mỗi chậu 5 đứng). Chia màu theo đơn');
  for(const[c,m,n,k]of[['v20',4,1,4],['v20',4,3,6],['v30',2,1,3],['v20',0,100,200]])ok(dg({chau:c,mau:['trang','tim','hong','vang'].slice(0,m),soChau:n},N.mua).startsWith(k+' khay'),`locTinh ${c} ×${n}, ${m} tông: cần ${k} khay`);
  la({},N.mua,'Trắng hoặc tím, rẻ nhất. Chọn cỡ chậu để tính số cây');
- la({mau:['vang'],soChau:3,co:4},N.mua,'Vàng. Chọn cỡ chậu để tính số cây');
+ la({mau:['vang'],soChau:3},N.mua,'Vàng. Chọn cỡ chậu để tính số cây');
  // chậu và giá
  la({chau:'c5',soChau:3},N.chau,'3 × chậu sứ 200 nghìn');la({chau:'c5'},N.chau,'chậu sứ 200 nghìn');
  la({chau:'c5',mau:['vang'],soChau:3},N.gia,'2625 nghìn mỗi chậu, cả đơn 7875 nghìn');
  la({chau:'c5',mau:['vang']},N.gia,'2625 nghìn mỗi chậu');
  la({chau:'c5',soChau:3},N.gia,'2100 nghìn mỗi chậu (trắng, tím), cả đơn 6300 nghìn');
- // đủ cây trong kho: bỏ dòng mua ở đâu, độ nở là mức cần tới ngày lấy, vẫn giữ dáng, chậu, giá
- for(const dem of[null,0,5,30]){const c={chau:'c5',mau:['vang'],mien:'bac',dem,co:5};
-  la(c,N.noiMua,undefined);la(c,N.no,'Tới ngày lấy phải nở 7–9 trên 10 bông');
-  for(const k of[N.dang,N.chau,N.gia])ok(dg(c,k),`locTinh đủ cây: thiếu dòng "${k}"`)}
- ok(dg({chau:'c5',co:4},N.noiMua),'locTinh: còn thiếu cây thì phải có dòng mua ở đâu');
- for(const c of['',...F.chau.map(x=>x.ma)])for(const th of['',...F.the.map(x=>x.ma)])for(const mau of[[],['vang'],['vang','trang']])for(const mien of['','nam','bac'])for(const dem of[null,0,3,30])for(const bong of[null,1,30])for(const[soChau,co]of[[null,null],[1,0],[3,4],[100,300]])t({chau:c,the:th,mau,mien,dem,bong,soChau,co,thang:12},{})}
+ for(const c of['',...F.chau.map(x=>x.ma)])ok(dg({chau:c,dem:5},N.noiMua),`locTinh ${c}: thiếu dòng mua ở đâu`);
+ // cành đứng, cành rủ: tách theo thế, chưa dặn thế thì theo thế mặc định
+ const kq=c=>locTinh(F,{...goc,...c}),line=(c,k,w)=>{const v=kq(c).dong.find(d=>d[0]===k)?.[1];ok(v===w,`locTinh ${JSON.stringify(c)}: "${k}" là "${v}", cần "${w}"`)},ghi=(c,w)=>{t(c,{});ok((kq(c).ghi===F.ghiChuDoan)===w&&(w||!kq(c).ghi),`locTinh ${JSON.stringify(c)}: ghi chú ước tính sai`)};
+ const la3={chau:'c5',the:'thac',mau:['vang'],soChau:3};
+ line(la3,N.mua,'15 cây vàng: 3 cành đứng, 12 cành rủ (mỗi chậu 1 đứng, 4 rủ)');ghi(la3,false);
+ line({chau:'c3',the:'thac'},N.mua,'3 cây: 1 cành đứng, 2 cành rủ. Trắng hoặc tím, rẻ nhất');
+ line({chau:'c5',the:'ru',mau:['vang']},N.mua,'5 cây vàng: 5 cành rủ');
+ const lech={chau:'c5',the:'thacben',mau:['vang'],soChau:2};line(lech,N.mua,'10 cây vàng: ~6 cành đứng, ~4 cành rủ (mỗi chậu ~3 đứng, ~2 rủ)');ghi(lech,true);
+ line({chau:'mini',mau:['vang']},N.mua,'1 cây vàng: 1 cành đứng');ghi({chau:'mini',the:'thacben'},false);line({chau:'v20',the:'thac',mau:['vang']},N.mua,'2 khay 10 cành vàng');ghi({chau:'v30',the:'thacben'},false);
+ // cây xanh
+ const kt={loai:'kimtien',chau:'c5',soChau:3};
+ line(kt,N.mua,'15 cây kim tiền: 3 cây cao, 12 cây thấp (mỗi chậu 1 cao, 4 thấp)');line(kt,N.cach,'Cây cao để giữa, cây thấp ra hai bên');line(kt,N.chonCay,'Từ 7 nhánh trở lên (theo cẩm nang)');
+ line(kt,N.chau,'3 × chậu sứ 200 nghìn');line(kt,N.chauDepCay,F.chauDepCay.join(', '));line(kt,N.gia,'1300 nghìn mỗi chậu, cả đơn 3900 nghìn');line(kt,N.noiMua,F.cau.noiChungCay);
+ for(const k of[N.no,N.dang,N.chauDep])line(kt,k,undefined);
+ const bac={...kt,the:'bac'};line(bac,N.mua,'15 cây kim tiền: ~6 cây cao, ~9 cây thấp (mỗi chậu ~2 cao, ~3 thấp)');ghi(bac,true);
+ line({...kt,the:'deu'},N.mua,'15 cây kim tiền: 15 cây bằng nhau (mỗi chậu 5 bằng nhau)');
+ line({loai:'phattai',chau:'c3'},N.mua,'3 cây phát tài: 1 cây cao, 2 cây thấp');line({loai:'luoiho',chau:'c5'},N.mua,'5 cây lưỡi hổ: 1 cây cao, 4 cây thấp');
+ line({loai:'kimtien',chau:'c3'},N.gia,'800 nghìn mỗi chậu');line({loai:'luoiho',chau:'c3'},N.gia,undefined);line({loai:'phattai',chau:'c5'},N.chonCay,'Từ 4 nhánh trở lên (theo cẩm nang)');
+ line({loai:'kimtien'},N.mua,'Kim tiền. Chọn cỡ chậu để tính số cây');for(const m of['mini','v20','v30'])line({loai:'kimtien',chau:m},N.chau,undefined);
+ line({...kt,mau:['vang'],mien:'bac',dem:3},N.noiMua,F.cau.vuaSatCay);line({...kt,mien:'bac',dem:4},N.noiMua,F.cau.vuaCay);line({...kt,mien:'bac',dem:2},N.noiMua,F.cau.choCay);
+ // thế của cây xanh không dùng cho lan và ngược lại: mã lạ thì theo mặc định
+ line({...kt,the:'thac'},N.cach,F.theCay[0].canh);
+ for(const l of F.loai.filter(x=>x.cayXanh))for(const c of['',...F.chau.map(x=>x.ma)])for(const th of['',...F.theCay.map(x=>x.ma)])for(const mien of['','bac'])for(const dem of[null,0,30])for(const soChau of[null,3,100])t({loai:l.ma,chau:c,the:th,mien,dem,soChau,thang:12},{});
+ for(const c of F.chau)for(const th of F.the)t({chau:c.ma,the:th.ma,soChau:3},{});
+ for(const c of['',...F.chau.map(x=>x.ma)])for(const th of['',...F.the.map(x=>x.ma)])for(const mau of[[],['vang'],['vang','trang']])for(const mien of['','nam','bac'])for(const dem of[null,0,3,30])for(const bong of[null,1,30])for(const soChau of[null,1,3,100])t({chau:c,the:th,mau,mien,dem,bong,soChau,thang:12},{})}
 done();

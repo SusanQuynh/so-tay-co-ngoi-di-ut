@@ -348,12 +348,41 @@
           "noiDung": "Bán đều quanh năm, không phải canh nở, lời mỏng hơn lan.",
           "nguon": "Hướng dẫn trong game",
           "tuKhoa": ["cây xanh", "kim tiền", "lưỡi hổ", "phát tài"]
+        }
+      ]
+    },
+    {
+      "ten": "Cắm kim tiền, cây xanh",
+      "meo": [
+        {
+          "ten": "Chọn cây dày",
+          "noiDung": "Cây nhiều nhánh là dày: kim tiền, lưỡi hổ từ 7 nhánh, phát tài từ 4 nhánh. Chậu toàn cây thưa bị trừ điểm. Mỗi chậu một loại cây.",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["cắm kim tiền", "cây xanh", "kim tiền", "lưỡi hổ", "phát tài"]
         },
         {
-          "ten": "Ghép cây xanh",
-          "noiDung": "Chọn cây dày nhánh, quay mặt dày ra trước. Thế tháp: cao ở giữa. Bậc thang: cao một bên. Đều đầu: cao bằng nhau.",
-          "nguon": "Hướng dẫn trong game",
-          "tuKhoa": ["cây xanh", "ghép"]
+          "ten": "Thế tháp",
+          "noiDung": "Cây cao để giữa, cây thấp ra hai bên. Hợp chủ cửa hàng. Khách không dặn thì cắm thế này.",
+          "nguon": "Rút ra từ hướng dẫn trong game",
+          "tuKhoa": ["cắm kim tiền", "cây xanh", "kim tiền", "lưỡi hổ", "phát tài", "thế tháp"]
+        },
+        {
+          "ten": "Thế đều đầu",
+          "noiDung": "Các cây cao bằng nhau, cùng cao hay cùng thấp. Hợp dân công sở.",
+          "nguon": "Rút ra từ hướng dẫn trong game",
+          "tuKhoa": ["cắm kim tiền", "cây xanh", "kim tiền", "lưỡi hổ", "phát tài", "đều đầu"]
+        },
+        {
+          "ten": "Thế bậc thang",
+          "noiDung": "Cây cao một bên, thấp dần sang bên kia. Hợp chủ shop, spa, soái ca. Không chấm Cân đối.",
+          "nguon": "Rút ra từ hướng dẫn trong game",
+          "tuKhoa": ["cắm kim tiền", "cây xanh", "kim tiền", "lưỡi hổ", "phát tài", "bậc thang"]
+        },
+        {
+          "ten": "Mặt dày ra trước",
+          "noiDung": "Cắm vào là mặt dày đã ra trước, đừng xoay. Lót lá Nhiều để kín gốc.",
+          "nguon": "Rút ra từ hướng dẫn trong game",
+          "tuKhoa": ["cắm kim tiền", "cây xanh", "kim tiền", "lưỡi hổ", "phát tài", "xoay cây"]
         }
       ]
     },
@@ -557,34 +586,82 @@
       ]
     }
   ],
-  "tieuDe": {"hangNgay": "Nên làm mỗi ngày", "diem": "Chấm điểm chậu lan", "gia": "Giá bán mức Vừa", "dienTich": "Theo diện tích", "huongDan": "Hướng dẫn chi tiết"},
-  "cot": {
-    "diem": ["Mục", "Điểm", "Đủ điểm khi"],
-    "gia": ["Chậu", "Nghìn"],
-    "dung": ["Diện tích m²", "Tiền dựng triệu", "Số ngày", "Kho cây", "Chỗ trưng"]
+  "tieuDe": {
+    "hangNgay": "Nên làm mỗi ngày",
+    "diem": "Chấm điểm chậu lan",
+    "gia": "Giá bán mức Vừa",
+    "dienTich": "Theo diện tích",
+    "huongDan": "Hướng dẫn chi tiết"
   },
-  "hoi": {"tienTo": "Tiệm lan, ", "chon": ["chọn lan", "chọn hoa lan", "chọn cây lan", "chọn cành lan"]},
+  "cot": {"diem": ["Mục", "Điểm", "Đủ điểm khi"], "gia": ["Chậu", "Nghìn"], "dung": ["Diện tích m²", "Tiền dựng triệu", "Số ngày", "Kho cây", "Chỗ trưng"]},
+  "hoi": {
+    "tienTo": "Tiệm lan, ",
+    "chon": ["chọn lan", "chọn hoa lan", "chọn cây lan", "chọn cành lan"],
+    "camCay": {
+      "tu": ["cắm kim tiền", "cắm cây kim tiền", "cắm chậu kim tiền", "ghép kim tiền", "ghép cây kim tiền", "ghép chậu kim tiền", "cắm lưỡi hổ", "cắm cây lưỡi hổ", "cắm chậu lưỡi hổ", "ghép lưỡi hổ", "ghép cây lưỡi hổ", "ghép chậu lưỡi hổ", "cắm phát tài", "cắm cây phát tài", "cắm chậu phát tài", "ghép phát tài", "ghép cây phát tài", "ghép chậu phát tài", "cắm cây xanh", "ghép cây xanh", "cắm chậu cây xanh", "ghép chậu cây xanh"],
+      "nhom": "Cắm kim tiền, cây xanh"
+    }
+  },
   "locLan": {
-    "o": {"chau": "Cỡ chậu", "the": "Thế khách dặn", "mau": "Màu", "mien": "Tiệm ở miền", "soChau": "Số chậu", "co": "Cây đã có trong kho", "coKhay": "Khay đã có trong kho", "thang": "Tháng", "dem": "Mấy đêm nữa khách lấy", "bong": "Số bông mỗi cây kể cả nụ"},
+    "o": {
+      "loai": "Loại cây",
+      "chau": "Cỡ chậu",
+      "the": "Thế khách dặn",
+      "mau": "Màu",
+      "mien": "Tiệm ở miền",
+      "soChau": "Số chậu",
+      "thang": "Tháng",
+      "dem": "Mấy đêm nữa khách lấy",
+      "bong": "Số bông mỗi cây kể cả nụ"
+    },
     "xoa": "Bỏ chọn",
     "viSao": "Vì sao chọn vậy",
     "toiDa": "(tối đa {so})",
     "canhMoiKhay": 10,
-    "gioiHan": {"soChau": {"tu": 1, "den": 100}, "co": {"tu": 0, "den": 300}, "dem": {"tu": 0, "den": 30}, "bong": {"tu": 4, "den": 30}, "mauToiDa": 2},
-    "tieuDe": "Cách chọn lan",
+    "gioiHan": {"soChau": {"tu": 1, "den": 100}, "dem": {"tu": 0, "den": 30}, "bong": {"tu": 4, "den": 30}, "mauToiDa": 2},
+    "tieuDe": "Cách chọn lan, cây cảnh",
     "huongDan": "Bấm yêu cầu của đơn. Không rõ thì bỏ trống.",
     "chau": [
-      {"ma": "mini", "ten": "Mini", "canh": 1, "gia": 500, "mua": "chậu sứ mini 60 nghìn", "mauToiDa": 1, "dang": "Cành đứng dài", "chauDep": false},
-      {"ma": "c3", "ten": "3 cành", "canh": 3, "gia": 1300, "mua": "chậu sứ 120 nghìn", "mauToiDa": 2},
-      {"ma": "c5", "ten": "5 cành", "canh": 5, "gia": 2100, "mua": "chậu sứ 200 nghìn", "mauToiDa": 2},
-      {"ma": "v20", "ten": "Vòm 20", "canh": 20, "gia": 6700, "mua": "chậu khảm 900 nghìn", "mauToiDa": 4, "khay": 2, "dang": "Dáng nào cũng được, chỉnh từng chùm lúc ghép"},
-      {"ma": "v30", "ten": "Vòm 30", "canh": 30, "gia": 10200, "mua": "chậu khảm 1,5 triệu", "mauToiDa": 4, "khay": 3, "dang": "Dáng nào cũng được, chỉnh từng chùm lúc ghép"}
+      {"ma": "mini", "ten": "Mini", "can": {"dung": 1}, "canh": 1, "gia": 500, "mua": "chậu sứ mini 60 nghìn", "mauToiDa": 1, "dang": "Cành đứng dài", "chauDep": false},
+      {"ma": "c3", "ten": "3 cành", "cay": true, "tenCay": "3 cây", "canh": 3, "gia": 1300, "mua": "chậu sứ 120 nghìn", "mauToiDa": 2},
+      {"ma": "c5", "ten": "5 cành", "cay": true, "tenCay": "5 cây", "canh": 5, "gia": 2100, "mua": "chậu sứ 200 nghìn", "mauToiDa": 2},
+      {
+        "ma": "v20",
+        "ten": "Vòm 20",
+        "canh": 20,
+        "gia": 6700,
+        "mua": "chậu khảm 900 nghìn",
+        "mauToiDa": 4,
+        "khay": 2,
+        "dang": "Dáng nào cũng được, chỉnh từng chùm lúc ghép"
+      },
+      {
+        "ma": "v30",
+        "ten": "Vòm 30",
+        "canh": 30,
+        "gia": 10200,
+        "mua": "chậu khảm 1,5 triệu",
+        "mauToiDa": 4,
+        "khay": 3,
+        "dang": "Dáng nào cũng được, chỉnh từng chùm lúc ghép"
+      }
     ],
     "the": [
-      {"ma": "dung", "ten": "Đứng", "canh": "Toàn cành đứng, có cành dài để giữa"},
-      {"ma": "thac", "ten": "Thác", "canh": "1 cành đứng dài để giữa, còn lại cành rủ dài"},
-      {"ma": "thacben", "ten": "Thác một bên", "canh": "Cành rủ cho một bên, cành đứng cho bên kia"},
-      {"ma": "ru", "ten": "Rủ cả chậu", "canh": "Toàn cành rủ"}
+      {"ma": "dung", "ten": "Đứng", "canh": "Toàn cành đứng, có cành dài để giữa", "can": {"c3": {"dung": 3}, "c5": {"dung": 5}}},
+      {
+        "ma": "thac",
+        "ten": "Thác",
+        "canh": "1 cành đứng dài để giữa, còn lại cành rủ dài",
+        "can": {"c3": {"dung": 1, "ru": 2}, "c5": {"dung": 1, "ru": 4}}
+      },
+      {
+        "ma": "thacben",
+        "ten": "Thác một bên",
+        "canh": "Cành rủ cho một bên, cành đứng cho bên kia",
+        "can": {"c3": {"dung": 2, "ru": 1}, "c5": {"dung": 3, "ru": 2}},
+        "doan": true
+      },
+      {"ma": "ru", "ten": "Rủ cả chậu", "canh": "Toàn cành rủ", "can": {"c3": {"ru": 3}, "c5": {"ru": 5}}}
     ],
     "theBoTrong": "Toàn cành đứng, có cành dài để giữa",
     "mau": [
@@ -608,16 +685,25 @@
       {"ten": "đen sen vàng", "hop": ["vang", "trang", "timdo"]},
       {"ten": "vàng phượng", "hop": ["tim", "trang", "dom", "timdo"]}
     ],
-    "ghiChu": "Số bông là ước tính vì mỗi cây nở nhanh chậm khác nhau. Phân vân thì lấy cây nở nhiều hơn: nở hết nụ vẫn được 16 trên 20 điểm. Trong kho chỉ tính cây đúng màu và nở kịp ngày lấy. Đơn nhiều màu thì xem kho thiếu màu nào để đặt màu đó.",
-    "nhan": {"mua": "Cần đặt", "dang": "Dáng cành", "no": "Đang nở", "noiMua": "Mua ở đâu", "chau": "Chậu", "chauDep": "Chậu kiểu Quảng Châu hợp tông", "gia": "Giá bán mức Vừa"},
+    "ghiChu": "Số bông là ước tính vì mỗi cây nở nhanh chậm khác nhau. Phân vân thì lấy cây nở nhiều hơn: nở hết nụ vẫn được 16 trên 20 điểm.",
+    "nhan": {
+      "mua": "Cần đặt",
+      "dang": "Dáng cành",
+      "no": "Đang nở",
+      "noiMua": "Mua ở đâu",
+      "chau": "Chậu",
+      "chauDep": "Chậu kiểu Quảng Châu hợp tông",
+      "gia": "Giá bán mức Vừa",
+      "cach": "Cách cắm",
+      "chonCay": "Chọn cây",
+      "chauDepCay": "Chậu kiểu Quảng Châu"
+    },
     "cau": {
-      "mua": "{so} cây {mau}{kho}",
-      "muaTrong": "{so} cây{kho}. {mau}",
-      "khay": "{khay} khay {canhKhay} cành {mau}{kho}",
-      "khayTrong": "{khay} khay {canhKhay} cành{kho}. {mau}",
+      "mua": "{so} cây {mau}{kieu}",
+      "muaTrong": "{so} cây{kieu}. {mau}",
+      "khay": "{khay} khay {canhKhay} cành {mau}",
+      "khayTrong": "{khay} khay {canhKhay} cành. {mau}",
       "chuaChau": "{mau}. Chọn cỡ chậu để tính số cây",
-      "daCo": " (cần {can}, đã có {co})",
-      "du": "Đủ rồi, không cần đặt thêm{kho}",
       "chia": "Chia màu theo đơn",
       "chum": "Mỗi khay một tông, mỗi tông ít nhất 2 chùm",
       "no": "{no} bông trên cây {tong} bông",
@@ -632,8 +718,42 @@
       "nhieuChau": "{so} × {chau}",
       "gia": "{gia} nghìn mỗi chậu",
       "giaTrong": "{gia} nghìn mỗi chậu (trắng, tím)",
-      "giaTong": "{gia}, cả đơn {tong} nghìn"
-    }
+      "giaTong": "{gia}, cả đơn {tong} nghìn",
+      "muaCay": "{so} cây {cay}{kieu}",
+      "tach": ": {ds}",
+      "muc": "{so} {kieu}",
+      "doan": "~{ds}",
+      "moiChau": " (mỗi chậu {ds})",
+      "chonCay": "Từ {day} nhánh trở lên (theo cẩm nang)",
+      "vuaCay": "Vựa Đà Lạt, rẻ hơn",
+      "vuaSatCay": "Vựa Đà Lạt, đặt ngay: cây tới đúng sáng khách lấy, phải ghép trong ngày",
+      "choCay": "Gian lan ở Chợ hoa, đắt gấp 2 mà có liền",
+      "noiChungCay": "Đơn còn xa thì vựa Đà Lạt, đơn gấp thì gian lan ở Chợ hoa"
+    },
+    "loai": [
+      {"ma": "lan", "ten": "Lan"},
+      {"ma": "kimtien", "ten": "Kim tiền", "cayXanh": true, "day": 7, "gia": {"c3": 800, "c5": 1300}},
+      {"ma": "luoiho", "ten": "Lưỡi hổ", "cayXanh": true, "day": 7},
+      {"ma": "phattai", "ten": "Phát tài", "cayXanh": true, "day": 4}
+    ],
+    "kieu": {"dung": "cành đứng", "ru": "cành rủ", "cao": "cây cao", "thap": "cây thấp", "bang": "cây bằng nhau"},
+    "kieuNgan": {"dung": "đứng", "ru": "rủ", "cao": "cao", "thap": "thấp", "bang": "bằng nhau"},
+    "bang": {"tieuDe": "Mỗi chậu cần mấy cành, mấy cây", "cot": ["Thế", "Chậu 3", "Chậu 5"]},
+    "theCay": [
+      {"ma": "thap", "ten": "Tháp", "canh": "Cây cao để giữa, cây thấp ra hai bên", "can": {"c3": {"cao": 1, "thap": 2}, "c5": {"cao": 1, "thap": 4}}},
+      {"ma": "deu", "ten": "Đều đầu", "canh": "Các cây cao bằng nhau, cùng cao hay cùng thấp", "can": {"c3": {"bang": 3}, "c5": {"bang": 5}}},
+      {
+        "ma": "bac",
+        "ten": "Bậc thang",
+        "canh": "Cây cao một bên, thấp dần sang bên kia",
+        "can": {"c3": {"cao": 1, "thap": 2}, "c5": {"cao": 2, "thap": 3}},
+        "doan": true
+      }
+    ],
+    "theBoTrongMa": "dung",
+    "theCayBoTrongMa": "thap",
+    "ghiChuDoan": "Số có dấu ~ là ước tính vì hướng dẫn không ghi rõ ô giữa. Chưa hiện chip xanh tên thế thì đổi cây ở ô giữa.",
+    "chauDepCay": ["men lam", "men rạn ngọc", "men đỏ vẽ vàng", "đen sen vàng"]
   },
   "chonLan": [
     {
