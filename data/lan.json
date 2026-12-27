@@ -1,0 +1,637 @@
+{
+  "goiMo": "mẹo tiệm lan",
+  "ghiChuHuongDan": "Tóm tắt từ mục Tiệm lan, cây cảnh trong game. Bấm từng phần để mở.",
+  "ghiChuDung": "Tiền dựng và số ngày theo cẩm nang, khớp giá xem trong game ở chỗ 18 m². Chưa gồm lan, chậu và tiền thuê. Kho cây và chỗ trưng theo hướng dẫn trong game.",
+  "ghiChuDiem": "Khách đặt đã dặn thế nào thì chấm Dáng theo thế đó. Cây xanh chấm Độ dày thay cho Độ nở, Mặt đẹp thay cho Mặt hoa, Đồng loại thay cho Màu.",
+  "ghiChuGia": "Lan màu trắng, tím. Màu khác nhân thêm: hồng 1,1, tím đỏ 1,15, đốm 1,2, vàng 1,25.",
+  "dienTichXem": [18, 30, 45, 60, 90],
+  "sucChua": {"cayMoiM2": 2.2, "cayNho": 22, "cayTo": 220, "m2MoiChau": 2.5, "chauNho": 5, "chauTo": 36},
+  "diem": [
+    {"ten": "Dáng", "diem": 25, "cach": "Ra một thế rõ"},
+    {"ten": "Mặt hoa", "diem": 20, "cach": "Bông quay ra trước"},
+    {"ten": "Độ nở", "diem": 20, "cach": "Nở 70–95%"},
+    {"ten": "Cân đối", "diem": 15, "cach": "Hai bên nở ngang nhau"},
+    {"ten": "Kín gốc", "diem": 10, "cach": "Lót lá Nhiều"},
+    {"ten": "Màu", "diem": 10, "cach": "Đúng tông khách xin"}
+  ],
+  "gia": [
+    {"ten": "Lan mini", "gia": 500},
+    {"ten": "Lan 3 cành", "gia": 1300},
+    {"ten": "Lan 5 cành", "gia": 2100},
+    {"ten": "Lan vòm 20 cành", "gia": 6700},
+    {"ten": "Lan vòm 30 cành", "gia": 10200},
+    {"ten": "Kim tiền 3 cây", "gia": 800},
+    {"ten": "Kim tiền 5 cây", "gia": 1300}
+  ],
+  "nhom": [
+    {
+      "ten": "Mở tiệm",
+      "meo": [
+        {
+          "ten": "Các bước mở",
+          "noiDung": "Thuê ở app Tìm mặt bằng, chọn mục đích Lan, cây cảnh. Anh Tư dựng xong, trả nốt là mở.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cách mở", "mở tiệm", "các bước"]
+        },
+        {
+          "ten": "Chọn chỗ",
+          "noiDung": "Khu văn phòng, mặt tiền, có chỗ đậu xe thì đông khách. Trong hẻm, chật thì vắng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["ở đâu", "chọn chỗ", "mặt bằng"]
+        },
+        {
+          "ten": "Chỗ nào có khách nào",
+          "noiDung": "Văn phòng: dân công sở, đơn công ty. Mặt tiền, ngã tư, gần chợ: chủ cửa hàng. Có chỗ đậu xe: khách đi ô tô, chịu chi. Dân cư, gần chùa, gần trường, hẻm, khu trọ: ông bà, phụ huynh, thầy cô, hay mua cây xanh, lan nhỏ.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["mặt bằng", "khách nào", "chọn chỗ"]
+        },
+        {
+          "ten": "Diện tích",
+          "noiDung": "90 m² lời nhất vì đủ 36 chỗ trưng và 18 đơn chờ. Vốn nhỏ thì 45–60 m².",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["diện tích", "m2", "bao nhiêu mét"]
+        },
+        {
+          "ten": "Tiền dựng",
+          "noiDung": "5 triệu + 180 nghìn mỗi m². Dựng 3 ngày, cộng một ngày mỗi 25 m².",
+          "nguon": "Cẩm nang",
+          "tuKhoa": ["tiền dựng", "mấy ngày"]
+        },
+        {
+          "ten": "Mở thêm tiệm thứ hai",
+          "noiDung": "Hai tiệm cùng khu mỗi tiệm còn chừng 59% khách, khác khu 85%. Riêng khách lan tháng Chạp, khác khu cũng chỉ còn chừng 63%. Mở cùng thành phố thì khách tin gần bằng tiệm gốc.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["hai tiệm", "nhiều tiệm", "tiệm thứ hai", "chi nhánh"]
+        },
+        {
+          "ten": "Chọn mặt hàng",
+          "noiDung": "Buổi tối bật tắt Lan hồ điệp, Cây cảnh, Hoa lụa. Bỏ lan hay cây cảnh thì khách các thứ còn lại đông thêm 20%. Bỏ lan là mất hợp đồng lớn, bỏ cây cảnh là mất khách thuê cây.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["mặt hàng", "hoa lụa", "bán gì"]
+        },
+        {
+          "ten": "Hết hạn thuê",
+          "noiDung": "Trả lời từ 3 ngày trước hạn. Gia hạn thì giá cũ. Quên trả lời thì chủ để trống 7 ngày, thuê lại là mở như cũ.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["hết hạn", "gia hạn"]
+        },
+        {
+          "ten": "Trả mặt bằng",
+          "noiDung": "Đơn đang chờ phải hoàn cọc. Đồ và người làm giữ được 14 ngày chờ tiệm lan mới, hoặc thanh lý đồ nửa giá vốn. Dời chỗ là uy tín tính lại như tiệm mới.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["trả mặt bằng", "đóng cửa", "dời"]
+        }
+      ]
+    },
+    {
+      "ten": "Nhập lan",
+      "meo": [
+        {
+          "ten": "Lấy mối chú Tám",
+          "noiDung": "Đi Đà Lạt, ghé Chợ lan hồ điệp gặp chú Tám là có số. Từ đó gọi trong Danh bạ, hoặc buổi tối bấm Nhập hàng ở thẻ tiệm lan. Chốt đơn rồi thì không trả lại được.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nhập lan", "nhập hàng", "đà lạt", "chú tám", "vựa"]
+        },
+        {
+          "ten": "Nở nhiều hay còn nụ",
+          "noiDung": "Nở nhiều thì đắt, hợp đơn giao gần. Còn nhiều nụ thì rẻ, hợp đơn giao xa. Có đơn chờ thì thẻ cây ghi tới ngày giao nở khoảng bao nhiêu.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nụ", "chọn cây", "nhập lan", "nhập hàng"]
+        },
+        {
+          "ten": "Xe chở về",
+          "noiDung": "Miền Nam 1 đêm, Trung 2 đêm, Bắc 3 đêm, 4–10 nghìn mỗi cây. Lan vẫn nở trên xe nên tính cả mấy đêm đi đường. Kho tính luôn hàng đang về.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["xe chở", "mấy đêm", "nhập lan", "nhập hàng"]
+        },
+        {
+          "ten": "Mua gấp ở Chợ hoa",
+          "noiDung": "Gian lan ở Chợ hoa có liền, nhưng lan đắt gấp 1,35 và cây xanh gấp 2 giá vựa. Không có khay lan.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chợ hoa", "nhập lan", "nhập hàng", "mua gấp"]
+        },
+        {
+          "ten": "Giá theo màu",
+          "noiDung": "Trắng, tím giá gốc. Hồng ×1,1, tím đỏ ×1,15, đốm ×1,2, vàng ×1,25. Tính cho cả giá nhập lẫn giá bán.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["màu", "giá nhập", "giá bán"]
+        },
+        {
+          "ten": "Chậu sứ trắng",
+          "noiDung": "Chậu 3 cành 120 nghìn, 5 cành 200 nghìn. Mua ở Chợ hoa, hoặc đặt Sốp pi buổi tối rẻ hơn, sáng mai giao, mỗi tối chỉ có vài cái.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chậu sứ", "mua chậu"]
+        },
+        {
+          "ten": "Sức chứa kho",
+          "noiDung": "Mỗi m² 2,2 cây, ít nhất 22, nhiều nhất 220. Khay lan 10 cành chiếm 3 chỗ. Cây không vào tủ mát.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["kho", "sức chứa", "tủ mát"]
+        }
+      ]
+    },
+    {
+      "ten": "Cây nở thế nào",
+      "meo": [
+        {
+          "ten": "Tốc độ nở",
+          "noiDung": "Mỗi đêm chừng 1 bông, từ gốc lên ngọn, cả cây trong kho lẫn trong chậu. Miền Bắc tháng 12 tới tháng 2 chậm còn ×0,6. Tháng 5 tới tháng 8 nhanh ×1,25.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nở", "bao lâu", "mùa đông"]
+        },
+        {
+          "ten": "Giữ đẹp bao lâu",
+          "noiDung": "Nở hết rồi giữ chừng 35 ngày, sau đó cứ 2 đêm rụng một bông.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["tàn", "rụng", "giữ được", "bao lâu"]
+        }
+      ]
+    },
+    {
+      "ten": "Ghép chậu",
+      "meo": [
+        {
+          "ten": "Các thế lan",
+          "noiDung": "Thác: giữa cành đứng dài, hai bên cành rủ dài. Đứng: toàn cành đứng, dài ở giữa. Thác một bên: một bên rủ, bên kia đứng. Rủ cả chậu: toàn cành rủ. Ra thế nào thì hiện chip xanh tên thế.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["các thế", "thế lan", "dáng", "ghép", "cắm lan"]
+        },
+        {
+          "ten": "Khách thích thế nào",
+          "noiDung": "Dân công sở: đứng, đều đầu. Chủ cửa hàng: thác, tháp. Chủ shop, spa, soái ca: thác một bên, rủ cả chậu, bậc thang. Ông bà: thế quen. Sai thế thì mất chừng một sao.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["các thế", "thế lan", "gu khách", "khách thích"]
+        },
+        {
+          "ten": "Cành nở lệch nhau",
+          "noiDung": "Cắm Thác một bên hoặc Bậc thang: hai thế này không chấm Cân đối.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cân đối", "lệch", "các thế"]
+        },
+        {
+          "ten": "Lót lá",
+          "noiDung": "Chọn Nhiều để đủ điểm Kín gốc. Tiền lá 20–70 nghìn, tháo chậu là mất.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["lót lá", "kín gốc"]
+        },
+        {
+          "ten": "Công ghép",
+          "noiDung": "Chừng 4 phút mỗi cành, từ 12 phút (3 cành) tới 2 tiếng (vòm 30 cành). Chỉ ghép khi bạn ở tiệm lan. Chậu đang ghép chưa bán, chưa giao được.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["công ghép", "mấy phút", "bao lâu", "ghép"]
+        },
+        {
+          "ten": "Ghép đêm",
+          "noiDung": "Từ 22 giờ tới 6 giờ sáng, thẻ Ghép lan cho mai. Đồng ý là giờ nhảy tới lúc xong. Rời màn là đêm đó thôi ghép, thức khuya hao sức khoẻ.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["ghép đêm", "buổi tối", "ghép"]
+        },
+        {
+          "ten": "Tay nghề",
+          "noiDung": "Chậu 5 sao lên nhiều hơn, chậu vòm gấp đôi. Quá 8 chậu một ngày thì lên rất ít. Cứ 20 tay nghề được cộng 1 điểm chấm, tối đa 5.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["tay nghề", "lên tay"]
+        }
+      ]
+    },
+    {
+      "ten": "Khách và giá bán",
+      "meo": [
+        {
+          "ten": "Đặt giá mức Vừa",
+          "noiDung": "Khách tính theo giá chợ, tức mức Vừa. Để mức Sang thì khách trả giá xuống, chỉ người rộng tay mới chịu. Bình dân dễ bán mà lãi mỏng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["mức giá", "giá bán", "đặt giá"]
+        },
+        {
+          "ten": "Khách mua chậu trên kệ",
+          "noiDung": "Khách chọn chậu đẹp nhất vừa túi tiền, từ 3 sao, tháng Chạp từ 4 sao. Chậu chưa giữ cho đơn nào mới là chậu bày bán.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["bày bán", "bày kệ", "mua chậu", "giá bán"]
+        },
+        {
+          "ten": "Chào giá",
+          "noiDung": "Khách dư tiền thì gật cả giá cao hơn giá kệ. Chào quá nhiều thì khách lắc, lắc ba lần là về.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chào giá", "trả giá", "mặc cả"]
+        },
+        {
+          "ten": "Khách ít tiền, khách nhiều tiền",
+          "noiDung": "Khá giả hay hỏi lan 5 cành, chậu vòm. Túi mỏng hỏi cây xanh, lan 3 cành.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["khách nào", "túi tiền"]
+        },
+        {
+          "ten": "Hàng chờ",
+          "noiDung": "Chứa 3 người, mỗi 25 m² thêm một. Hàng đầy thì khách mới bỏ đi. Khách chờ lâu cũng bỏ về, trừ sao.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["hàng chờ", "chờ lâu", "khách bỏ về"]
+        },
+        {
+          "ten": "Sao và uy tín",
+          "noiDung": "Khách đông hay vắng theo sao gần đây. Mở đều chừng một năm thì khách mới tin hẳn, đặt cọc không ngại.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["uy tín", "mấy sao", "vắng khách"]
+        },
+        {
+          "ten": "Quảng cáo",
+          "noiDung": "Fakebuc chỉ kéo thêm chút ít. Rao lan từ tháng Chạp tới Tết mới đông người hỏi.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["quảng cáo", "fakebuc", "kol"]
+        }
+      ]
+    },
+    {
+      "ten": "Khách đặt và lấy chậu",
+      "meo": [
+        {
+          "ten": "Nhận đơn",
+          "noiDung": "Khách cọc 30%. Lan hẹn 2–6 hôm, cây xanh 1–4 hôm. Mỗi 5 m² giữ được một đơn, ít nhất 3, nhiều nhất 18 từ 90 m².",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nhận đơn", "mấy đơn", "cọc", "đặt chậu"]
+        },
+        {
+          "ten": "Đơn lớn 3–6 chậu",
+          "noiDung": "Một chậu xấu là cả lô bị chê. Cần đủ 30 khách chấm, từ 3 sao thì công ty mới đặt đều.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["đơn lớn", "công ty"]
+        },
+        {
+          "ten": "Lỗi làm khách không lấy",
+          "noiDung": "Chưa nở nửa chậu, quá nửa bông quay lưng, hoặc quá nửa chậu sai tông: tối đa 2 sao, phải hoàn cọc. Giao sai loại cây thì khách cũng không lấy.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["không lấy", "hoàn cọc", "bị chê"]
+        },
+        {
+          "ten": "Được mấy sao thì có tiền",
+          "noiDung": "Từ 3 sao khách trả nốt tiền, 5 sao boa thêm 5%. Không có chậu cùng cỡ thì hoàn cọc.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["mấy sao", "5 sao", "boa"]
+        }
+      ]
+    },
+    {
+      "ten": "Mùa Tết và các mùa",
+      "meo": [
+        {
+          "ten": "Tháng nào đông",
+          "noiDung": "Tháng Chạp đông nhất, gánh cả năm. Tuần trước 20/10, 8/3 và ra Giêng cũng khá. Hè vắng, tháng 7 âm vắng hẳn, có thể chỉ đủ tiền thuê và lương.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["mùa", "tháng nào", "đông khách", "vắng khách"]
+        },
+        {
+          "ten": "Đơn Tết đặt sớm",
+          "noiDung": "Tháng Một âm đã có khách đặt chậu theo giá Tết. Nhập cây sớm thì còn giá sỉ thường, nhưng đơn chiếm chỗ tới ngày lấy.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["tết", "đặt sớm", "tháng chạp"]
+        },
+        {
+          "ten": "Giá đơn tháng Chạp",
+          "noiDung": "Lấy trước rằm ×1,15, rằm tới 22 ×1,3, từ 23 ×1,4. Cả tháng Chạp giữ thêm được 6 đơn.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["tết", "tháng chạp", "giá bán"]
+        },
+        {
+          "ten": "Màu và ngày cuối",
+          "noiDung": "Khách Tết xin nhiều tím đỏ, vàng. Từ 23 ít người đặt, khách ra tiệm chọn, nên kệ phải sẵn chậu đẹp.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["tết", "tháng chạp", "màu"]
+        }
+      ]
+    },
+    {
+      "ten": "Chậu vòm",
+      "meo": [
+        {
+          "ten": "Nguyên liệu",
+          "noiDung": "Khay lan 10 cành ở vựa Đà Lạt, rẻ hơn mua lẻ. Chậu khảm 900 nghìn (20 cành) hoặc 1,5 triệu (30 cành). Lót gốc 250 hoặc 350 nghìn. Mỗi chậu chiếm 2 chỗ trưng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chậu vòm", "khay lan", "chậu khảm"]
+        },
+        {
+          "ten": "Phối màu",
+          "noiDung": "Tối đa 4 tông, tông nào cũng phải từ 2 chùm. Hai bên cùng màu thì trọn điểm. Đừng dồn màu đậm một bên, màu nhạt một bên.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chậu vòm", "phối màu"]
+        },
+        {
+          "ten": "Xoè hay gọn",
+          "noiDung": "Chùm hai bên nghiêng ra là xoè, chụm vào là gọn. Khách dặn thì cần đúng ít nhất 3 chùm (20 cành) hoặc 5 chùm (30 cành). Làm ngược thì tối đa 3 sao.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chậu vòm", "xoè", "cắm gọn"]
+        },
+        {
+          "ten": "Cách chấm chậu vòm",
+          "noiDung": "Độ nở 20, đều nở 10, tươi 5, mặt trước 5, dáng 20, phối màu 20, đúng ý 20.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chậu vòm", "chấm điểm"]
+        }
+      ]
+    },
+    {
+      "ten": "Lan mini và cây xanh",
+      "meo": [
+        {
+          "ten": "Làm lan mini",
+          "noiDung": "Chậu sứ mini 60 nghìn, công và phụ kiện 30 nghìn. Chọn cỡ Mini, chạm một cành là xong. Dùng cành đứng dài, nở 70–95%.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["lan mini", "mini"]
+        },
+        {
+          "ten": "Bán lan mini ở đâu",
+          "noiDung": "Gần trường đông nhất. Tuần 20/10, 8/3, 20/11 đông gấp mấy lần, Tết thì thưa.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["lan mini", "mini", "gần trường"]
+        },
+        {
+          "ten": "Kim tiền, lưỡi hổ, phát tài",
+          "noiDung": "Bán đều quanh năm, không phải canh nở, lời mỏng hơn lan.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cây xanh", "kim tiền", "lưỡi hổ", "phát tài"]
+        },
+        {
+          "ten": "Ghép cây xanh",
+          "noiDung": "Chọn cây dày nhánh, quay mặt dày ra trước. Thế tháp: cao ở giữa. Bậc thang: cao một bên. Đều đầu: cao bằng nhau.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cây xanh", "ghép"]
+        }
+      ]
+    },
+    {
+      "ten": "Chậu đẹp Quảng Châu",
+      "meo": [
+        {
+          "ten": "Giá và điểm",
+          "noiDung": "Giá sỉ gấp 1,6 hoặc 2 chậu sứ trắng, tính vào giá bán gấp 2,5 hoặc 3. Chấm thêm 4–5 điểm.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chậu đẹp", "quảng châu"]
+        },
+        {
+          "ten": "Bày 4 chậu",
+          "noiDung": "Sáng mở cửa có đủ 4 chậu đẹp chưa giữ cho đơn thì khách ghé thêm 15%, rộng tay hơn chừng 8%. Chậu vòm tính hai.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chậu đẹp", "quảng châu", "bày kệ"]
+        },
+        {
+          "ten": "Ai chịu trả",
+          "noiDung": "Chủ shop, spa, soái ca trả đủ. Dân văn phòng chừng hai phần ba. Phụ huynh, cô giáo gần như không trả thêm.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chậu đẹp", "quảng châu"]
+        },
+        {
+          "ten": "Hợp tông thêm 3 điểm",
+          "noiDung": "Men lam: trắng, tím. Men rạn ngọc: trắng, hồng. Phấn hồng: hồng, tím, trắng. Men đỏ vẽ vàng: vàng, trắng. Đen sen vàng: vàng, trắng, tím đỏ. Vàng phượng: tím, trắng, đốm, tím đỏ. Cây xanh hợp mọi chậu trừ phấn hồng và vàng phượng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chậu đẹp", "quảng châu", "hợp tông", "màu"]
+        },
+        {
+          "ten": "Chành về",
+          "noiDung": "Bắc 3 đêm, Trung 5, Nam 6. Cước 15, 19, 21 nghìn mỗi ký, đã gồm thuế. Chậu 3 cành nặng 2 ký, 5 cành 3 ký, vòm 12 và 18 ký.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chậu đẹp", "quảng châu", "chành"]
+        },
+        {
+          "ten": "Khách dặn kiểu chậu",
+          "noiDung": "Giao kiểu đẹp khác thì tối đa 3 sao. Giao sứ trắng thì khách không nhận.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chậu đẹp", "quảng châu", "khách dặn"]
+        }
+      ]
+    },
+    {
+      "ten": "Người trông tiệm",
+      "meo": [
+        {
+          "ten": "Thuê ai",
+          "noiDung": "Tối đa 2 người. Đăng tin thì sáng mai có 3 hồ sơ, giữ 3 ngày. Chọn khéo bán cao vì làm lâu cũng không lên. Người trông tiệm không biết ghép.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["người trông tiệm", "nhân viên", "tuyển", "thuê người"]
+        },
+        {
+          "ten": "Lương người trông tiệm",
+          "noiDung": "280 nghìn một tuần cộng 4 nghìn mỗi điểm khéo bán. Thành phố lớn ×1,3, tỉnh ×0,8. Trả mỗi tối.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["lương", "nhân viên", "người trông tiệm"]
+        },
+        {
+          "ten": "Quyền nên bật",
+          "noiDung": "Tự thoả thuận giá để bán lúc bạn vắng, bớt tối đa 10%. Tự nhận đơn để khỏi gọi bạn, chọn được loại chậu.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["người trông tiệm", "nhân viên", "bật quyền", "tự nhận đơn"]
+        },
+        {
+          "ten": "Giữ người",
+          "noiDung": "Cho nghỉ khi xin, đừng bắt đi làm lúc ốm. Muốn giữ thì tăng lương.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nhân viên", "xin nghỉ", "giữ người"]
+        }
+      ]
+    },
+    {
+      "ten": "Thợ ghép",
+      "meo": [
+        {
+          "ten": "Thuê thợ",
+          "noiDung": "Tối đa 2 thợ, đăng tin riêng. Ghép từ 7 giờ tới kéo cửa, cả lúc bạn vắng. Trả theo cành, hôm ít việc vẫn trả lương cơ sở, thêm hai bữa cơm.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["thợ", "nhân viên", "thuê người", "lương"]
+        },
+        {
+          "ten": "Thợ ra mấy sao",
+          "noiDung": "Đại trà thường 3 sao, thợ khá 4 sao, thợ giỏi mới đều 5 sao.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["thợ", "nhân viên"]
+        },
+        {
+          "ten": "Giao việc",
+          "noiDung": "Bật Ghép đơn khách đặt để thợ làm trước đơn hẹn trong 2 ngày. Còn lại thợ làm theo Phiếu ghép từ trên xuống. Hợp đồng lớn thì thợ không ghép.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["thợ", "phiếu ghép"]
+        },
+        {
+          "ten": "Giữ cây tốt cho mình",
+          "noiDung": "Bật Để chủ ghép ở thẻ kho thì thợ không đụng tới cây, khay đó.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["thợ", "để chủ ghép"]
+        },
+        {
+          "ten": "Kho lẫn cây còn nụ",
+          "noiDung": "Thợ dưới 40 tay nghề không biết bỏ ra, dễ làm chậu chưa nở.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["thợ", "nụ"]
+        },
+        {
+          "ten": "Thợ làm chậm",
+          "noiDung": "Nhắc Làm việc chậm chạp trên Mét thì thợ nhanh gấp đôi một thời gian. Nhắc nhiều thì thợ tự ái, dễ xin nghỉ.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["thợ", "chậm"]
+        }
+      ]
+    },
+    {
+      "ten": "Cho thuê cây",
+      "meo": [
+        {
+          "ten": "Khi nào có khách hỏi",
+          "noiDung": "Tiệm mở 14 ngày, từ 3,5 sao. Khu văn phòng hay được hỏi hơn. Trả lời trong 3 ngày ở thẻ Cho thuê cây, buổi tối. Tối đa 6 hợp đồng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cho thuê cây", "văn phòng thuê", "thuê cây", "hợp đồng"]
+        },
+        {
+          "ten": "Chào giá thuê",
+          "noiDung": "Bằng hoặc dưới số gợi ý thì khách nhận. Bị chê đắt thì được chào lại một lần.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cho thuê cây", "thuê cây"]
+        },
+        {
+          "ten": "Lắp chậu",
+          "noiDung": "Sáng ngày thứ 2 lắp: cây xanh từ 3 sao, lan lễ tân từ 4 sao. Trễ quá 2 ngày khách huỷ. Bấm chip chậu thuê ở quầy để xem thiếu mấy chậu và ghép luôn.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cho thuê cây", "văn phòng thuê", "thuê cây"]
+        },
+        {
+          "ten": "Chăm mỗi tuần",
+          "noiDung": "Người trông tiệm tự đi. Không có người thì thuê ngoài 60 nghìn cộng 3 nghìn mỗi chậu, két thiếu là bỏ lượt. Lưỡi hổ xuống sắc chậm, phát tài nhanh, lan chừng 3 tuần phải thay.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cho thuê cây", "thuê cây", "chăm cây"]
+        },
+        {
+          "ten": "Khách công ty",
+          "noiDung": "Tiệm lan thuộc công ty thì có mối thuê 24–64 chậu, giá cao hơn. Lỗi phạt 30% tiền tháng, 2 lỗi một kỳ là cắt hợp đồng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["công ty", "hợp đồng", "thuê cây"]
+        },
+        {
+          "ten": "Lan Tết cho công ty",
+          "noiDung": "Tháng 12 và tháng 1, công ty đặt 10–30 chậu, lấy trong một ngày. Thiếu chậu là bị phạt.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["công ty", "hợp đồng", "tết"]
+        }
+      ]
+    },
+    {
+      "ten": "Hợp đồng lớn của chú Sáu",
+      "meo": [
+        {
+          "ten": "Điều kiện",
+          "noiDung": "Mở 90 ngày, từ 4,3 sao với ít nhất 60 lượt chấm, có mối vựa lan, mặt bằng từ 24 m².",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chú sáu", "hợp đồng"]
+        },
+        {
+          "ten": "Ký và làm",
+          "noiDung": "Cọc 40%, giá mỗi chậu gấp 1,2, làm trong 7 ngày. Chỉ bạn ký được, chú chờ chừng 4 tiếng. Phải tự tay ghép.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chú sáu", "hợp đồng"]
+        },
+        {
+          "ten": "Giao hàng",
+          "noiDung": "Chỉ nhận chậu từ 4 sao, đúng màu, đúng thế. Dưới 90% giá trị thì phạt 30% phần thiếu. Dưới 50% hoặc huỷ thì trả cọc và đền thêm bằng tiền cọc.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chú sáu", "hợp đồng", "phạt"]
+        }
+      ]
+    },
+    {
+      "ten": "Lãi lỗ",
+      "meo": [
+        {
+          "ten": "Hôm nhập hàng sổ báo lỗ",
+          "noiDung": "Tiền cây, chậu trừ trọn vào ngày trả. Tiền thuê trừ 7 ngày một lần. Xem lãi theo tuần, theo tháng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["lãi lỗ", "bị lỗ", "sổ thu chi", "tiền lời"]
+        },
+        {
+          "ten": "Lời từng chậu",
+          "noiDung": "Bàn ghép và thẻ chậu ghi Giá gốc, lời hay lỗ. Chậu vòm lời nhiều nhưng vốn nặng, ghép lâu.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["lãi lỗ", "tiền lời", "giá gốc"]
+        },
+        {"ten": "Đừng nhập dư", "noiDung": "Cây rụng hết bông là mất vốn.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["lãi lỗ", "bị lỗ", "nhập dư"]},
+        {
+          "ten": "Điện nước",
+          "noiDung": "Mỗi tối: điện 500 đồng mỗi m², nước 100 đồng mỗi chỗ đang dùng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["điện nước", "chi phí"]
+        }
+      ]
+    }
+  ],
+  "chonLan": [
+    {
+      "ten": "Độ nở",
+      "noiDung": "Tới ngày khách lấy phải nở 70–95%. Mỗi đêm nở chừng 1 bông, tính cả đêm trên xe. Ví dụ cây 10 bông, 4 đêm nữa giao: chọn cây đang nở 3–5 bông.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": ["chọn lan", "chọn cây", "chọn cành", "độ nở"]
+    },
+    {
+      "ten": "Trời lạnh, trời nóng",
+      "noiDung": "Miền Bắc tháng 12 tới tháng 2 nở chậm: chọn cây nở nhiều hơn. Tháng 5 tới tháng 8 nở nhanh: chọn cây còn nhiều nụ hơn.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": ["chọn lan", "chọn cây", "mùa đông", "độ nở"]
+    },
+    {
+      "ten": "Dáng cành",
+      "noiDung": "Thế đứng: toàn cành đứng. Thế thác: 1 cành đứng dài để giữa, còn lại cành rủ dài. Đơn không dặn thế thì mua cành đứng, có cành dài để giữa. Cành đứng dài làm được cả lan mini.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": ["chọn lan", "chọn cành", "dáng", "thế lan"]
+    },
+    {
+      "ten": "Màu",
+      "noiDung": "Theo đơn, thường cả chậu một tông. Khách xin phối hai màu thì đủ đúng hai màu đó. Để bày kệ thì trắng, tím rẻ nhất. Tháng Chạp lấy tím đỏ, vàng.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": ["chọn lan", "chọn màu", "màu"]
+    },
+    {
+      "ten": "Cùng một chậu",
+      "noiDung": "Chọn các cành nở ngang nhau. Lỡ lệch mà đơn không dặn thế thì cắm Thác một bên, cần có cành rủ.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": ["chọn lan", "chọn cành", "lệch"]
+    },
+    {
+      "ten": "Mua ở đâu",
+      "noiDung": "Đơn còn xa: vựa Đà Lạt, rẻ hơn. Đơn gấp: gian lan ở Chợ hoa, đắt gấp 1,35 mà có liền. Chậu vòm: mua khay 10 cành ở vựa.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": ["chọn lan", "mua lan", "mua ở đâu", "nhập lan"]
+    }
+  ],
+  "meo": [
+    {
+      "ten": "Xem đơn sắp giao",
+      "noiDung": "Giữ chậu nở 70–95% cho từng đơn. Không giữ thì khách lấy chậu cùng cỡ đẹp nhất trên kệ.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": []
+    },
+    {
+      "ten": "Sáng mở cửa bày đủ 4 chậu kiểu Quảng Châu",
+      "noiDung": "Chậu chưa giữ cho đơn mới tính. Khách ghé thêm 15% và rộng tay hơn. Chậu vòm tính hai.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": []
+    },
+    {
+      "ten": "Ghép đúng công thức",
+      "noiDung": "Mặt hoa ra trước, đúng tông khách xin, lót lá Nhiều, ra một thế rõ.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": []
+    },
+    {
+      "ten": "Ban ngày đứng quầy, tối ghép chậu lớn",
+      "noiDung": "Bạn đứng quầy thì người trông tiệm không tự bớt giá cho khách. Chậu lớn ghép lâu, để tối ghép cho mai.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": []
+    },
+    {
+      "ten": "Tối đặt lan cho đơn xa",
+      "noiDung": "Chọn cây còn nụ cho rẻ, nhớ tính mấy đêm trên xe.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": []
+    },
+    {
+      "ten": "Mùa vắng bán thêm thứ khác",
+      "noiDung": "Cây xanh, lan mini, cho thuê cây văn phòng để có tiền đều.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": ["vắng khách"]
+    },
+    {"ten": "Đừng bỏ tiệm lâu", "noiDung": "Vắng quá 12 ngày một tháng thì hụt nhiều tiền lời.", "nguon": "Cẩm nang", "tuKhoa": ["vắng tiệm"]}
+  ]
+}

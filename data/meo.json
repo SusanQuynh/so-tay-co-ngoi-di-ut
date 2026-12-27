@@ -21,7 +21,6 @@
       "tuKhoa": ["nhân", "viên", "thuê", "người", "lương", "ăn", "bớt", "thu", "ngân"]
     },
     {"ten": "Diện tích tiệm hoa", "noiDung": "18–30 m². Dưới 15 m² bị giảm 10%, trên 35 m² tốn tiền thuê mà lợi ít.", "nguon": "Cẩm nang", "tuKhoa": ["diện", "tích", "tiệm", "hoa", "m2"]},
-    {"ten": "Diện tích tiệm lan", "noiDung": "90 m² lãi nhất. Vốn nhỏ thì 45–60 m².", "nguon": "Cẩm nang", "tuKhoa": ["diện", "tích", "tiệm", "lan", "m2"]},
     {
       "ten": "Khách sạn",
       "noiDung": "Lô 74–80 m² đủ 20 phòng. Tránh 70–73 m² vì chỉ được 15 phòng. Không xây hai khách sạn cùng hạng trong một khu.",
@@ -77,12 +76,6 @@
     {"ten": "Đơn Fakebuc", "noiDung": "Có công ty thì đơn nhắn vào trang Fakebuc được trợ lý nhận giùm.", "nguon": "Bản 2.3.1", "tuKhoa": ["fakebuc", "đơn", "trang", "công", "ty", "trợ", "lý", "nhận"]},
     {"ten": "Giao đơn hoa lớn", "noiDung": "Đã sửa lỗi bấm Giao hết thì bị khách chê. Chưa cập nhật thì giao từng bó.", "nguon": "Bản 2.3.1", "tuKhoa": ["giao", "hết", "đơn", "lớn", "khách", "chê", "bó"]},
     {
-      "ten": "Lan cho văn phòng thuê",
-      "noiDung": "Đứng quầy tiệm lan xem được còn thiếu mấy chậu và ghép luôn cho họ.",
-      "nguon": "Bản 2.3.1",
-      "tuKhoa": ["lan", "văn", "phòng", "thuê", "chậu", "cây", "ghép"]
-    },
-    {
       "ten": "Đi thẳng sang tiệm khác",
       "noiDung": "Đang ở TTTM, chợ, hồ câu hoặc kho thì đi thẳng sang tiệm khác được.",
       "nguon": "Bản 2.3.1",
@@ -125,5 +118,5 @@
   "hoiRieng": {"tuKhoa": "váy cưới", "meo": ["Tiệm váy cưới", "Thuê đồ cưới"]},
   "nguonKhongGhi": ["Trang chính thức", "Hướng dẫn trong game", "Rút ra"],
   "ghiChuNguon": "Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.1. Trang chính thức: congoicuadiut.online. Bản 2.3.0 và 2.3.1: bảng Có gì mới trong game.",
-  "ghiChuVon": "Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.1. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Xôi, cơm tấm và siêu thị nếu không sửa thì tự tính theo diện tích."
+  "ghiChuVon": "Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.1. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Lan, xôi, cơm tấm và siêu thị nếu không sửa thì tự tính theo diện tích."
 }

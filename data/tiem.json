@@ -17,7 +17,7 @@
   ],
   "tiem": [
     {"id": "hoa", "ten": "Hoa tươi", "von": 8.7, "ngay": 4, "diem": {"bv": 3, "cho": 2.5, "chua": 2.5, "mt": -1, "bo": -1.5, "hem": -1.5}, "tuKhoa": ["tiệm hoa", "hoa tươi"], "dienTich": "18–30 m²"},
-    {"id": "lan", "ten": "Lan, cây cảnh", "von": 8.2, "ngay": 4, "diem": {"vp": 3, "mt": 2, "oto": 2, "hem": -1, "bo": -1.5}, "tuKhoa": ["tiệm lan", "cây cảnh"], "dienTich": "45–90 m²"},
+    {"id": "lan", "ten": "Lan, cây cảnh", "von": 8.2, "ngay": 4, "diem": {"vp": 3, "mt": 2, "oto": 2, "hem": -1, "bo": -1.5}, "tuKhoa": ["tiệm lan", "cây cảnh"], "vonDung": {"goc": 5, "moiM2": 0.18, "ngayGoc": 3, "m2MoiNgay": 25}, "dienTich": "45–90 m²"},
     {
       "id": "xoi",
       "ten": "Xôi, bánh mì",

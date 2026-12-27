@@ -9,6 +9,7 @@ Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.1). Giao di�
 - Tra hoa theo 26 dịp, kèm mùa bán, giá nhập và số ngày để được. Chọn tháng trong game để biết hoa nào hết mùa.
 - Chọn thêm tông màu khách dặn để lọc hoa vừa đúng dịp vừa đúng tông.
 - Tab cơm tấm theo hướng dẫn trong game: việc mỗi ngày, lời mỗi đĩa, bếp tối, nướng, sao, giá, nhập hàng.
+- Tab tiệm lan: cách chọn lan, việc mỗi ngày, bảng chấm điểm chậu, giá bán, tiền dựng, số ngày, sức chứa theo diện tích và hướng dẫn trong game.
 - Tab siêu thị: việc mỗi ngày, tiền dựng và số ngày theo diện tích, tiền thuê kệ tủ, hướng dẫn trong game.
 - Tab nấu ăn: 52 công thức ở Bếp trong game, lọc theo loại món và đồ đang có.
 - Tab tiệm xôi: mẹo có ghi nguồn.
@@ -79,6 +80,7 @@ Lệnh này báo lỗi cú pháp, thiếu trường, trùng tên và tên hoa, n
 | `data/com-tam.json` | Thực đơn, giá nhập mỗi phần, hướng dẫn và mẹo cơm tấm |
 | `data/xoi.json` | Mẹo tiệm xôi |
 | `data/sieu-thi.json` | Hướng dẫn và mẹo siêu thị, loại kệ tủ và tiền thuê, các diện tích hiện trong bảng tiền dựng |
+| `data/lan.json` | Cách chọn lan, mẹo và hướng dẫn tiệm lan, bảng chấm điểm, giá bán, sức chứa và các diện tích hiện trong bảng |
 | `data/nau-an.json` | Công thức, loại món, tên gọi khác của nguyên liệu, mẹo nấu |
 | `data/meo.json` | Mẹo chung (`meoChung` hiện cả ở tab Xôi), dòng ghi nguồn, phiên bản game của giá vốn |
 

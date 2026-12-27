@@ -4,7 +4,7 @@ const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'
 const bad=[],ok=(c,m)=>{if(!c)bad.push(m)};
 const done=()=>{if(bad.length){console.error(bad.join('\n'));console.error(`\n${bad.length} lỗi`);process.exit(1)}console.log('Dữ liệu ổn');process.exit(0)};
 const D={};
-for(const n of['tiem','hoa','com-tam','xoi','sieu-thi','nau-an','meo']){try{D[n]=JSON.parse(read(`data/${n}.json`))}catch(e){bad.push(`data/${n}.json: ${e.message}`)}}
+for(const n of['tiem','hoa','com-tam','xoi','sieu-thi','nau-an','meo','lan']){try{D[n]=JSON.parse(read(`data/${n}.json`))}catch(e){bad.push(`data/${n}.json: ${e.message}`)}}
 if(bad.length)done();
 
 // kiểu: 's' chữ, 'n' số, 'b' đúng/sai, [kiểu] danh sách, {khóa:kiểu} bản ghi (khóa có ? là không bắt buộc), hàm tự kiểm
@@ -22,7 +22,7 @@ const map=t=>v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).ever
 const tip={ten:'s',noiDung:'s',nguon:'s',tuKhoa:['s']};
 
 check(D.tiem,{nhan:[{ma:'s',ten:'s',tuKhoa:['s']}],
- tiem:[{id:'s',ten:'s',von:'n',ngay:'n','phongDoan?':'b',diem:map('n'),tuKhoa:['s'],'vonDung?':{goc:'n',moiM2:'n'},'kemThem?':{ten:'s',gia:'n'},'dung?':{nho:'n',giaNho:'n',to:'n',giaTo:'n',ngayGoc:'n',m2MoiNgay:'n'},'cachLam?':'s','dienTich?':'s'}],
+ tiem:[{id:'s',ten:'s',von:'n',ngay:'n','phongDoan?':'b',diem:map('n'),tuKhoa:['s'],'vonDung?':{goc:'n',moiM2:'n','ngayGoc?':'n','m2MoiNgay?':'n'},'kemThem?':{ten:'s',gia:'n'},'dung?':{nho:'n',giaNho:'n',to:'n',giaTo:'n',ngayGoc:'n',m2MoiNgay:'n'},'cachLam?':'s','dienTich?':'s'}],
  dienTichThu:'s',duoi18:{m2:'n',ghiChu:'s'},
  dienTichHoa:{nho:'n',ghiChuNho:'s',rong:'n',ghiChuRong:'s',dep:['n'],ghiChuDep:'s'},
  dienTichLan:{nho:'n',ghiChuNho:'s',toiUu:'n',ghiChuDu:'s'},
@@ -37,13 +37,16 @@ check(D['com-tam'],{goiMo:'s',giaPhan:map('n'),thucDon:[{ten:'s',gia:'n',gom:['s
  meo:[{ten:'s',noiDung:'s',nguon:'s',tuKhoa:['s']}],ghiChuLoi:'s',ghiChuHuongDan:'s',dauTraLoiLoi:'s'},'com-tam');
 check(D.xoi,{goiMo:'s',ghiChu:'s',meo:[tip]},'xoi');
 check(D['sieu-thi'],{goiMo:'s',ghiChuHuongDan:'s',ghiChuDung:'s',ghiChuKe:'s',dienTichXem:['n'],ke:[{ten:'s',o:'n',thue:'n'}],nhom:[{ten:'s',meo:[tip]}],meo:[tip]},'sieu-thi');
+check(D.lan,{goiMo:'s',ghiChuHuongDan:'s',ghiChuDung:'s',ghiChuDiem:'s',ghiChuGia:'s',dienTichXem:['n'],
+ sucChua:{cayMoiM2:'n',cayNho:'n',cayTo:'n',m2MoiChau:'n',chauNho:'n',chauTo:'n'},diem:[{ten:'s',diem:'n',cach:'s'}],gia:[{ten:'s',gia:'n'}],
+ nhom:[{ten:'s',meo:[tip]}],chonLan:[tip],meo:[tip]},'lan');
 check(D['nau-an'],{loai:map('s'),cach:map('s'),rauThem:'s',tenRieng:['s'],
  mon:[{ten:'s',phan:'n',loai:'s',cach:'s',nguyenLieu:['s'],'themRau?':'b','donVi?':'s','hoiChat?':'b'}],
  tenKhac:map(['s']),meo:[{ten:'s',noiDung:'s'}],ghiChu:'s',ghiChuTu:'s'},'nau-an');
 check(D.meo,{meo:[tip],meoChung:[tip],hoiRieng:{tuKhoa:'s',meo:['s']},nguonKhongGhi:['s'],ghiChuNguon:'s',ghiChuVon:'s'},'meo');
 if(bad.length)done();
 
-const{tiem:T,hoa:H,'com-tam':C,xoi:X,'sieu-thi':U,'nau-an':N,meo:M}=D;
+const{tiem:T,hoa:H,'com-tam':C,xoi:X,'sieu-thi':U,'nau-an':N,meo:M,lan:L}=D;
 const uniq=(a,m)=>a.forEach((x,i)=>ok(a.indexOf(x)===i,`${m}: trùng "${x}"`));
 const inSet=(a,set,m)=>a.forEach(x=>ok(set.has(x),`${m}: không có "${x}"`));
 const flowers=new Set(H.hoa.map(f=>f.ten)),labels=new Set(T.nhan.map(t=>t.ma)),occs=new Set(H.dip.map(o=>o.ten));
@@ -72,6 +75,20 @@ ok(U.nhom.length===8,`siêu thị: ${U.nhom.length} nhóm, cần 8`);ok(U.ke.len
 U.ke.forEach(k=>ok(k.o>0&&k.thue>0,`kệ ${k.ten}: o và thue phải lớn hơn 0`));
 ok(U.dienTichXem.length&&U.dienTichXem.every((a,i)=>a>0&&(!i||a>U.dienTichXem[i-1])),'dienTichXem: cần số tăng dần');ok(!g||U.dienTichXem[0]>=g.nho,'dienTichXem: có diện tích nhỏ hơn mức mở được');
 ok(U.meo.length&&U.nhom.every(n=>n.meo.length),'siêu thị: có nhóm mẹo trống');
+// tiệm lan: tiền dựng và số ngày theo diện tích, vốn và số ngày ghi sẵn là mức ở 18 m²
+const lan=T.tiem.find(s=>s.id==='lan'),v=lan.vonDung;
+ok(v&&v.goc===5&&v.moiM2===0.18&&v.ngayGoc===3&&v.m2MoiNgay===25,'tiệm lan: vonDung phải là goc 5, moiM2 0.18, ngayGoc 3, m2MoiNgay 25');
+T.tiem.forEach(s=>s.vonDung&&ok((s.vonDung.ngayGoc===undefined)===(s.vonDung.m2MoiNgay===undefined),`tiệm ${s.id}.vonDung: ngayGoc và m2MoiNgay phải đi cùng nhau`));
+if(v){ok(lan.von===Math.round((v.goc+v.moiM2*18)*10)/10,'tiệm lan.von phải là tiền dựng ở 18 m²');ok(lan.ngay===v.ngayGoc+Math.ceil(18/v.m2MoiNgay),'tiệm lan.ngay phải là số ngày ở 18 m²')}
+const lanTips=[...L.chonLan,...L.meo,...L.nhom.flatMap(n=>n.meo)];
+uniq(lanTips.map(t=>t.ten),'tiệm lan: tên mẹo');uniq(L.nhom.map(n=>n.ten),'tiệm lan: tên nhóm');uniq(L.diem.map(d=>d.ten),'tiệm lan: mục chấm');uniq(L.gia.map(g=>g.ten),'tiệm lan: loại chậu');
+ok(L.nhom.length===15,`tiệm lan: ${L.nhom.length} nhóm, cần 15`);ok(L.nhom.every(n=>n.meo.length),'tiệm lan: có nhóm mẹo trống');ok(L.chonLan.length&&L.meo.length,'tiệm lan: chonLan hoặc meo trống');
+ok(L.diem.reduce((a,d)=>a+d.diem,0)===100&&L.diem.every(d=>d.diem>0),'tiệm lan.diem: tổng phải là 100');
+ok(L.gia.length&&L.gia.every(g=>g.gia>0),'tiệm lan.gia: cần giá lớn hơn 0');
+ok(L.dienTichXem.length&&L.dienTichXem.every((a,i)=>a>0&&(!i||a>L.dienTichXem[i-1])),'tiệm lan.dienTichXem: cần số tăng dần');
+{const c=L.sucChua;ok(c.cayMoiM2>0&&c.m2MoiChau>0&&c.cayNho>0&&c.cayTo>=c.cayNho&&c.chauNho>0&&c.chauTo>=c.chauNho,'tiệm lan.sucChua: số không hợp lệ')}
+// số trong game: 35 m² chứa 77 cây, trưng 14 chậu
+{const c=D.lan.sucChua;ok(Math.floor(+(35*c.cayMoiM2).toFixed(6))===77&&Math.floor(35/c.m2MoiChau)===14&&c.cayNho===22&&c.cayTo===220&&c.chauNho===5&&c.chauTo===36,'lan.sucChua: sai so với hướng dẫn trong game')}
 // các câu được thay {tên} bằng số: chỉ nhận tên có trong cùng nhóm
 const nums=o=>Object.keys(o).filter(k=>typeof o[k]==='number');
 for(const[text,names,m]of[[T.dienTichHoa.ghiChuNho,nums(T.dienTichHoa),'dienTichHoa.ghiChuNho'],[T.dienTichLan.ghiChuNho,nums(T.dienTichLan),'dienTichLan.ghiChuNho'],
@@ -80,15 +97,16 @@ for(const[text,names,m]of[[T.dienTichHoa.ghiChuNho,nums(T.dienTichHoa),'dienTich
 ok('com'in C.giaPhan,'giaPhan: thiếu com');C.thucDon.forEach(m=>inSet(m.gom,new Set(Object.keys(C.giaPhan)),`món ${m.ten}`));
 N.mon.forEach(d=>{inSet([d.loai],new Set(Object.keys(N.loai)),d.ten);inSet([d.cach],new Set(Object.keys(N.cach)),d.ten)});
 inSet(Object.keys(N.tenKhac),ings,'tenKhac');inSet(M.hoiRieng.meo,new Set(M.meo.map(t=>t.ten)),'hoiRieng');
-// TIPS có 24 mẹo, mẹo siêu thị nằm ở data/sieu-thi.json; bài cuối trên tab Mẹo là dòng ghi nguồn (ghiChuNguon)
-for(const[a,n,m]of[[T.tiem,10,'tiệm'],[H.hoa,48,'hoa'],[H.dip,26,'dịp'],[N.mon,52,'món'],[C.thucDon,9,'thực đơn'],[M.meo,24,'mẹo']])ok(a.length>=n,`chỉ có ${a.length} ${m}, cần ít nhất ${n}`);
+// TIPS có 22 mẹo, mẹo siêu thị và tiệm lan nằm ở file riêng; bài cuối trên tab Mẹo là dòng ghi nguồn (ghiChuNguon)
+for(const[a,n,m]of[[T.tiem,10,'tiệm'],[H.hoa,48,'hoa'],[H.dip,26,'dịp'],[N.mon,52,'món'],[C.thucDon,9,'thực đơn'],[M.meo,22,'mẹo']])ok(a.length>=n,`chỉ có ${a.length} ${m}, cần ít nhất ${n}`);
 
 // index.html không được còn nội dung. ALLOW: chuỗi buộc phải ở lại vì là chữ giao diện hoặc logic, kèm lý do
 // "Lưu ý": vừa là tên một mẹo cơm tấm, vừa là nhãn giao diện "Lưu ý: …" trong kết quả xếp hạng
 // "Tiền dựng": vừa là tên một mẹo siêu thị, vừa là tiêu đề bảng và tên cột trên tab Siêu thị
-const ALLOW=new Set(['Lưu ý','Tiền dựng']);
+// "Diện tích": vừa là tên một mẹo tiệm lan, vừa là nhãn ô nhập và tên cột trên các bảng
+const ALLOW=new Set(['Lưu ý','Tiền dựng','Diện tích']);
 const html=read('index.html');
-const titles=[...M.meo,...M.meoChung,...X.meo,...C.meo,...C.nhom.flatMap(g=>g.meo),...U.meo,...U.nhom.flatMap(g=>g.meo),...N.meo].map(t=>t.ten);
+const titles=[...M.meo,...M.meoChung,...X.meo,...C.meo,...C.nhom.flatMap(g=>g.meo),...U.meo,...U.nhom.flatMap(g=>g.meo),...N.meo,...lanTips].map(t=>t.ten);
 for(const s of new Set([...N.mon.map(d=>d.ten),...titles,...occs,...flowers]))if(s.trim().includes(' ')&&!ALLOW.has(s))ok(!html.includes(s),`index.html còn nội dung: "${s}"`);
 ok(/connect-src 'self' https:\/\/api\.github\.com;/.test(html),'CSP connect-src chưa đúng');
 done();
