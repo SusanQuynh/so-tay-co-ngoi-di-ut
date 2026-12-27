@@ -1,6 +1,6 @@
 # Sổ tay dì út
 
-Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.1). Giao diện và logic nằm trong `index.html`, nội dung game nằm trong các file JSON ở `data/`. Không cần build.
+Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.3). Giao diện và logic nằm trong `index.html`, nội dung game nằm trong các file JSON ở `data/`. Không cần build.
 
 ## Chức năng
 
@@ -90,6 +90,6 @@ Lệnh này báo lỗi cú pháp, thiếu trường, trùng tên và tên hoa, n
 - Mùa hoa, giá nhập, độ bền: cẩm nang trên; 9 loại hoa theo mùa đã đối chiếu với ảnh chợ hoa đêm trong game.
 - Vốn mở tiệm: ảnh chụp trong game bản 2.2.9, tuần 15, chỗ 18 m².
 - Siêu thị: theo hướng dẫn trong game. Game chỉ ghi tiền dựng ở 50 m² và từ 200 m², các mức ở giữa do trang chia đều; 30 triệu hàng và kệ tủ là ước tính.
-- Tiệm váy cưới (bản 2.3.0) chưa có số liệu nên chưa xếp hạng.
+- Tiệm váy cưới chưa có số liệu vốn và chỗ hợp nên chưa xếp hạng.
 - Tiệm có dấu `*` là phỏng đoán.
 - Điểm xếp hạng và ngưỡng thuê do công cụ tự đặt, không phải công thức của game.

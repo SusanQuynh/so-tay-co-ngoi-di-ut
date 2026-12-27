@@ -174,10 +174,11 @@
         },
         {
           "ten": "Sốp pi Phút",
-          "noiDung": "Mở gian tối nay thì sáng mai có đơn, đông giờ trưa và chiều tối. Tiền về qua app, sàn ăn một phần.",
+          "noiDung": "Mở gian tối nay thì sáng mai có đơn, đông giờ trưa và chiều tối. Tiền về qua app, sàn ăn một phần. Bạn vắng mà hai đơn bị huỷ liền thì gian tự tạm nghỉ.",
           "nguon": "Hướng dẫn trong game",
           "tuKhoa": ["đơn", "sốp pi", "app"]
         },
+        {"ten": "Hợp đồng suất ăn", "noiDung": "Quán thuộc công ty thì nhận được hợp đồng suất ăn. Chưa rõ số suất và giá.", "nguon": "Bản 2.3.3", "tuKhoa": ["suất ăn", "hợp đồng", "công ty"]},
         {"ten": "Hai buổi đầu khai trương", "noiDung": "Hàng xóm ghé mừng, chịu chờ lâu và không chê đắt.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["khai trương"]},
         {"ten": "Khách ngồi ăn", "noiDung": "Chạm khách, chọn Mời vào khi còn ghế. Hết ghế thì khách đổi sang mang về hoặc đi.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["bàn ghế", "ngồi ăn"]}
       ]

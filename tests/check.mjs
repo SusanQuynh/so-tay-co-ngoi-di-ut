@@ -106,8 +106,8 @@ for(const[text,names,m]of[[T.dienTichHoa.ghiChuNho,nums(T.dienTichHoa),'dienTich
 ok('com'in C.giaPhan,'giaPhan: thiếu com');C.thucDon.forEach(m=>inSet(m.gom,new Set(Object.keys(C.giaPhan)),`món ${m.ten}`));
 N.mon.forEach(d=>{inSet([d.loai],new Set(Object.keys(N.loai)),d.ten);inSet([d.cach],new Set(Object.keys(N.cach)),d.ten)});
 inSet(Object.keys(N.tenKhac),ings,'tenKhac');inSet(M.hoiRieng.meo,new Set(M.meo.map(t=>t.ten)),'hoiRieng');
-// TIPS có 22 mẹo, mẹo siêu thị và tiệm lan nằm ở file riêng; bài cuối trên tab Mẹo là dòng ghi nguồn (ghiChuNguon)
-for(const[a,n,m]of[[T.tiem,10,'tiệm'],[H.hoa,48,'hoa'],[H.dip,26,'dịp'],[N.mon,52,'món'],[C.thucDon,9,'thực đơn'],[M.meo,22,'mẹo']])ok(a.length>=n,`chỉ có ${a.length} ${m}, cần ít nhất ${n}`);
+// TIPS có 28 mẹo, mẹo siêu thị và tiệm lan nằm ở file riêng; bài cuối trên tab Mẹo là dòng ghi nguồn (ghiChuNguon)
+for(const[a,n,m]of[[T.tiem,10,'tiệm'],[H.hoa,48,'hoa'],[H.dip,26,'dịp'],[N.mon,52,'món'],[C.thucDon,9,'thực đơn'],[M.meo,28,'mẹo']])ok(a.length>=n,`chỉ có ${a.length} ${m}, cần ít nhất ${n}`);
 
 // index.html không được còn nội dung. ALLOW: chuỗi buộc phải ở lại vì là chữ giao diện hoặc logic, kèm lý do
 // "Lưu ý": vừa là tên một mẹo cơm tấm, vừa là nhãn giao diện "Lưu ý: …" trong kết quả xếp hạng

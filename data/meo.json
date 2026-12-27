@@ -1,7 +1,17 @@
 {
   "meo": [
-    {"ten": "Giá bán tiệm hoa", "noiDung": "Chọn mức Vừa: lãi ×2,2, còn Bình dân ×1,8, mà khách không khó tính hơn.", "nguon": "Cẩm nang", "tuKhoa": ["giá", "bán", "bình", "dân", "vừa", "lãi"]},
-    {"ten": "Phụ kiện gói hoa", "noiDung": "Thiệp nhỏ lãi ×5. Ngọc trai, bướm, bông lúa, cành thông, tim gỗ khoảng ×4.", "nguon": "Cẩm nang", "tuKhoa": ["phụ", "kiện", "thiệp", "ngọc", "trai", "lãi"]},
+    {
+      "ten": "Giá bán tiệm hoa",
+      "noiDung": "Chọn mức Vừa: lãi ×2,2, còn Bình dân ×1,8, mà khách không khó tính hơn.",
+      "nguon": "Cẩm nang",
+      "tuKhoa": ["giá", "bán", "bình", "dân", "vừa", "lãi"]
+    },
+    {
+      "ten": "Phụ kiện gói hoa",
+      "noiDung": "Thiệp nhỏ lãi ×5. Ngọc trai, bướm, bông lúa, cành thông, tim gỗ khoảng ×4.",
+      "nguon": "Cẩm nang",
+      "tuKhoa": ["phụ", "kiện", "thiệp", "ngọc", "trai", "lãi"]
+    },
     {
       "ten": "Giữ hoa",
       "noiDung": "Rải hoa đều khi gói. Có 7 loại hoa sợ lạnh, để ngoài: lan hồ điệp, lan dendro, lan vũ nữ, hồng môn, thiên điểu, sen, trạng nguyên.",
@@ -20,7 +30,12 @@
       "nguon": "Cẩm nang",
       "tuKhoa": ["nhân", "viên", "thuê", "người", "lương", "ăn", "bớt", "thu", "ngân"]
     },
-    {"ten": "Diện tích tiệm hoa", "noiDung": "18–30 m². Dưới 15 m² bị giảm 10%, trên 35 m² tốn tiền thuê mà lợi ít.", "nguon": "Cẩm nang", "tuKhoa": ["diện", "tích", "tiệm", "hoa", "m2"]},
+    {
+      "ten": "Diện tích tiệm hoa",
+      "noiDung": "18–30 m². Dưới 15 m² bị giảm 10%, trên 35 m² tốn tiền thuê mà lợi ít.",
+      "nguon": "Cẩm nang",
+      "tuKhoa": ["diện", "tích", "tiệm", "hoa", "m2"]
+    },
     {
       "ten": "Khách sạn",
       "noiDung": "Lô 74–80 m² đủ 20 phòng. Tránh 70–73 m² vì chỉ được 15 phòng. Không xây hai khách sạn cùng hạng trong một khu.",
@@ -57,10 +72,25 @@
       "nguon": "Bản 2.3.0",
       "tuKhoa": ["trợ", "lý", "nhập", "hàng", "quán", "cơm"]
     },
-    {"ten": "Trợ lý quá sức", "noiDung": "Cách tính đã đổi. Trợ lý lo nhiều tiệm thì xem lại nhãn Quá sức.", "nguon": "Bản 2.3.0", "tuKhoa": ["trợ", "lý", "nhiều", "tiệm"]},
-    {"ten": "Gói sẵn cho mai", "noiDung": "Tiệm hoa thuê giờ gói sẵn hoa cho ngày mai được.", "nguon": "Bản 2.3.0", "tuKhoa": ["gói", "sẵn", "hoa", "ngày", "mai"]},
+    {
+      "ten": "Trợ lý quá sức",
+      "noiDung": "Cách tính đã đổi. Trợ lý lo nhiều tiệm thì xem lại nhãn Quá sức.",
+      "nguon": "Bản 2.3.0",
+      "tuKhoa": ["trợ", "lý", "nhiều", "tiệm"]
+    },
+    {
+      "ten": "Gói sẵn cho mai",
+      "noiDung": "Tiệm hoa thuê giờ gói sẵn hoa cho ngày mai được.",
+      "nguon": "Bản 2.3.0",
+      "tuKhoa": ["gói", "sẵn", "hoa", "ngày", "mai"]
+    },
     {"ten": "Đi máy bay", "noiDung": "Cần sức khỏe từ 50 trở lên.", "nguon": "Bản 2.3.0", "tuKhoa": ["bay", "sức", "khỏe", "đà", "lạt", "quảng", "châu"]},
-    {"ten": "Tiệm váy cưới", "noiDung": "Loại tiệm mới, có phố váy cưới ở Quảng Châu. Chưa rõ vốn mở và chỗ hợp nên chưa đưa vào xếp hạng.", "nguon": "Bản 2.3.0", "tuKhoa": ["váy", "cưới", "tiệm", "mới"]},
+    {
+      "ten": "Tiệm váy cưới",
+      "noiDung": "Khách phần lớn đặt trước 2–3 tháng. Nhận lịch được cả khi chưa có váy, nhập về sau. Váy có nhãn Kín đáo, Hở nhẹ, Quyến rũ: chọn đúng ý khách. Chưa rõ vốn mở và chỗ hợp nên chưa đưa vào xếp hạng.",
+      "nguon": "Bản 2.3.0 và 2.3.3",
+      "tuKhoa": ["váy", "cưới", "tiệm", "mới"]
+    },
     {
       "ten": "Trần 10 mặt bằng",
       "noiDung": "Khách sạn không còn tính vào trần 10 mặt bằng. Có khách sạn rồi thì được thêm chỗ cho tiệm khác.",
@@ -73,15 +103,61 @@
       "nguon": "Bản 2.3.1",
       "tuKhoa": ["trợ", "lý", "xin", "nghỉ", "phép", "nhân", "viên", "quyền"]
     },
-    {"ten": "Đơn Fakebuc", "noiDung": "Có công ty thì đơn nhắn vào trang Fakebuc được trợ lý nhận giùm.", "nguon": "Bản 2.3.1", "tuKhoa": ["fakebuc", "đơn", "trang", "công", "ty", "trợ", "lý", "nhận"]},
-    {"ten": "Giao đơn hoa lớn", "noiDung": "Đã sửa lỗi bấm Giao hết thì bị khách chê. Chưa cập nhật thì giao từng bó.", "nguon": "Bản 2.3.1", "tuKhoa": ["giao", "hết", "đơn", "lớn", "khách", "chê", "bó"]},
+    {
+      "ten": "Đơn Fakebuc",
+      "noiDung": "Có công ty thì đơn nhắn vào trang Fakebuc được trợ lý nhận giùm.",
+      "nguon": "Bản 2.3.1",
+      "tuKhoa": ["fakebuc", "đơn", "trang", "công", "ty", "trợ", "lý", "nhận"]
+    },
     {
       "ten": "Đi thẳng sang tiệm khác",
       "noiDung": "Đang ở TTTM, chợ, hồ câu hoặc kho thì đi thẳng sang tiệm khác được.",
       "nguon": "Bản 2.3.1",
       "tuKhoa": ["di", "chuyển", "tttm", "chợ", "hồ", "câu", "kho"]
     },
-    {"ten": "Thuê đồ cưới", "noiDung": "Ai cũng thuê được váy cưới, đồ chú rể cho tối cưới và tiệc cưới online.", "nguon": "Bản 2.3.1", "tuKhoa": ["thuê", "váy", "cưới", "chú", "rể", "tiệc", "cưới"]}
+    {
+      "ten": "Thuê đồ cưới",
+      "noiDung": "Ai cũng thuê được váy cưới, đồ chú rể cho tối cưới và tiệc cưới online.",
+      "nguon": "Bản 2.3.1",
+      "tuKhoa": ["thuê", "váy", "cưới", "chú", "rể", "tiệc", "cưới"]
+    },
+    {"ten": "Suất ăn của xôi, cơm tấm", "noiDung": "Hai tiệm này thuộc công ty thì nhận được hợp đồng suất ăn.", "nguon": "Bản 2.3.3", "tuKhoa": ["hợp", "đồng", "suất", "ăn", "công", "ty"]},
+    {
+      "ten": "Rút tiệm khỏi công ty",
+      "noiDung": "Đưa một tiệm về hộ kinh doanh chỉ mất 7 ngày, không còn khoá 12 tháng. Giải thể công ty mất 14 ngày. Phải trả phần cho người góp vốn. Còn nợ thuế, chờ thuế kiểm tra hay đang tranh chấp thì chưa rút được.",
+      "nguon": "Bản 2.3.3",
+      "tuKhoa": ["rút", "công", "ty", "giải", "thể", "hộ", "kinh", "doanh", "góp", "vốn"]
+    },
+    {
+      "ten": "Tiền bán của tiệm công ty",
+      "noiDung": "Vào thẳng tài khoản công ty, không nằm ở két tới tối. Cần tiền mặt tại tiệm thì tính trước.",
+      "nguon": "Bản 2.3.3",
+      "tuKhoa": ["tiền", "bán", "két", "tài", "khoản", "công", "ty"]
+    },
+    {
+      "ten": "Đơn web, Fakebuc hẹn mai",
+      "noiDung": "Nhận đơn xong thì trợ lý lo thêm hàng.",
+      "nguon": "Bản 2.3.3",
+      "tuKhoa": ["đơn", "web", "fakebuc", "mai", "trợ", "lý", "hàng"]
+    },
+    {
+      "ten": "Gian Sốp pi Phút tự nghỉ",
+      "noiDung": "Bạn vắng mà hai đơn bị huỷ liền thì gian tự tạm nghỉ. Về tiệm nhớ xem gian còn mở không.",
+      "nguon": "Bản 2.3.3",
+      "tuKhoa": ["sốp", "pi", "phút", "huỷ", "đơn", "gian", "nghỉ"]
+    },
+    {
+      "ten": "Thủ kho",
+      "noiDung": "Lệnh chờ có nút Ưu tiên, bấm cho việc cần gấp.",
+      "nguon": "Bản 2.3.3",
+      "tuKhoa": ["thủ", "kho", "ưu", "tiên", "lệnh", "chờ"]
+    },
+    {
+      "ten": "Con đi học",
+      "noiDung": "Đăng ký ngay tại Phố trường học trên bản đồ. Con quá tuổi thì vào thẳng lớp đúng tuổi. Tan trường điện thoại reo, bận thì nhờ vợ, chồng đưa đón.",
+      "nguon": "Bản 2.3.3",
+      "tuKhoa": ["con", "đi", "học", "trường", "đăng", "ký", "đưa", "đón"]
+    }
   ],
   "meoChung": [
     {
@@ -92,9 +168,15 @@
     },
     {
       "ten": "Thuế",
-      "noiDung": "Cơm tấm và xôi không nằm trong 4 loại nên đưa vào công ty (hoa, lan, bánh kem, may). Để ở Hộ kinh doanh cho nhẹ thuế.",
+      "noiDung": "Cơm tấm và xôi không nằm trong 4 loại nên đưa vào công ty (hoa, lan, bánh kem, may). Để ở Hộ kinh doanh cho nhẹ thuế, trừ khi muốn nhận hợp đồng suất ăn.",
       "nguon": "Cẩm nang, mẹo chung",
       "tuKhoa": ["thuế", "công ty", "hộ kinh doanh"]
+    },
+    {
+      "ten": "Hợp đồng suất ăn",
+      "noiDung": "Tiệm xôi, cơm tấm thuộc công ty thì nhận được hợp đồng suất ăn. Chưa rõ số suất và giá. Đưa vào công ty rồi thấy không lời thì rút về hộ kinh doanh mất 7 ngày.",
+      "nguon": "Bản 2.3.3",
+      "tuKhoa": ["suất ăn", "hợp đồng", "công ty"]
     },
     {
       "ten": "Chọn chỗ",
@@ -117,6 +199,6 @@
   ],
   "hoiRieng": {"tuKhoa": "váy cưới", "meo": ["Tiệm váy cưới", "Thuê đồ cưới"]},
   "nguonKhongGhi": ["Trang chính thức", "Hướng dẫn trong game", "Rút ra"],
-  "ghiChuNguon": "Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.1. Trang chính thức: congoicuadiut.online. Bản 2.3.0 và 2.3.1: bảng Có gì mới trong game.",
-  "ghiChuVon": "Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.1. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Lan, xôi, cơm tấm và siêu thị nếu không sửa thì tự tính theo diện tích."
+  "ghiChuNguon": "Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.3. Trang chính thức: congoicuadiut.online. Bản 2.3.0, 2.3.1 và 2.3.3: bảng Có gì mới trong game.",
+  "ghiChuVon": "Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.3. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Lan, xôi, cơm tấm và siêu thị nếu không sửa thì tự tính theo diện tích."
 }
