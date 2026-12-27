@@ -49,7 +49,6 @@
     {"id": "st", "ten": "Siêu thị", "von": 115, "ngay": 10, "diem": {"dc": 2, "vp": 2, "mt": 2, "cho": 2, "oto": 2, "hem": -4}, "tuKhoa": ["siêu thị"], "dung": {"nho": 50, "giaNho": 2.3, "to": 200, "giaTo": 4.5, "ngayGoc": 7, "m2MoiNgay": 20}, "kemThem": {"ten": "hàng và kệ tủ, ước tính", "gia": 30}, "cachLam": "Cách mở: thuê từ 50 m², chọn mục đích Siêu thị. Dựng xong thì vào Sắp xếp để thuê kệ, tủ, rồi nhập hàng, tuyển thu ngân và người châm hàng.", "dienTich": "tối thiểu 50 m², nên từ 95 m²"}
   ],
   "dienTichThu": "thử 18–30 m² (phỏng đoán)",
-  "m2ViDu": 18,
   "duoi18": {"m2": 18, "ghiChu": "chưa rõ có mở được dưới {m2} m² không"},
   "dienTichHoa": {
     "nho": 15,
@@ -84,8 +83,6 @@
   "nguonVon": {
     "huongDan": "Vốn theo hướng dẫn trong game",
     "trongGame": "Vốn xem trong game",
-    "phongDoan": "Chỗ nên chọn và diện tích là phỏng đoán.",
-    "muc": "Hướng dẫn trong game",
-    "cho": "Phỏng đoán"
+    "phongDoan": "Chỗ nên chọn và diện tích là phỏng đoán."
   }
 }

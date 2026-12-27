@@ -23,12 +23,12 @@ const tip={ten:'s',noiDung:'s',nguon:'s',tuKhoa:['s']};
 
 check(D.tiem,{nhan:[{ma:'s',ten:'s',tuKhoa:['s']}],
  tiem:[{id:'s',ten:'s',von:'n',ngay:'n','phongDoan?':'b',diem:map('n'),tuKhoa:['s'],'vonDung?':{goc:'n',moiM2:'n'},'kemThem?':{ten:'s',gia:'n'},'dung?':{nho:'n',giaNho:'n',to:'n',giaTo:'n',ngayGoc:'n',m2MoiNgay:'n'},'cachLam?':'s','dienTich?':'s'}],
- dienTichThu:'s',m2ViDu:'n',duoi18:{m2:'n',ghiChu:'s'},
+ dienTichThu:'s',duoi18:{m2:'n',ghiChu:'s'},
  dienTichHoa:{nho:'n',ghiChuNho:'s',rong:'n',ghiChuRong:'s',dep:['n'],ghiChuDep:'s'},
  dienTichLan:{nho:'n',ghiChuNho:'s',toiUu:'n',ghiChuDu:'s'},
  sieuThi:{toiThieu:'n',ghiChuM2:'s',ghiChuChi:'s',ghiChuVon:'s',canhBaoVon:'s'},
  giaThue:{re:'n',dat:'n',soVoi:'s'},luongKhach:{cau:'s',nhan:map({khach:'n',thue:'n'})},
- ghiChuNhan:'s',ghiChuXepHang:'s',nguonVon:{huongDan:'s',trongGame:'s',phongDoan:'s',muc:'s',cho:'s'}},'tiem');
+ ghiChuNhan:'s',ghiChuXepHang:'s',nguonVon:{huongDan:'s',trongGame:'s',phongDoan:'s'}},'tiem');
 check(D.hoa,{hoa:[{ten:'s',gia:'n',ngoai:'n',tuMat:'n',mua:v=>v===0||v==='tet'||(Array.isArray(v)&&v.length===2&&v.every(m=>Number.isInteger(m)&&m>=1&&m<=12))}],
  tong:[{ten:'s',hoa:['s']}],goiTong:map(['s']),hoaLot:['s'],la:['s'],
  dip:[{ten:'s','goiKhac?':['s'],'lanAt?':['s'],nen:['s'],tranh:['s'],'camNangNen?':['s'],'camNangTranh?':['s']}],
