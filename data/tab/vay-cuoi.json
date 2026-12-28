@@ -11,6 +11,12 @@
           "noiDung": "Khách phần lớn đặt trước 2–3 tháng. Nhận lịch được cả khi chưa có váy, nhập về sau. Váy có nhãn Kín đáo, Hở nhẹ, Quyến rũ: chọn đúng ý khách. Chưa rõ vốn mở và chỗ hợp nên chưa đưa vào xếp hạng.",
           "nguon": "Bản 2.3.0 và 2.3.3",
           "tuKhoa": ["váy", "cưới", "tiệm", "mới"]
+        },
+        {
+          "ten": "Showroom váy cưới hai tầng",
+          "noiDung": "Anh Tư xây được. Bản thiết kế thì hỏi mua của người quen làm kiến trúc sư.",
+          "nguon": "Bản 2.3.5",
+          "tuKhoa": ["showroom", "váy", "cưới", "xây", "kiến", "trúc", "sư", "thiết", "kế"]
         }
       ]
     }

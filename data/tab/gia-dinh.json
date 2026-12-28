@@ -8,9 +8,15 @@
       "meo": [
         {
           "ten": "Con đi học",
-          "noiDung": "Đăng ký ngay tại Phố trường học trên bản đồ. Con quá tuổi thì vào thẳng lớp đúng tuổi. Tan trường điện thoại reo, bận thì nhờ vợ, chồng đưa đón.",
-          "nguon": "Bản 2.3.3",
-          "tuKhoa": ["con", "đi", "học", "trường", "đăng", "ký", "đưa", "đón"]
+          "noiDung": "Đăng ký ở màn Trường học, vào từ Phố trường học trên bản đồ. Có cả trường mầm non. Con quá tuổi thì vào thẳng lớp đúng tuổi. Tan trường điện thoại reo, bận thì nhờ vợ, chồng đưa đón, tới trễ thì có cô giáo trông.",
+          "nguon": "Bản 2.3.3 và 2.3.5",
+          "tuKhoa": ["con", "đi", "học", "trường", "đăng", "ký", "đưa", "đón", "mầm", "non"]
+        },
+        {
+          "ten": "Nhãn của con ở trường",
+          "noiDung": "Cho con đi học đều thì có nhãn Chuyên cần, Học giỏi.",
+          "nguon": "Bản 2.3.5",
+          "tuKhoa": ["con", "học", "chuyên", "cần", "giỏi", "nhãn"]
         },
         {
           "ten": "Thuê đồ cưới",

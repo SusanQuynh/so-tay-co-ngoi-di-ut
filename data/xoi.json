@@ -28,6 +28,7 @@
       "nguon": "Hướng dẫn trong game, mục cơm tấm",
       "tuKhoa": ["vốn", "tiền dựng"]
     },
+    {"ten": "Đứng quan sát", "noiDung": "Bấm Đứng quan sát thì giờ và người làm chạy nhanh gấp 4.", "nguon": "Bản 2.3.5", "tuKhoa": ["quan sát", "tua nhanh", "qua giờ"]},
     {"ten": "Đông hơn cơm tấm", "noiDung": "Xôi đông khách hơn cơm tấm nhưng mỗi phần rẻ hơn.", "nguon": "Hướng dẫn trong game, mục cơm tấm", "tuKhoa": ["đông khách"]},
     {
       "ten": "Tăng giá bao nhiêu",

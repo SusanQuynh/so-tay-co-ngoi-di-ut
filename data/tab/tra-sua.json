@@ -5,6 +5,17 @@
   "meo": [],
   "nhom": [
     {
+      "ten": "Mở tiệm",
+      "meo": [
+        {
+          "ten": "Khởi nghiệp bằng tiệm trà",
+          "noiDung": "Bắt đầu game mới thì chọn được tiệm trà nho nhỏ làm tiệm đầu tiên.",
+          "nguon": "Bản 2.3.5",
+          "tuKhoa": ["khởi nghiệp", "tiệm đầu", "mở tiệm"]
+        }
+      ]
+    },
+    {
       "ten": "Cách làm",
       "meo": [
         {

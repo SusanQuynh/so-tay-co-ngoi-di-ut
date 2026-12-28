@@ -127,6 +127,12 @@
           "noiDung": "Tối đa 2 người mỗi tiệm, 7 ngày, lương gấp 1,5.",
           "nguon": "Cẩm nang",
           "tuKhoa": ["thời vụ", "nhân viên", "lương"]
+        },
+        {
+          "ten": "Nhân viên kinh doanh",
+          "noiDung": "Đặt được chỉ tiêu tháng và gói lương. Chọn riêng một tiệm thì đơn mang về đúng tiệm đó (bản cũ bị lỗi mang về tiệm khác).",
+          "nguon": "Bản 2.3.5",
+          "tuKhoa": ["nhân", "viên", "kinh", "doanh", "chỉ", "tiêu", "lương", "đơn"]
         }
       ]
     }

@@ -29,6 +29,18 @@
       "noiDung": "Bạn vắng mà hai đơn bị huỷ liền thì gian tự tạm nghỉ. Về tiệm nhớ xem gian còn mở không.",
       "nguon": "Bản 2.3.3",
       "tuKhoa": ["sốp", "pi", "phút", "huỷ", "đơn", "gian", "nghỉ"]
+    },
+    {
+      "ten": "Cho thuê tạm chỗ trống",
+      "noiDung": "Mặt bằng đang để không thì người trong nhóm khởi nghiệp phường thuê tạm được.",
+      "nguon": "Bản 2.3.5",
+      "tuKhoa": ["cho", "thuê", "tạm", "mặt", "bằng", "trống", "không", "phường", "nhóm"]
+    },
+    {
+      "ten": "Đứng quan sát quầy ăn uống",
+      "noiDung": "Bấm Đứng quan sát thì giờ và người làm chạy nhanh gấp 4.",
+      "nguon": "Bản 2.3.5",
+      "tuKhoa": ["quan", "sát", "quầy", "nhanh", "giờ"]
     }
   ],
   "meoChung": [
@@ -69,8 +81,8 @@
       "tuKhoa": ["nhập hàng", "nguyên liệu"]
     }
   ],
-  "hoiRieng": {"tuKhoa": "váy cưới", "meo": ["Tiệm váy cưới", "Thuê đồ cưới"]},
+  "hoiRieng": {"tuKhoa": "váy cưới", "meo": ["Tiệm váy cưới", "Showroom váy cưới hai tầng", "Thuê đồ cưới"]},
   "nguonKhongGhi": ["Trang chính thức", "Hướng dẫn trong game", "Rút ra"],
-  "ghiChuNguon": "Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.3. Trang chính thức: congoicuadiut.online. Bản 2.3.0, 2.3.1 và 2.3.3: bảng Có gì mới trong game.",
-  "ghiChuVon": "Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.3. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Lan, xôi, cơm tấm và siêu thị nếu không sửa thì tự tính theo diện tích."
+  "ghiChuNguon": "Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.5. Trang chính thức: congoicuadiut.online. Bản 2.3.0, 2.3.1, 2.3.3 và 2.3.5: bảng Có gì mới trong game.",
+  "ghiChuVon": "Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.5. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Lan, xôi, cơm tấm và siêu thị nếu không sửa thì tự tính theo diện tích."
 }
