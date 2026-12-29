@@ -34,6 +34,12 @@
           "noiDung": "Đưa một tiệm về hộ kinh doanh chỉ mất 7 ngày, không còn khoá 12 tháng. Giải thể công ty mất 14 ngày. Phải trả phần cho người góp vốn. Còn nợ thuế, chờ thuế kiểm tra hay đang tranh chấp thì chưa rút được.",
           "nguon": "Bản 2.3.3",
           "tuKhoa": ["rút", "công", "ty", "giải", "thể", "hộ", "kinh", "doanh", "góp", "vốn"]
+        },
+        {
+          "ten": "Thuế ước tính lúc vào công ty",
+          "noiDung": "Bản cũ báo cao vô lý, nay đã sửa. Từng bỏ ý định vì con số đó thì xem lại.",
+          "nguon": "Bản 2.3.20",
+          "tuKhoa": ["thuế", "ước", "tính", "công", "ty"]
         }
       ]
     },

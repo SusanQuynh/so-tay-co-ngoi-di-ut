@@ -353,8 +353,8 @@
         },
         {
           "ten": "Đơn Fakebuc trà sữa",
-          "noiDung": "Khách nhắn trang đặt vài ly tới cả lớp, hẹn mai hoặc ngày kia, tự tới lấy. Quầy làm một túi một lúc nên không nhận được hai đơn sát giờ.",
-          "nguon": "Hướng dẫn trong game",
+          "noiDung": "Khách nhắn trang đặt vài ly tới cả lớp, hẹn mai hoặc ngày kia, tự tới lấy. Từ bản 2.3.20 đơn trùng giờ không còn bị từ chối. Quầy vẫn làm từng túi một nên đừng nhận quá sức.",
+          "nguon": "Hướng dẫn trong game, bản 2.3.20",
           "tuKhoa": ["fakebuc", "nhận đơn"]
         },
         {

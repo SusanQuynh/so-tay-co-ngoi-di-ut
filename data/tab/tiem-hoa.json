@@ -65,6 +65,12 @@
           "noiDung": "Phố đi bộ thuê thêm 40% mà khách chỉ thêm 10%. Mặt tiền thuê thêm 50%, khách thêm 15%. Trong hẻm bớt 15% khách.",
           "nguon": "Cẩm nang",
           "tuKhoa": ["chỗ", "vị trí", "mặt bằng"]
+        },
+        {
+          "ten": "Bán lại đồ tiệm hoa",
+          "noiDung": "Ván khởi nghiệp bằng tiệm khác thì bán lại được đồ tiệm hoa.",
+          "nguon": "Bản 2.3.20",
+          "tuKhoa": ["bán lại", "đồ tiệm hoa"]
         }
       ]
     },

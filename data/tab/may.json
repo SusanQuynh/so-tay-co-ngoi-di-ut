@@ -23,6 +23,12 @@
           "noiDung": "Đặt nhầm thì sửa hoặc huỷ được khi vải còn trên đường.",
           "nguon": "Bản 2.3.5",
           "tuKhoa": ["vải", "huỷ đơn", "sửa đơn", "nhập hàng"]
+        },
+        {
+          "ten": "Order vải Quảng Châu",
+          "noiDung": "Nhờ người quen order giúp được, khỏi tự đi.",
+          "nguon": "Bản 2.3.20",
+          "tuKhoa": ["order", "quảng châu", "người quen", "nhập hàng", "mua vải"]
         }
       ]
     }

@@ -13,10 +13,10 @@
           "tuKhoa": ["váy", "cưới", "tiệm", "mới"]
         },
         {
-          "ten": "Váy chỉ cho thuê",
-          "noiDung": "Buổi tối vào Kinh doanh gì, chọn mẫu nào chỉ cho thuê.",
-          "nguon": "Bản 2.3.10",
-          "tuKhoa": ["váy", "cưới", "thuê", "mẫu"]
+          "ten": "Số váy bán, số váy cho thuê",
+          "noiDung": "Chọn được mỗi mẫu để bao nhiêu váy bán, bao nhiêu váy cho thuê. Mẫu nào chỉ cho thuê thì chọn ở Buổi tối, Kinh doanh gì.",
+          "nguon": "Bản 2.3.10 và 2.3.20",
+          "tuKhoa": ["váy", "cưới", "thuê", "bán", "mẫu"]
         },
         {
           "ten": "Khách váy cưới thưa dần",
@@ -26,8 +26,8 @@
         },
         {
           "ten": "Showroom váy cưới hai tầng",
-          "noiDung": "Anh Tư xây được. Bản thiết kế thì hỏi mua của người quen làm kiến trúc sư.",
-          "nguon": "Bản 2.3.5",
+          "noiDung": "Anh Tư xây được. Bản thiết kế thì mua của người quen làm kiến trúc sư, từ 40 Thiện cảm là họ bán, càng thân càng rẻ.",
+          "nguon": "Bản 2.3.5 và 2.3.20",
           "tuKhoa": ["showroom", "váy", "cưới", "xây", "kiến", "trúc", "sư", "thiết", "kế"]
         },
         {
@@ -35,6 +35,12 @@
           "noiDung": "Bắt đầu game mới thì chọn được làm nhân viên tiệm váy cưới.",
           "nguon": "Bản 2.3.8",
           "tuKhoa": ["khởi", "nghiệp", "nhân", "viên", "váy", "cưới"]
+        },
+        {
+          "ten": "Nhân viên tiệm váy cưới",
+          "noiDung": "Mức hoa hồng của họ đã đổi, tuyển người thì xem lại.",
+          "nguon": "Bản 2.3.20",
+          "tuKhoa": ["váy", "cưới", "tuyển"]
         }
       ]
     }

@@ -29,6 +29,12 @@
           "noiDung": "Ai cũng thuê được váy cưới, đồ chú rể cho tối cưới và tiệc cưới online.",
           "nguon": "Bản 2.3.1",
           "tuKhoa": ["thuê", "váy", "cưới", "chú", "rể", "tiệc", "cưới"]
+        },
+        {
+          "ten": "Dưỡng thai, ở cữ",
+          "noiDung": "Nhờ người mua đồ giùm được, vẫn vào trong nhà chơi được.",
+          "nguon": "Bản 2.3.20",
+          "tuKhoa": ["dưỡng", "thai", "bầu", "cữ", "sinh", "đồ"]
         }
       ]
     },
@@ -53,6 +59,18 @@
           "noiDung": "Người hẹn vướng việc thì Mét ghi lý do, bỏ hẹn không mất điểm.",
           "nguon": "Bản 2.3.10",
           "tuKhoa": ["bỏ", "hẹn", "hò", "mét", "điểm"]
+        },
+        {
+          "ten": "Thiện cảm 40",
+          "noiDung": "Người quen dừng ở mức này thì rủ đi ăn được. Người quen làm kiến trúc sư thì từ mức này đã bán bản thiết kế, càng thân càng rẻ.",
+          "nguon": "Bản 2.3.20",
+          "tuKhoa": ["thiện", "cảm", "40", "người", "quen", "rủ", "ăn", "kiến", "trúc", "sư", "thiết", "kế"]
+        },
+        {
+          "ten": "Rủ người quen đi chơi",
+          "noiDung": "Các tỉnh có rạp phim. Khu thể thao có sàn nhảy đơn hoặc đôi. Sang tỉnh khác thì rủ được người quen ở đó. Pickleball đánh ván nữa vẫn cùng người đó.",
+          "nguon": "Bản 2.3.20",
+          "tuKhoa": ["rủ", "chơi", "rạp", "phim", "nhảy", "sàn", "pickleball", "thể", "thao", "người", "quen"]
         }
       ]
     },
@@ -61,9 +79,9 @@
       "meo": [
         {
           "ten": "Mua đồ cho nhà",
-          "noiDung": "Mua là có ngay, mua được cả lúc đang bày nhà. Xem nhãn để biết đồ dùng cho nhà mua sẵn hay nhà xây. Nền tường bán lại được.",
-          "nguon": "Bản 2.3.8",
-          "tuKhoa": ["đồ", "nhà", "nội", "thất", "bày", "tường", "mua"]
+          "noiDung": "Mua là có ngay, mua được cả lúc đang bày nhà. Xem nhãn để biết đồ dùng cho nhà mua sẵn hay nhà xây. Nền tường bán lại được. Bảng lắp đồ ẩn được để ướm thử. Thành phố lớn có thêm tiệm Nội thất Vân Mộc.",
+          "nguon": "Bản 2.3.8 và 2.3.20",
+          "tuKhoa": ["đồ", "nhà", "nội", "thất", "bày", "tường", "mua", "vân", "mộc", "ướm"]
         },
         {
           "ten": "Bể cá, phòng ngủ 2",
@@ -73,27 +91,56 @@
         },
         {
           "ten": "Pet shop",
-          "noiDung": "Chỗ mua thú cưng về nuôi trong nhà, không phải loại tiệm để mở. Có poodle, mèo Anh lông dài, Pomeranian, husky.",
-          "nguon": "Bản 2.3.8 và 2.3.10",
-          "tuKhoa": ["pet", "shop", "thú", "cưng", "chó", "nuôi"]
+          "noiDung": "Chỗ mua thú cưng về nuôi trong nhà, không phải loại tiệm để mở. Có chó, mèo và vẹt. Mỗi bé có hai nét tính cách riêng. Không nuôi nữa thì bán lại được cho Pet shop.",
+          "nguon": "Bản 2.3.8, 2.3.10 và 2.3.20",
+          "tuKhoa": ["pet", "shop", "thú", "cưng", "chó", "nuôi", "vẹt", "bán", "lại"]
         },
         {
           "ten": "Giao diện đỡ chói",
           "noiDung": "Vào Tạm nghỉ, Cài đặt, chọn Tối dịu.",
           "nguon": "Bản 2.3.10",
           "tuKhoa": ["giao", "diện", "tối", "chói", "mắt", "cài", "đặt"]
+        },
+        {
+          "ten": "Giá đất tỉnh nhỏ",
+          "noiDung": "Đã lên giá. Lô đã có thì giữ nguyên giá trị.",
+          "nguon": "Bản 2.3.20",
+          "tuKhoa": ["tỉnh", "lên giá"]
         }
       ]
     },
     {
       "ten": "Đi lại, sức khoẻ",
       "meo": [
+        {
+          "ten": "Đi đường xa",
+          "noiDung": "Nhiều nhất 3 chuyến trong 7 ngày, có hẹn thì vẫn đi được. Đi ba ngày liền thì mệt. Từ tỉnh khác về sau giờ đóng cửa thì tính là ngày tiệm vắng chủ.",
+          "nguon": "Bản 2.3.20",
+          "tuKhoa": ["đường", "xa", "tỉnh", "chuyến", "mệt", "vắng", "chủ"]
+        },
         {"ten": "Đi máy bay", "noiDung": "Cần sức khỏe từ 50 trở lên.", "nguon": "Bản 2.3.0", "tuKhoa": ["bay", "sức", "khỏe", "đà", "lạt", "quảng", "châu"]},
         {
           "ten": "Đi thẳng sang tiệm khác",
           "noiDung": "Đang ở TTTM, chợ, hồ câu hoặc kho thì đi thẳng sang tiệm khác được.",
           "nguon": "Bản 2.3.1",
           "tuKhoa": ["di", "chuyển", "tttm", "chợ", "hồ", "câu", "kho"]
+        }
+      ]
+    },
+    {
+      "ten": "Trò may rủi",
+      "meo": [
+        {
+          "ten": "Cờ Tỉ Phú",
+          "noiDung": "Không cần góp tiền, thưởng theo hạng, mỗi ngày 3 ván. Chơi không mất gì.",
+          "nguon": "Bản 2.3.20",
+          "tuKhoa": ["cờ", "tỉ", "tỷ", "phú", "ván", "thưởng"]
+        },
+        {
+          "ten": "Vé số",
+          "noiDung": "Đã ngưng bán cả vé số và Vietlottttt. Vé mua từ trước vẫn xổ.",
+          "nguon": "Bản 2.3.20",
+          "tuKhoa": ["vé", "số", "vietlott", "xổ"]
         }
       ]
     }

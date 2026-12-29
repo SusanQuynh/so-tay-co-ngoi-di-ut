@@ -65,9 +65,9 @@
         },
         {
           "ten": "Chọn mặt hàng",
-          "noiDung": "Buổi tối bật tắt Lan hồ điệp, Cây cảnh, Hoa lụa. Bỏ lan hay cây cảnh thì khách các thứ còn lại đông thêm 20%. Bỏ lan là mất hợp đồng lớn, bỏ cây cảnh là mất khách thuê cây.",
-          "nguon": "Hướng dẫn trong game",
-          "tuKhoa": ["mặt hàng", "hoa lụa", "bán gì"]
+          "noiDung": "Buổi tối bật tắt Lan hồ điệp, Cây cảnh, Hoa lụa. Bỏ lan hay cây cảnh thì khách các thứ còn lại đông thêm 20%. Bỏ lan là mất hợp đồng lớn, bỏ cây cảnh là mất khách thuê cây. Chọn bán từng cỡ chậu cũng được.",
+          "nguon": "Hướng dẫn trong game, bản 2.3.20",
+          "tuKhoa": ["mặt hàng", "hoa lụa", "bán gì", "cỡ chậu"]
         },
         {
           "ten": "Hết hạn thuê",
@@ -644,7 +644,18 @@
         "nhom": "Cắm kim tiền, cây xanh"
       },
       {
-        "tu": ["cắm lan vòm", "cắm chậu vòm", "cắm chậu lan vòm", "cắm vòm", "ghép lan vòm", "ghép chậu vòm", "ghép chậu lan vòm", "ghép vòm", "lan vòm", "chậu vòm"],
+        "tu": [
+          "cắm lan vòm",
+          "cắm chậu vòm",
+          "cắm chậu lan vòm",
+          "cắm vòm",
+          "ghép lan vòm",
+          "ghép chậu vòm",
+          "ghép chậu lan vòm",
+          "ghép vòm",
+          "lan vòm",
+          "chậu vòm"
+        ],
         "nhom": "Chậu vòm"
       }
     ]

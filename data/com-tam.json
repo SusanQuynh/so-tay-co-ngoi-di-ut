@@ -202,9 +202,9 @@
         },
         {
           "ten": "Đổi thực đơn",
-          "noiDung": "Nút Thực đơn ở tab Buổi tối, có tác dụng từ sáng mai. Giá từ 50% tới 200% giá chợ. Bỏ một món thì khoảng nửa số khách gọi món đó sẽ đi.",
-          "nguon": "Hướng dẫn trong game",
-          "tuKhoa": ["thực đơn", "menu", "bỏ món"]
+          "noiDung": "Bật tắt món được ngay lúc đang bán. Đổi giá thì vào nút Thực đơn ở tab Buổi tối, từ 50% tới 200% giá chợ, có tác dụng từ sáng mai. Bỏ một món thì khoảng nửa số khách gọi món đó sẽ đi.",
+          "nguon": "Hướng dẫn trong game, bản 2.3.20",
+          "tuKhoa": ["thực đơn", "menu", "bỏ món", "tắt món", "hết món"]
         },
         {"ten": "Xá xíu", "noiDung": "Phải bật ở Thực đơn mới bán. Xá xíu nhập theo khay nên đĩa tối đa 4 sao.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["xá xíu"]}
       ]
