@@ -1,40 +1,455 @@
 {
   "ten": "Trà sữa",
   "tiem": "tra",
-  "conThieu": "Chưa có hướng dẫn trong game cho tiệm này. Chụp mục Hướng dẫn của tiệm gửi vào để bổ sung.",
-  "meo": [],
+  "ghiChu": "Trong game là Tiệm trà nho nhỏ. Giá món là giá chợ ở tỉnh, đô thị và thành phố lớn cao hơn.",
+  "meo": [
+    {
+      "ten": "Sáng: trân châu trước",
+      "noiDung": "Từ 6 giờ vào bếp bật nồi trân châu trước vì lâu nhất. Trong lúc chờ thì ủ trà, pha bình. 8 giờ mới có khách.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": ["buổi sáng", "chuẩn bị", "mỗi ngày"]
+    },
+    {
+      "ten": "Trong ngày: canh trà và trân châu",
+      "noiDung": "Trà để bình quá 4 tiếng là cũ, nấu nồi mới. Trân châu ngon nhất mấy tiếng đầu, đừng vớt mẻ mới vào khay còn mẻ cũ.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": ["mỗi ngày", "trà cũ"]
+    },
+    {
+      "ten": "Chiều: giờ tan trường",
+      "noiDung": "Ngày đi học đông nhất lúc này. Một người pha không kịp thì thuê thêm, tối đa 4 người.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": ["tan trường", "mỗi ngày", "đông khách"]
+    },
+    {
+      "ten": "Tối: nhập hàng, pha sẵn",
+      "noiDung": "Nhập nguyên liệu cho sáng mai. Vào Bếp tối pha sẵn bình matcha, khoai môn, sữa tươi, kem cheese.",
+      "nguon": "Rút ra từ hướng dẫn trong game",
+      "tuKhoa": ["buổi tối", "mỗi ngày", "nhập hàng"]
+    }
+  ],
   "nhom": [
     {
-      "ten": "Mở tiệm",
+      "ten": "Thực đơn và giá",
       "meo": [
         {
-          "ten": "Khởi nghiệp bằng tiệm trà",
-          "noiDung": "Bắt đầu game mới thì chọn được tiệm trà nho nhỏ làm tiệm đầu tiên.",
-          "nguon": "Bản 2.3.5",
-          "tuKhoa": ["khởi nghiệp", "tiệm đầu", "mở tiệm"]
+          "ten": "Bảng giá trà sữa",
+          "noiDung": "Ly M / ly L: trân châu 25k / 30k; hoàng kim, matcha, khoai môn 28k / 33k; hồng trà kem cheese, trà đào cam sả 30k / 35k; sữa tươi đường đen 32k / 38k; thập cẩm 35k / 40k.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["thực đơn", "giá món", "bảng giá", "giá bán"]
+        },
+        {
+          "ten": "Trà sữa trân châu",
+          "noiDung": "M 25k, L 30k. Trà sữa, trân châu đen, lắc đều.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["công thức", "trân châu"]
+        },
+        {
+          "ten": "Trà sữa hoàng kim",
+          "noiDung": "M 28k, L 33k. Trà sữa, trân châu hoàng kim, lắc đều.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["công thức", "hoàng kim"]
+        },
+        {
+          "ten": "Trà sữa thập cẩm",
+          "noiDung": "M 35k, L 40k. Trà sữa, trân châu đen, trân châu trắng, pudding, thạch dừa, lắc đều.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["công thức", "thập cẩm"]
+        },
+        {"ten": "Trà sữa matcha", "noiDung": "M 28k, L 33k. Matcha sữa, lắc đều.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["công thức", "matcha"]},
+        {"ten": "Trà sữa khoai môn", "noiDung": "M 28k, L 33k. Khoai môn, lắc đều.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["công thức", "khoai môn"]},
+        {
+          "ten": "Hồng trà kem cheese",
+          "noiDung": "M 30k, L 35k. Hồng trà, kem cheese, không lắc.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["công thức", "hồng trà", "kem cheese"]
+        },
+        {
+          "ten": "Sữa tươi trân châu đường đen",
+          "noiDung": "M 32k, L 38k. Quệt đường đen lên thành ly lúc ly còn trống, rồi sữa tươi, trân châu đen. Không lắc.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["công thức", "sữa tươi", "đường đen"]
+        },
+        {
+          "ten": "Trà đào cam sả",
+          "noiDung": "M 30k, L 35k. Trà đào, đào miếng, lắc đều.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["công thức", "trà đào", "cam sả"]
+        },
+        {
+          "ten": "Topping gọi thêm",
+          "noiDung": "6–8k mỗi thứ. Khách gọi thêm kem cheese thì đừng lắc. Tắt bớt topping thì không ai bỏ về, món có sẵn topping đó vẫn bán.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["topping", "gọi thêm"]
+        },
+        {
+          "ten": "Đặt giá ly trà",
+          "noiDung": "Đúng giá chợ thì không ai chê đắt. Rẻ hơn thì đông hơn. Đắt hơn thì có người thôi mua, tỉnh nhỏ khó tính hơn. Sao cao, nội thất đẹp thì khách chịu giá hơn.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["giá bán", "đặt giá", "tăng giá", "bán đắt"]
+        },
+        {
+          "ten": "Thôi bán một món",
+          "noiDung": "Vào ô Menu ở thẻ tiệm, tab Buổi tối, áp dụng từ sáng mai. Phải còn ít nhất một món. Khách gọi trúng món đã tắt thì có người đổi món, có người đi, không chấm sao.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["thôi bán", "tắt món", "menu"]
         }
       ]
     },
     {
-      "ten": "Cách làm",
+      "ten": "Pha một ly",
       "meo": [
         {
-          "ten": "Chuẩn bị buổi sáng",
-          "noiDung": "Nấu trân châu, ủ trà trước khi mở cửa.",
-          "nguon": "Trang chính thức",
-          "tuKhoa": ["trân châu", "buổi sáng", "cách làm"]
+          "ten": "Xem cách pha",
+          "noiDung": "Đang cầm ly thì bấm Menu ở thanh đáy: hiện từng bước, mấy nhấn đường, mấy muỗng đá, rót tới đâu.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cách pha", "cách làm", "pha trà", "pha ly"]
         },
         {
-          "ten": "Pha từng ly",
-          "noiDung": "Làm đúng size, độ ngọt, đá và topping khách gọi.",
-          "nguon": "Trang chính thức",
-          "tuKhoa": ["pha", "topping", "size", "cách làm"]
+          "ten": "Lấy ly",
+          "noiDung": "Chạm ống ly M hoặc L. Có phiếu chờ cùng cỡ thì ly tự dán số phiếu. Không có phiếu thì pha sẵn được, gán sau.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["lấy ly", "pha sẵn"]
         },
         {
-          "ten": "Giờ tan trường",
-          "noiDung": "Đông khách. Thuê thêm người pha cho kịp.",
-          "nguon": "Trang chính thức",
-          "tuKhoa": ["tan trường", "người pha", "nhân viên"]
+          "ten": "Múc topping",
+          "noiDung": "Mỗi lần chạm là một muỗng. Hết giữa ngày thì chạm khay để đổ hũ mới. Hết cả khay lẫn kho thì hôm đó khách không gọi thêm món ấy.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["topping", "múc"]
+        },
+        {
+          "ten": "Đường và đá",
+          "noiDung": "Theo phiếu, số nhấn và số xúc xem ở nút Menu. Ly L thêm một nhấn đường. Ly dập xong để lâu thì đá tan.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["đường", "ít đá", "nhiều đá", "độ ngọt"]
+        },
+        {
+          "ten": "Rót trà",
+          "noiDung": "Giữ bình tới khoảng 9/10 ly. Món kem cheese: nền 8/10, kem phủ gần miệng. Quá miệng là tràn.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["rót", "tràn", "vơi"]
+        },
+        {
+          "ten": "Dập nắp",
+          "noiDung": "Ngắn quá thì hở nắp, lâu quá cháy màng. Máy dập tự động 6,5 triệu ở TTTM, gian Kinh doanh, mỗi tiệm một máy: đặt ly vào là kín.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["dập nắp", "máy dập"]
+        },
+        {
+          "ten": "Lắc và đưa khách",
+          "noiDung": "Vuốt lên xuống để lắc. Không lắc hồng trà kem cheese và sữa tươi trân châu đường đen. Kéo ly lên khách hoặc chạm khách để đưa.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["lắc", "đưa khách"]
+        }
+      ]
+    },
+    {
+      "ten": "Chấm sao",
+      "meo": [
+        {
+          "ten": "Lỗi trừ nặng",
+          "noiDung": "Sai nền, thiếu topping chính. Thiếu hoặc thừa topping khác thì trừ ít.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["sao", "chấm", "trừ"]
+        },
+        {
+          "ten": "Lỗi trân châu",
+          "noiDung": "Sống lõi, nhão, dính cục hoặc để lâu bị cứng. Vớt mẻ mới vào khay còn mẻ cũ thì cả khay mang lỗi mẻ cũ.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["sao", "trân châu", "lỗi"]
+        },
+        {
+          "ten": "Lỗi vị và ly",
+          "noiDung": "Ngọt quá, nhạt quá, sai đá, trà chát hay mất mùi. Ly vơi, tràn, hở nắp, cháy màng, chưa lắc, chờ lâu.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["sao", "vị", "lỗi"]
+        },
+        {
+          "ten": "Sao của tiệm",
+          "noiDung": "Tính theo các lượt gần đây. Trên 3 sao thì đông hơn, dưới 3 thì vắng. Khách chờ lâu bỏ về chấm 1 sao. Xem lời khách ở chip sao trên thẻ tiệm buổi tối.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["sao", "đánh giá"]
+        },
+        {
+          "ten": "Khách rủ bạn",
+          "noiDung": "Ly từ 4 sao thì có khi vài hôm sau khách rủ bạn tới. Hôm đó tiệm nghỉ thì bạn không tới.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["rủ bạn", "sao"]
+        }
+      ]
+    },
+    {
+      "ten": "Bếp sau, bếp tối",
+      "meo": [
+        {
+          "ten": "Vào bếp sau",
+          "noiDung": "Chọn Làm việc khác, Vào bếp. Đồng hồ ở quầy vẫn chạy. Hàng thẻ dưới chân bếp là việc hôm nay, tích xanh là đủ dùng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["bếp sau", "vào bếp"]
+        },
+        {
+          "ten": "Nấu trân châu",
+          "noiDung": "Vặn núm, nước sôi mới đổ túi, chưa sôi thì bột tan. Khuấy đều tay lúc còn sống. Lõi trắng nhỏ dần, chín thì vớt sang khay.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["trân châu", "nấu", "cách làm"]
+        },
+        {
+          "ten": "Ủ trà",
+          "noiDung": "Nước sôi thì thả rổ, ủ vừa đủ, lâu quá là chát. Nhấc rổ rồi rót vào đúng bình. Món bán chậm hoặc gần hết ngày thì đổi sang Nửa nồi cho đỡ phí.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["ủ trà", "nồi trà", "nửa nồi", "cách làm"]
+        },
+        {
+          "ten": "Bình bột, bình kem",
+          "noiDung": "Matcha, khoai môn, sữa tươi: chạm bình để pha đầy. Chạm bình kem để đánh mẻ kem cheese mới.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["matcha", "khoai môn", "sữa tươi", "kem cheese", "bình"]
+        },
+        {
+          "ten": "Pha sẵn buổi tối",
+          "noiDung": "Bình matcha, khoai môn, sữa tươi, kem cheese để tủ mát qua đêm được. Trân châu và trà thì phải nấu trong ngày.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["bếp tối", "pha sẵn", "qua đêm"]
+        },
+        {
+          "ten": "Bỏ mẻ nấu dở",
+          "noiDung": "Ở bếp sau bấm nút kho góc phải, chạm dấu X rồi Đổ bỏ. Nguyên liệu đã dùng thì mất.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nấu dở", "đổ bỏ"]
+        }
+      ]
+    },
+    {
+      "ten": "Nhập hàng, chốt sổ",
+      "meo": [
+        {
+          "ten": "Hàng mau hỏng",
+          "noiDung": "Sữa tươi, kem cheese, pudding, bột matcha: nhập vừa đủ dùng. Trà, bột khác, đồ ngâm, siro, đường để được lâu, mua nhiều cũng được.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nhập hàng", "nguyên liệu", "hạn", "hỏng"]
+        },
+        {
+          "ten": "Mua sỉ trà sữa ở Quảng Châu",
+          "noiDung": "Chợ đầu mối, gian Trà sữa, bán theo thùng, rẻ hơn hẳn. Vài ngày mới tới, cước theo ký, hạn tính từ ngày mua. Không bán đồ mau hỏng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["quảng châu", "mua sỉ", "nhập hàng", "nguyên liệu"]
+        },
+        {
+          "ten": "Đá, ga, điện",
+          "noiDung": "Đá 30k một bao, có người giao, khỏi nhập, thừa thì tan. Ga và điện trả lúc chốt sổ.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["đá", "ga", "điện", "chi phí"]
+        },
+        {
+          "ten": "Qua đêm còn gì",
+          "noiDung": "Trân châu, trà đã nấu thì đổ bỏ. Bình bột, bình kem giữ được một đêm. Khay topping dùng thêm vài ngày; hoàng kim, pudding, khúc bạch mau hỏng hơn.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chốt sổ", "qua đêm", "hạn", "khay"]
+        },
+        {
+          "ten": "Trợ lý nhập đồ trà",
+          "noiDung": "Bật Tự nhập hàng rồi chọn chip tiệm trà. Trợ lý đặt theo lượng khách, lấy đồ ở kho thuê trước rồi mới mua thêm.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["trợ lý", "nhập hàng", "tự nhập"]
+        }
+      ]
+    },
+    {
+      "ten": "Người pha",
+      "meo": [
+        {
+          "ten": "Thuê người pha",
+          "noiDung": "Tối đa 4 người. Đăng tin tối nay thì sáng mai có hồ sơ. Họ lo luôn bếp sau.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["người pha", "thuê người", "nhân viên"]
+        },
+        {
+          "ten": "Nên tuyển người pha nào",
+          "noiDung": "Nhanh nhẹn, khoẻ mạnh, hoà đồng, cẩn thận, khéo tay (khách chấm cao hơn, lương cao hơn). Tránh hay quên, hậu đậu, lề mề, hay ốm.",
+          "nguon": "Rút ra từ hướng dẫn trong game",
+          "tuKhoa": ["người pha", "tính cách", "tuyển", "nhân viên"]
+        },
+        {
+          "ten": "Chủ vắng tiệm trà",
+          "noiDung": "Người pha tự nấu, tự bán, tối đa 4 sao. Không có ai thì tiệm nghỉ tới lúc bạn về. Thiếu hàng họ nhắn qua Mét.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["vắng", "người pha", "4 sao"]
+        },
+        {
+          "ten": "Đứng quầy cùng người pha",
+          "noiDung": "Từ hai người thì một người lo bếp. Bấm Đứng quan sát thì nhường hết cho họ, giờ nhanh gấp 4. Muốn tự làm thì chạm khách, chọn Để tôi làm.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["người pha", "quan sát", "đứng quầy"]
+        },
+        {
+          "ten": "Chuyển người pha",
+          "noiDung": "Chỉ chuyển qua lại giữa các tiệm trà, hẹn ở nhóm Nội bộ trên Mét, sáng mai sang.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chuyển", "người pha"]
+        },
+        {
+          "ten": "Cơm cho người pha",
+          "noiDung": "Bàn ăn nhà còn bát thì người pha ăn cơm nhà, khỏi tiền cơm. Vào bếp nhà giữa giờ bán thì tiệm tạm dừng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["cơm", "ăn trưa", "người pha"]
+        }
+      ]
+    },
+    {
+      "ten": "Nội thất, bàn ghế",
+      "meo": [
+        {
+          "ten": "Gỗ sáng, cây xanh",
+          "noiDung": "2,5 triệu + 120k/m². Hợp chị văn phòng, cô gái. Bàn tròn hai ghế 600k, sofa 1,2 triệu, quầy bar ba ghế 1 triệu.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nội thất", "bàn ghế", "gỗ sáng", "văn phòng"]
+        },
+        {
+          "ten": "Đen nhám, gỗ ấm",
+          "noiDung": "3,5 triệu + 150k/m². Hợp sinh viên, cô gái. Bàn tròn 800k, sofa 1,6 triệu, quầy bar 1,3 triệu.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nội thất", "bàn ghế", "đen nhám", "sinh viên"]
+        },
+        {
+          "ten": "Pastel kem hồng",
+          "noiDung": "4,5 triệu + 180k/m². Hợp học sinh, cô gái. Bàn tròn 1 triệu, sofa 2 triệu, quầy bar 1,7 triệu.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["nội thất", "bàn ghế", "pastel", "học sinh"]
+        },
+        {
+          "ten": "Kê bàn ghế tiệm trà",
+          "noiDung": "Buổi tối vào Bên trong tiệm, chạm ô nét đứt. Chỗ rộng thì kê được nhiều hơn. Sàn sang vẫn kê bàn rẻ được. Chưa kê thì khách chỉ mua mang đi.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["bàn ghế", "kê", "nội thất"]
+        },
+        {
+          "ten": "Khách ngồi lại",
+          "noiDung": "Có nội thất thì tốp ghé đông người hơn. Hết ghế thì tốp muốn ngồi đi chỗ khác.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["ngồi lại", "hết ghế", "bàn ghế"]
+        },
+        {
+          "ten": "Dọn bàn",
+          "noiDung": "Có khách ngồi thì tròn giờ sau một người pha đi dọn một lúc, không pha được.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["dọn bàn", "người pha"]
+        },
+        {
+          "ten": "Đổi kiểu nội thất",
+          "noiDung": "Đồ cũ thanh lý nửa giá, trừ vào tiền kiểu mới. Trả mặt bằng cũng thanh lý nửa giá.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["đổi kiểu", "thanh lý", "nội thất"]
+        }
+      ]
+    },
+    {
+      "ten": "Đơn Sốp pi, Fakebuc, đơn lớn",
+      "meo": [
+        {
+          "ten": "Đơn Sốp pi trà sữa",
+          "noiDung": "Đơn thường nhiều ly. Phiếu in trước giờ lấy, càng nhiều ly càng báo sớm. Shipper chờ không nổi thì đơn huỷ, gian tụt điểm. Sàn ăn 25%.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["sốp pi", "shipper", "nhận đơn"]
+        },
+        {
+          "ten": "Đơn Fakebuc trà sữa",
+          "noiDung": "Khách nhắn trang đặt vài ly tới cả lớp, hẹn mai hoặc ngày kia, tự tới lấy. Quầy làm một túi một lúc nên không nhận được hai đơn sát giờ.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["fakebuc", "nhận đơn"]
+        },
+        {
+          "ten": "Lỡ hẹn đơn trà",
+          "noiDung": "Tiệm nghỉ hoặc làm không kịp thì bị mấy lượt 1 sao, dễ bị chê trên Fakebuc.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["lỡ hẹn", "1 sao"]
+        },
+        {
+          "ten": "Trợ lý nhận đơn trà",
+          "noiDung": "Bật Nhận đơn online, chọn chip tiệm trà thì trợ lý báo giá tin nhắn trang. Bài trên bảng tin thì bạn tự báo giá.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["trợ lý", "nhận đơn", "fakebuc"]
+        },
+        {
+          "ten": "Đơn lớp học, văn phòng",
+          "noiDung": "Tiệm có tiếng thì lớp trưởng, chị văn phòng ghé đặt cho cả lớp, cả phòng. Làm ngon thì thành mối quen, lỡ hẹn thì mất mối và mang tiếng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["đơn lớn", "lớp học", "công ty", "nhận đơn"]
+        },
+        {
+          "ten": "KOL ghé quầy trà",
+          "noiDung": "Ly ngon thì mấy hôm sau đông hẳn. Ly dở hoặc để chờ lâu thì khách thưa đi.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["kol", "nổi tiếng"]
+        }
+      ]
+    },
+    {
+      "ten": "Mở tiệm, chọn chỗ",
+      "meo": [
+        {
+          "ten": "Tiền dựng tiệm trà",
+          "noiDung": "12 triệu + 80k/m², cộng hàng lúc nhận quầy chừng 1,2 triệu. Đã có máy dập nắp, tủ mát, bếp ga, sáu bình ủ. Những ngày thợ làm được miễn tiền thuê.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["tiền dựng", "mở tiệm", "xây"]
+        },
+        {
+          "ten": "Chỗ hợp tiệm trà",
+          "noiDung": "Gần trường, phố đi bộ, khu trọ, khu văn phòng thì đông. Trong hẻm, gần chùa thì vắng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["chỗ", "vị trí", "mặt bằng"]
+        },
+        {
+          "ten": "Giờ bán trà",
+          "noiDung": "8 giờ tới 21 giờ. Trưa có chị văn phòng, chiều tan trường, tối có sinh viên. Bấm Mở quán sớm thì chỉ lác đác vài tốp.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["giờ bán", "mở cửa", "giờ"]
+        },
+        {
+          "ten": "Mưa nắng ở tiệm trà",
+          "noiDung": "Ngày nắng, tháng nóng đông thêm. Mưa bão thì vắng, mưa chiều vắng hơn mưa sáng.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["mưa", "nắng", "bão", "thời tiết"]
+        },
+        {
+          "ten": "Khách tới theo tốp",
+          "noiDung": "Mỗi người một ly. Trước quầy chỉ đứng được vài tốp, đông quá thì khách đi qua, chờ lâu thì bỏ về.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["tốp", "chờ lâu", "đông khách"]
+        },
+        {
+          "ten": "Mấy ngày đầu bán trà",
+          "noiDung": "Hai ngày khai trương hàng xóm ghé ủng hộ. 14 ngày đầu khách đông hơn thường. Sau đó mỗi tuần thêm chút khách.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["khai trương", "ngày đầu", "tiệm mới"]
+        }
+      ]
+    },
+    {
+      "ten": "Khởi nghiệp bằng tiệm trà",
+      "meo": [
+        {
+          "ten": "Dì Út giao tiệm trà",
+          "noiDung": "Chọn tiệm trà lúc mở ván thì có sẵn tiệm 72 m² và 2 triệu vốn, khỏi thuê, khỏi dựng. Ván này không có sạp hoa.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["khởi nghiệp", "dì út", "mở ván", "tiệm đầu"]
+        },
+        {
+          "ten": "Có sẵn những gì",
+          "noiDung": "Quầy, 8 món, 3 bộ bàn ghế (6 chỗ), hàng ngày đầu và 100 bộ ly. Tối ngày đầu nhớ nhập nguyên liệu cho sáng mai.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["khởi nghiệp", "có sẵn"]
+        },
+        {
+          "ten": "Sắm thêm cho tiệm 72 m²",
+          "noiDung": "Tối đa 9 bộ bàn ghế, 600k tới 2 triệu mỗi bộ. Sửa sàn, tường cả tiệm từ 11,1 tới 17,5 triệu. Tiệm không có lên cấp.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["khởi nghiệp", "bàn ghế", "lên cấp"]
+        },
+        {
+          "ten": "Tiền nhà cô Năm",
+          "noiDung": "1,2 triệu mỗi tuần, thành phố lớn đắt hơn, tỉnh nhỏ rẻ hơn. Quá hạn chót thì mất mặt bằng, thua ván.",
+          "nguon": "Hướng dẫn trong game",
+          "tuKhoa": ["tiền nhà", "cô năm", "tiền thuê", "khởi nghiệp"]
         }
       ]
     }

@@ -41,7 +41,7 @@
       "kemThem": {"ten": "nồi cơm", "gia": 1},
       "cachLam": "Nồi cơm bắt buộc, mua thêm 1 triệu. Chỉ bạn tự nướng với đồ tự làm mới lên 5 sao."
     },
-    {"id": "tra", "ten": "Trà nho nhỏ", "von": 14.7, "ngay": 3, "phongDoan": true, "diem": {"truong": 2, "tro": 2, "vp": 2, "hem": -2}, "tuKhoa": ["trà sữa", "trà nho nhỏ", "tiệm trà"]},
+    {"id": "tra", "ten": "Trà nho nhỏ", "von": 14.7, "ngay": 3, "diem": {"truong": 3, "bo": 2, "tro": 2, "vp": 2, "chua": -1, "hem": -2}, "tuKhoa": ["trà sữa", "trà nho nhỏ", "tiệm trà", "trà đào", "hồng trà"], "vonDung": {"goc": 13.25, "moiM2": 0.08}},
     {"id": "may", "ten": "May áo dài", "von": 19.5, "ngay": 3, "phongDoan": true, "diem": {"dc": 2, "cho": 2, "bo": -1.5, "goc": -1, "mt": -1, "hem": -1}, "tuKhoa": ["tiệm may", "áo dài"]},
     {"id": "nuoc", "ten": "Quán nước miền Tây", "von": 19.5, "ngay": 8, "phongDoan": true, "diem": {"dc": 2, "cho": 2, "truong": 2, "bo": -1.5, "hem": -1}, "tuKhoa": ["quán nước", "tiệm nước"]},
     {"id": "banh", "ten": "Bánh kem", "von": 27.1, "ngay": 6, "phongDoan": true, "diem": {"dc": 2, "truong": 2, "vp": 2, "hem": -2}, "tuKhoa": ["bánh kem"]},
