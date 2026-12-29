@@ -13,6 +13,12 @@
           "tuKhoa": ["con", "đi", "học", "trường", "đăng", "ký", "đưa", "đón", "mầm", "non"]
         },
         {
+          "ten": "Ai trông con",
+          "noiDung": "Vợ, chồng đi học hay đi làm cả ngày thì không tính là trông con. Phải lo người khác trông.",
+          "nguon": "Bản 2.3.8",
+          "tuKhoa": ["trông", "con", "vợ", "chồng"]
+        },
+        {
           "ten": "Nhãn của con ở trường",
           "noiDung": "Cho con đi học đều thì có nhãn Chuyên cần, Học giỏi.",
           "nguon": "Bản 2.3.5",
@@ -23,6 +29,47 @@
           "noiDung": "Ai cũng thuê được váy cưới, đồ chú rể cho tối cưới và tiệc cưới online.",
           "nguon": "Bản 2.3.1",
           "tuKhoa": ["thuê", "váy", "cưới", "chú", "rể", "tiệc", "cưới"]
+        }
+      ]
+    },
+    {
+      "ten": "Tình cảm",
+      "meo": [
+        {
+          "ten": "Giữ người yêu",
+          "noiDung": "Lâu không đi chơi cùng thì người yêu có thể xao lòng. Đi pickleball với người khác thì người yêu ghen, nhưng không chia tay ngay.",
+          "nguon": "Bản 2.3.8",
+          "tuKhoa": ["người", "yêu", "hẹn", "hò", "ghen", "chia", "tay", "pickleball"]
+        },
+        {
+          "ten": "Lỡ duyên",
+          "noiDung": "Người mình thích có thể bị người khác tán mất, đừng để lâu.",
+          "nguon": "Bản 2.3.8",
+          "tuKhoa": ["thích", "tán", "duyên", "hẹn", "hò"]
+        },
+        {"ten": "Làm mối", "noiDung": "Hai người bạn có thể thành đôi, có khi nhờ bạn làm mối.", "nguon": "Bản 2.3.8", "tuKhoa": ["bạn", "mối", "đôi"]}
+      ]
+    },
+    {
+      "ten": "Nhà cửa",
+      "meo": [
+        {
+          "ten": "Mua đồ cho nhà",
+          "noiDung": "Mua là có ngay, mua được cả lúc đang bày nhà. Xem nhãn để biết đồ dùng cho nhà mua sẵn hay nhà xây. Nền tường bán lại được.",
+          "nguon": "Bản 2.3.8",
+          "tuKhoa": ["đồ", "nhà", "nội", "thất", "bày", "tường", "mua"]
+        },
+        {
+          "ten": "Bể cá, phòng ngủ 2",
+          "noiDung": "Nhà riêng đặt được bể cá nhỏ và cá cảnh. Nhà xây có thêm Phòng ngủ 2.",
+          "nguon": "Bản 2.3.8",
+          "tuKhoa": ["bể", "cá", "cảnh", "phòng", "ngủ", "nhà"]
+        },
+        {
+          "ten": "Pet shop",
+          "noiDung": "Đã mở cửa. Chưa rõ là chỗ mua thú cưng hay loại tiệm bạn mở được.",
+          "nguon": "Bản 2.3.8",
+          "tuKhoa": ["pet", "shop", "thú", "cưng", "chó"]
         }
       ]
     },

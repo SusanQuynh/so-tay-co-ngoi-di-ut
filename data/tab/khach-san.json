@@ -20,6 +20,12 @@
           "tuKhoa": ["mua đất", "sổ đỏ"]
         },
         {
+          "ten": "Bán lại đất",
+          "noiDung": "Đất có sổ đỏ thì bán lại được, vào Tài sản.",
+          "nguon": "Bản 2.3.8",
+          "tuKhoa": ["bán đất", "sổ đỏ", "tài sản", "đất"]
+        },
+        {
           "ten": "Quen môi giới",
           "noiDung": "Có số môi giới thì được báo lô, giữ riêng 1 tuần. Người thật thà bớt 8–15%, người ham tiền thổi giá 15–30%.",
           "nguon": "Cẩm nang",

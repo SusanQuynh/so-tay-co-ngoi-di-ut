@@ -17,6 +17,12 @@
           "noiDung": "Anh Tư xây được. Bản thiết kế thì hỏi mua của người quen làm kiến trúc sư.",
           "nguon": "Bản 2.3.5",
           "tuKhoa": ["showroom", "váy", "cưới", "xây", "kiến", "trúc", "sư", "thiết", "kế"]
+        },
+        {
+          "ten": "Khởi nghiệp ở tiệm váy cưới",
+          "noiDung": "Bắt đầu game mới thì chọn được làm nhân viên tiệm váy cưới.",
+          "nguon": "Bản 2.3.8",
+          "tuKhoa": ["khởi", "nghiệp", "nhân", "viên", "váy", "cưới"]
         }
       ]
     }
