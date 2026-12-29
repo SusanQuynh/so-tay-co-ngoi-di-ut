@@ -13,6 +13,18 @@
           "tuKhoa": ["váy", "cưới", "tiệm", "mới"]
         },
         {
+          "ten": "Váy chỉ cho thuê",
+          "noiDung": "Buổi tối vào Kinh doanh gì, chọn mẫu nào chỉ cho thuê.",
+          "nguon": "Bản 2.3.10",
+          "tuKhoa": ["váy", "cưới", "thuê", "mẫu"]
+        },
+        {
+          "ten": "Khách váy cưới thưa dần",
+          "noiDung": "Tiệm chạy lâu, sổ đã nhiều đám thì khách mới bớt đi.",
+          "nguon": "Bản 2.3.10",
+          "tuKhoa": ["váy", "cưới", "thưa"]
+        },
+        {
           "ten": "Showroom váy cưới hai tầng",
           "noiDung": "Anh Tư xây được. Bản thiết kế thì hỏi mua của người quen làm kiến trúc sư.",
           "nguon": "Bản 2.3.5",

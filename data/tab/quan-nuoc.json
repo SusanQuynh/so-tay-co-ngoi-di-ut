@@ -26,6 +26,17 @@
           "tuKhoa": ["khách sạn", "đậu xe", "chỗ bán"]
         }
       ]
+    },
+    {
+      "ten": "Kho hàng",
+      "meo": [
+        {
+          "ten": "Kho quán nước",
+          "noiDung": "Từ bản 2.3.10 kho chứa được nhiều hơn hẳn.",
+          "nguon": "Bản 2.3.10",
+          "tuKhoa": ["kho", "nhập hàng", "trữ hàng"]
+        }
+      ]
     }
   ]
 }

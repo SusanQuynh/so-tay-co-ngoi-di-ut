@@ -47,7 +47,13 @@
           "nguon": "Bản 2.3.8",
           "tuKhoa": ["thích", "tán", "duyên", "hẹn", "hò"]
         },
-        {"ten": "Làm mối", "noiDung": "Hai người bạn có thể thành đôi, có khi nhờ bạn làm mối.", "nguon": "Bản 2.3.8", "tuKhoa": ["bạn", "mối", "đôi"]}
+        {"ten": "Làm mối", "noiDung": "Hai người bạn có thể thành đôi, có khi nhờ bạn làm mối.", "nguon": "Bản 2.3.8", "tuKhoa": ["bạn", "mối", "đôi"]},
+        {
+          "ten": "Bỏ hẹn",
+          "noiDung": "Người hẹn vướng việc thì Mét ghi lý do, bỏ hẹn không mất điểm.",
+          "nguon": "Bản 2.3.10",
+          "tuKhoa": ["bỏ", "hẹn", "hò", "mét", "điểm"]
+        }
       ]
     },
     {
@@ -61,15 +67,21 @@
         },
         {
           "ten": "Bể cá, phòng ngủ 2",
-          "noiDung": "Nhà riêng đặt được bể cá nhỏ và cá cảnh. Nhà xây có thêm Phòng ngủ 2.",
-          "nguon": "Bản 2.3.8",
+          "noiDung": "Nhà riêng đặt được bể cá nhỏ và cá cảnh. Bể cá to liền tủ mua ở Nội Thất Hiên Nhà. Nhà xây có thêm Phòng ngủ 2.",
+          "nguon": "Bản 2.3.8 và 2.3.10",
           "tuKhoa": ["bể", "cá", "cảnh", "phòng", "ngủ", "nhà"]
         },
         {
           "ten": "Pet shop",
-          "noiDung": "Đã mở cửa. Chưa rõ là chỗ mua thú cưng hay loại tiệm bạn mở được.",
-          "nguon": "Bản 2.3.8",
-          "tuKhoa": ["pet", "shop", "thú", "cưng", "chó"]
+          "noiDung": "Chỗ mua thú cưng về nuôi trong nhà, không phải loại tiệm để mở. Có poodle, mèo Anh lông dài, Pomeranian, husky.",
+          "nguon": "Bản 2.3.8 và 2.3.10",
+          "tuKhoa": ["pet", "shop", "thú", "cưng", "chó", "nuôi"]
+        },
+        {
+          "ten": "Giao diện đỡ chói",
+          "noiDung": "Vào Tạm nghỉ, Cài đặt, chọn Tối dịu.",
+          "nguon": "Bản 2.3.10",
+          "tuKhoa": ["giao", "diện", "tối", "chói", "mắt", "cài", "đặt"]
         }
       ]
     },
