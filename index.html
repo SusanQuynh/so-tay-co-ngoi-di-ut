@@ -90,17 +90,17 @@ main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 <div><h2>Hướng dẫn chi tiết</h2><p class="s" id="p-st-hd"></p><div class="gd" id="st-guide" style="margin-top:12px"></div></div></div></section>
 <style>.loc{display:grid;gap:8px;margin-top:8px}.loc .lb,.loc label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}.loc .chips{gap:6px}.loc .chips button{padding:4px 12px}.loc .o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}.loc [aria-invalid=true]{border-color:var(--pink)}.loc .o>button{grid-column:1/-1}
 .kq{background:var(--soft);border-radius:14px;padding:12px 14px;margin:12px 0 8px;display:grid;gap:4px}</style>
-<section id="v-lan" hidden><div class="two"><div><h2 id="loc-h"></h2><p class="s" id="loc-hd"></p>
+<section id="v-chon-lan" hidden><div class="two"><div><h2 id="loc-h"></h2><p class="s" id="loc-hd"></p>
 <div class="loc"><div><span class="lb" id="lb-loai"></span><div class="chips" id="loc-loai" role="group" aria-labelledby="lb-loai"></div></div>
 <div><span class="lb" id="lb-chau"></span><div class="chips" id="loc-chau" role="group" aria-labelledby="lb-chau"></div></div>
 <div id="loc-the-o"><span class="lb" id="lb-the"></span><div class="chips" id="loc-the" role="group" aria-labelledby="lb-the"></div></div>
 <div><span class="lb" id="lb-mau"><small id="loc-toi"></small></span><div class="chips" id="loc-mau" role="group" aria-labelledby="lb-mau"></div></div>
 <div><span class="lb" id="lb-mien"></span><div class="chips" id="loc-mien" role="group" aria-labelledby="lb-mien"></div></div>
 <div class="o"><div><label for="loc-soChau"></label><input id="loc-soChau" inputmode="numeric" autocomplete="off"></div><div><label for="loc-thang"></label><select id="loc-thang"></select></div><div><label for="loc-dem"></label><input id="loc-dem" inputmode="numeric" autocomplete="off"></div><div><label for="loc-bong"></label><input id="loc-bong" inputmode="numeric" autocomplete="off"></div><button id="loc-xoa"></button></div></div>
-<div class="kq" id="loc-kq" aria-live="polite"></div><p class="s" id="loc-gc"></p>
-<h3 style="margin-top:16px" id="loc-bang-h"></h3><table class="tb cols" id="loc-bang"></table><p class="s" style="margin-top:8px" id="loc-bang-gc"></p>
-<div class="gd" style="margin-top:12px"><details><summary id="loc-vs"></summary><div class="tips" id="lan-chon"></div></details></div>
-<h2 style="margin-top:28px" id="h-lan-hangNgay"></h2><div class="tips" id="lan-tips" style="margin-top:12px"></div>
+<div class="kq" id="loc-kq" aria-live="polite"></div><p class="s" id="loc-gc"></p></div>
+<div><h2 id="loc-bang-h"></h2><table class="tb cols" id="loc-bang"></table><p class="s" style="margin-top:8px" id="loc-bang-gc"></p>
+<div class="gd" style="margin-top:12px"><details open><summary id="loc-vs"></summary><div class="tips" id="lan-chon"></div></details></div></div></div></section>
+<section id="v-lan" hidden><div class="two"><div><p style="margin-bottom:16px"><a href="#chon-lan" id="lan-qua" style="color:inherit;font-weight:600"></a></p><h2 id="h-lan-hangNgay"></h2><div class="tips" id="lan-tips" style="margin-top:12px"></div>
 <h2 style="margin-top:28px" id="h-lan-diem"></h2><table class="tb cols chu" id="lan-diem"></table><p class="s" style="margin-top:8px" id="p-lan-diem"></p>
 <h2 style="margin-top:28px" id="h-lan-gia"></h2><table class="tb cols" id="lan-gia"></table><p class="s" style="margin-top:8px" id="p-lan-gia"></p>
 <h2 style="margin-top:28px" id="h-lan-dienTich"></h2><table class="tb cols" id="lan-dung"></table><p class="s" style="margin-top:8px" id="p-lan-dung"></p></div>
@@ -286,7 +286,7 @@ const IDS=['nm','kv','shop','m2','rent','hd','cash','gain'];const fill=()=>IDS.f
 const costs=()=>{$('cost').innerHTML=SH.map(s=>`<label for="c-${esc(s.id)}">${esc(s.n)}</label><input id="c-${esc(s.id)}" data-c="${esc(s.id)}" inputmode="decimal" value="${esc(S.cost[s.id]??vn(s.c))}">`).join('')};
 const art=t=>`<article><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><small>${esc(t[2])}</small></article>`;for(const id in FOOD){$(id+'-tips').innerHTML=FOOD[id].tips.map(art).join('');}
 for(const id in FOOD)if(FOOD[id].groups)$(id+'-guide').innerHTML=FOOD[id].groups.map((g,i)=>`<details${i?'':' open'}><summary>${esc(g[0])}</summary><div class="tips">${g[1].map(t=>`<article><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></article>`).join('')}</div></details>`).join('');
-$('lan-chon').innerHTML=FOOD.lan.them.map(art).join('');
+$('lan-qua').textContent=dMenu.ten['chon-lan'];$('lan-chon').innerHTML=FOOD.lan.them.map(art).join('');
 // bộ lọc cách chọn lan: chỉ giữ trong bộ nhớ, không lưu. thang null là theo tháng đang chọn ở tab Tra hoa
 const LL=dLan.locLan,LOC={loai:LL.loai[0].ma,chau:'',the:'',mau:[],mien:'',thang:null},loc={...LOC};
 $('loc-h').textContent=LL.tieuDe;$('loc-hd').textContent=LL.huongDan;$('loc-gc').textContent=LL.ghiChu;$('loc-bong').placeholder=LL.no.bongMau;

@@ -6,13 +6,14 @@
       "ten": "Các tiệm",
       "tab": ["tiem-hoa", "lan", "com-tam", "xoi", "sieu-thi", "quan-nuoc", "tra-sua", "banh-kem", "kem", "may", "vay-cuoi", "khach-san"]
     },
-    {"ma": "tra", "ten": "Tra cứu", "tab": ["hoa", "nau-an"]},
+    {"ma": "tra", "ten": "Tra cứu", "tab": ["hoa", "chon-lan", "nau-an"]},
     {"ma": "meo", "ten": "Mẹo", "tab": ["meo", "cong-ty", "gia-dinh"]}
   ],
   "ten": {
     "mat-bang": "Chọn tiệm",
     "hoa": "Tra hoa",
     "lan": "Tiệm lan",
+    "chon-lan": "Chọn lan, cây cảnh",
     "com-tam": "Cơm tấm",
     "xoi": "Xôi",
     "sieu-thi": "Siêu thị",
