@@ -13,6 +13,12 @@
       "tuKhoa": ["lễ", "mưa", "bão", "nhập", "hàng", "triều", "cường"]
     },
     {
+      "ten": "Cây thông Noel",
+      "noiDung": "Ông già Noel tặng gấp đôi cây thông tới hết sự kiện.",
+      "nguon": "Bản 2.3.30",
+      "tuKhoa": ["noel", "thông", "giáng", "sinh"]
+    },
+    {
       "ten": "Tiền dự phòng",
       "noiDung": "Tính đủ vốn mở tiệm, 2 tuần tiền thuê và khoảng 1 triệu nhập hàng rồi hãy ký.",
       "nguon": "Phỏng đoán",
@@ -81,8 +87,11 @@
       "tuKhoa": ["nhập hàng", "nguyên liệu"]
     }
   ],
-  "hoiRieng": {"tuKhoa": "váy cưới", "meo": ["Tiệm váy cưới", "Số váy bán, số váy cho thuê", "Nhân viên tiệm váy cưới", "Showroom váy cưới hai tầng", "Thuê đồ cưới"]},
+  "hoiRieng": {
+    "tuKhoa": "váy cưới",
+    "meo": ["Tiệm váy cưới", "Số váy bán, số váy cho thuê", "Nhân viên tiệm váy cưới", "Showroom váy cưới hai tầng", "Thuê đồ cưới"]
+  },
   "nguonKhongGhi": ["Trang chính thức", "Hướng dẫn trong game", "Rút ra"],
-  "ghiChuNguon": "Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.20. Trang chính thức: congoicuadiut.online. Bản 2.3.0, 2.3.1, 2.3.3, 2.3.5, 2.3.8, 2.3.10 và 2.3.20: bảng Có gì mới trong game.",
-  "ghiChuVon": "Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.20. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Lan, xôi, cơm tấm và siêu thị nếu không sửa thì tự tính theo diện tích."
+  "ghiChuNguon": "Cẩm nang: congoicuadiut.my.to, xem ngày 26/12/2026, không ghi phiên bản nên số có thể khác bản 2.3.30. Trang chính thức: congoicuadiut.online. Bản 2.3.0, 2.3.1, 2.3.3, 2.3.5, 2.3.8, 2.3.10, 2.3.20 và 2.3.30: bảng Có gì mới trong game.",
+  "ghiChuVon": "Giá xem ở bản 2.2.9, tuần 15, chỗ 18 m², chưa xem lại ở bản 2.3.30. Giá trong game khác thì sửa tại đây, phần chọn tiệm sẽ tính theo. Lan, xôi, cơm tấm và siêu thị nếu không sửa thì tự tính theo diện tích."
 }

@@ -3,5 +3,17 @@
   "tiem": "gel",
   "conThieu": "Chưa có hướng dẫn trong game cho tiệm này. Chụp mục Hướng dẫn của tiệm gửi vào để bổ sung.",
   "meo": [],
-  "nhom": []
+  "nhom": [
+    {
+      "ten": "Làm kem",
+      "meo": [
+        {
+          "ten": "Làm kem buổi tối",
+          "noiDung": "Bản cũ trừ quá nhiều sức khoẻ, nay đã sửa.",
+          "nguon": "Bản 2.3.30",
+          "tuKhoa": ["buổi tối", "sức khoẻ", "mệt"]
+        }
+      ]
+    }
+  ]
 }

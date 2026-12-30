@@ -68,8 +68,8 @@
         },
         {
           "ten": "Rủ người quen đi chơi",
-          "noiDung": "Các tỉnh có rạp phim. Khu thể thao có sàn nhảy đơn hoặc đôi. Sang tỉnh khác thì rủ được người quen ở đó. Pickleball đánh ván nữa vẫn cùng người đó.",
-          "nguon": "Bản 2.3.20",
+          "noiDung": "Các tỉnh có rạp phim. Khu thể thao có sàn nhảy đơn hoặc đôi. Sang tỉnh khác thì rủ được người quen ở đó. Pickleball đánh ván nữa vẫn cùng người đó. Tới giờ hẹn có nhắc, bấm Đi ngay là tới.",
+          "nguon": "Bản 2.3.20 và 2.3.30",
           "tuKhoa": ["rủ", "chơi", "rạp", "phim", "nhảy", "sàn", "pickleball", "thể", "thao", "người", "quen"]
         }
       ]
@@ -79,8 +79,8 @@
       "meo": [
         {
           "ten": "Mua đồ cho nhà",
-          "noiDung": "Mua là có ngay, mua được cả lúc đang bày nhà. Xem nhãn để biết đồ dùng cho nhà mua sẵn hay nhà xây. Nền tường bán lại được. Bảng lắp đồ ẩn được để ướm thử. Thành phố lớn có thêm tiệm Nội thất Vân Mộc.",
-          "nguon": "Bản 2.3.8 và 2.3.20",
+          "noiDung": "Mua là có ngay, mua được cả lúc đang bày nhà. Xem nhãn để biết đồ dùng cho nhà mua sẵn hay nhà xây. Nền tường bán lại được. Bảng lắp đồ ẩn được để ướm thử. Thành phố lớn có thêm tiệm Nội thất Vân Mộc, đồ ở đây phải mua về mới bày thử được.",
+          "nguon": "Bản 2.3.8, 2.3.20 và 2.3.30",
           "tuKhoa": ["đồ", "nhà", "nội", "thất", "bày", "tường", "mua", "vân", "mộc", "ướm"]
         },
         {
@@ -91,9 +91,9 @@
         },
         {
           "ten": "Pet shop",
-          "noiDung": "Chỗ mua thú cưng về nuôi trong nhà, không phải loại tiệm để mở. Có chó, mèo và vẹt. Mỗi bé có hai nét tính cách riêng. Không nuôi nữa thì bán lại được cho Pet shop.",
-          "nguon": "Bản 2.3.8, 2.3.10 và 2.3.20",
-          "tuKhoa": ["pet", "shop", "thú", "cưng", "chó", "nuôi", "vẹt", "bán", "lại"]
+          "noiDung": "Chỗ mua thú cưng về nuôi trong nhà, không phải loại tiệm để mở. Có chó, mèo, vẹt và chồn sương. Mỗi sáng thứ Hai đổi lứa mới, chưa thấy bé ưng ý thì tuần sau ghé lại. Mỗi bé có hai nét tính cách riêng. Không nuôi nữa thì bán lại được cho Pet shop.",
+          "nguon": "Bản 2.3.8 tới 2.3.30",
+          "tuKhoa": ["pet", "shop", "thú", "cưng", "chó", "nuôi", "vẹt", "bán", "lại", "chồn"]
         },
         {
           "ten": "Giao diện đỡ chói",
@@ -101,12 +101,7 @@
           "nguon": "Bản 2.3.10",
           "tuKhoa": ["giao", "diện", "tối", "chói", "mắt", "cài", "đặt"]
         },
-        {
-          "ten": "Giá đất tỉnh nhỏ",
-          "noiDung": "Đã lên giá. Lô đã có thì giữ nguyên giá trị.",
-          "nguon": "Bản 2.3.20",
-          "tuKhoa": ["tỉnh", "lên giá"]
-        }
+        {"ten": "Giá đất tỉnh nhỏ", "noiDung": "Đã lên giá. Lô đã có thì giữ nguyên giá trị.", "nguon": "Bản 2.3.20", "tuKhoa": ["tỉnh", "lên giá"]}
       ]
     },
     {

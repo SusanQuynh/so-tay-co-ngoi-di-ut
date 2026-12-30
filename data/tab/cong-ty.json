@@ -112,9 +112,9 @@
         },
         {
           "ten": "Thủ kho",
-          "noiDung": "Lệnh chờ có nút Ưu tiên, bấm cho việc cần gấp.",
-          "nguon": "Bản 2.3.3",
-          "tuKhoa": ["thủ", "kho", "ưu", "tiên", "lệnh", "chờ"]
+          "noiDung": "Lệnh chờ có nút Ưu tiên, bấm cho việc cần gấp. Khay lan có dòng riêng trong Quy tắc riêng, có đơn thì chở đủ cho đơn.",
+          "nguon": "Bản 2.3.3 và 2.3.30",
+          "tuKhoa": ["thủ", "kho", "ưu", "tiên", "lệnh", "chờ", "khay", "quy", "tắc"]
         },
         {
           "ten": "Nhân viên gói hoa",
@@ -139,6 +139,12 @@
           "noiDung": "Đặt được chỉ tiêu tháng và gói lương. Chọn riêng một tiệm thì đơn mang về đúng tiệm đó (bản cũ bị lỗi mang về tiệm khác).",
           "nguon": "Bản 2.3.5",
           "tuKhoa": ["nhân", "viên", "kinh", "doanh", "chỉ", "tiêu", "lương", "đơn"]
+        },
+        {
+          "ten": "Tiệm công ty thêm nhân viên",
+          "noiDung": "Tiệm đã vào công ty thì nhận được nhiều người hơn, có hợp đồng, bảo hiểm và bảng lương.",
+          "nguon": "Bản 2.3.30",
+          "tuKhoa": ["bảo", "hiểm", "bảng", "lương"]
         }
       ]
     }
