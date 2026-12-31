@@ -14,14 +14,14 @@
         },
         {
           "ten": "Số váy bán, số váy cho thuê",
-          "noiDung": "Chọn được mỗi mẫu để bao nhiêu váy bán, bao nhiêu váy cho thuê. Mẫu nào chỉ cho thuê thì chọn ở Buổi tối, Kinh doanh gì.",
-          "nguon": "Bản 2.3.10 và 2.3.20",
+          "noiDung": "Chọn được mỗi mẫu để bao nhiêu váy bán, bao nhiêu váy cho thuê. Mẫu nào chỉ cho thuê thì chọn ở Buổi tối, Kinh doanh gì. Từ bản 2.3.50 nhiều cặp chọn thuê hơn mua, nên để nhiều váy cho thuê hơn.",
+          "nguon": "Bản 2.3.10, 2.3.20 và 2.3.50",
           "tuKhoa": ["váy", "cưới", "thuê", "bán", "mẫu"]
         },
         {
           "ten": "Khách váy cưới thưa dần",
-          "noiDung": "Tiệm chạy lâu, sổ đã nhiều đám thì khách mới bớt đi.",
-          "nguon": "Bản 2.3.10",
+          "noiDung": "Tiệm chạy lâu, sổ đã nhiều đám thì khách mới bớt đi. Bản 2.3.50 khách tới xem cũng ít hơn trước.",
+          "nguon": "Bản 2.3.10 và 2.3.50",
           "tuKhoa": ["váy", "cưới", "thưa"]
         },
         {
@@ -44,8 +44,8 @@
         },
         {
           "ten": "Tủ đồ cưới",
-          "noiDung": "Chia ba ngăn theo giá. Có thêm ba mẫu váy và ba bộ chú rể.",
-          "nguon": "Bản 2.3.30",
+          "noiDung": "Chia ba ngăn theo giá. Có thêm ba mẫu váy và ba bộ chú rể. Tủ treo được nhiều váy hơn.",
+          "nguon": "Bản 2.3.30 và 2.3.50",
           "tuKhoa": ["váy", "cưới", "tủ", "ngăn", "chú", "rể"]
         }
       ]

@@ -62,15 +62,21 @@
         },
         {
           "ten": "Thiện cảm 40",
-          "noiDung": "Người quen dừng ở mức này thì rủ đi ăn được. Người quen làm kiến trúc sư thì từ mức này đã bán bản thiết kế, càng thân càng rẻ.",
-          "nguon": "Bản 2.3.20",
+          "noiDung": "Người quen dừng ở mức này thì rủ đi ăn được. Người quen làm kiến trúc sư thì từ mức này đã bán bản thiết kế, càng thân càng rẻ. Rủ một người đi ăn liền mấy hôm thì Thiện cảm lên chậm hơn, nên cách ngày hoặc đổi người.",
+          "nguon": "Bản 2.3.20 và 2.3.50",
           "tuKhoa": ["thiện", "cảm", "40", "người", "quen", "rủ", "ăn", "kiến", "trúc", "sư", "thiết", "kế"]
         },
         {
+          "ten": "Lên Bạn thân",
+          "noiDung": "Phải quen lâu, đi chơi nhiều, qua nhà nhau và từng đi xa cùng nhau. Mở hồ sơ người đó để xem còn thiếu gì. Ai đã là Bạn thân thì giữ nguyên.",
+          "nguon": "Bản 2.3.50",
+          "tuKhoa": ["bạn", "thân", "quen", "hồ", "sơ"]
+        },
+        {
           "ten": "Rủ người quen đi chơi",
-          "noiDung": "Các tỉnh có rạp phim. Khu thể thao có sàn nhảy đơn hoặc đôi. Sang tỉnh khác thì rủ được người quen ở đó. Pickleball đánh ván nữa vẫn cùng người đó. Tới giờ hẹn có nhắc, bấm Đi ngay là tới.",
-          "nguon": "Bản 2.3.20 và 2.3.30",
-          "tuKhoa": ["rủ", "chơi", "rạp", "phim", "nhảy", "sàn", "pickleball", "thể", "thao", "người", "quen"]
+          "noiDung": "Từ bậc Bạn là rủ đi biển, chơi thể thao được. Bạn bè qua nhà nhau chơi được. Các tỉnh có rạp phim. Khu thể thao có sàn nhảy đơn hoặc đôi. Sang tỉnh khác thì rủ được người quen ở đó. Pickleball đánh ván nữa vẫn cùng người đó. Tới giờ hẹn có nhắc, bấm Đi ngay là tới.",
+          "nguon": "Bản 2.3.20, 2.3.30 và 2.3.50",
+          "tuKhoa": ["rủ", "chơi", "rạp", "phim", "nhảy", "sàn", "pickleball", "thể", "thao", "người", "quen", "biển", "bạn"]
         },
         {
           "ten": "Mặc gì đi hẹn",
@@ -109,9 +115,9 @@
         },
         {
           "ten": "Pet shop",
-          "noiDung": "Chỗ mua thú cưng về nuôi trong nhà, không phải loại tiệm để mở. Có chó, mèo, vẹt và chồn sương. Mỗi sáng thứ Hai đổi lứa mới, chưa thấy bé ưng ý thì tuần sau ghé lại. Mỗi bé có hai nét tính cách riêng. Không nuôi nữa thì bán lại được cho Pet shop.",
-          "nguon": "Bản 2.3.8 tới 2.3.30",
-          "tuKhoa": ["pet", "shop", "thú", "cưng", "chó", "nuôi", "vẹt", "bán", "lại", "chồn"]
+          "noiDung": "Chỗ mua thú cưng về nuôi trong nhà, không phải loại tiệm để mở. Có chó, mèo, vẹt, chồn sương và sóc chinchilla. Mỗi sáng thứ Hai đổi lứa mới, chưa thấy bé ưng ý thì tuần sau ghé lại. Mỗi bé có hai nét tính cách riêng. Không nuôi nữa thì bán lại được cho Pet shop.",
+          "nguon": "Bản 2.3.8 tới 2.3.50",
+          "tuKhoa": ["pet", "shop", "thú", "cưng", "chó", "nuôi", "vẹt", "bán", "lại", "chồn", "sóc"]
         },
         {
           "ten": "Giao diện đỡ chói",
@@ -119,7 +125,8 @@
           "nguon": "Bản 2.3.10",
           "tuKhoa": ["giao", "diện", "tối", "chói", "mắt", "cài", "đặt"]
         },
-        {"ten": "Giá đất tỉnh nhỏ", "noiDung": "Đã lên giá. Lô đã có thì giữ nguyên giá trị.", "nguon": "Bản 2.3.20", "tuKhoa": ["tỉnh", "lên giá"]}
+        {"ten": "Giá đất tỉnh nhỏ", "noiDung": "Đã lên giá. Lô đã có thì giữ nguyên giá trị.", "nguon": "Bản 2.3.20", "tuKhoa": ["tỉnh", "lên giá"]},
+        {"ten": "Cúp tri ân tháng", "noiDung": "Bày được ở nhà riêng.", "nguon": "Bản 2.3.50", "tuKhoa": ["cúp", "tri", "ân"]}
       ]
     },
     {

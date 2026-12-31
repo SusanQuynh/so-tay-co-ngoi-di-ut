@@ -1,6 +1,6 @@
 # Sổ tay dì út
 
-Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.40). Giao diện và logic nằm trong `index.html`, nội dung game nằm trong các file JSON ở `data/`. Không cần build.
+Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.50). Giao diện và logic nằm trong `index.html`, nội dung game nằm trong các file JSON ở `data/`. Không cần build.
 
 ## Chức năng
 

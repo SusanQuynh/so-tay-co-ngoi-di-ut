@@ -40,6 +40,12 @@
           "noiDung": "Bản cũ báo cao vô lý, nay đã sửa. Từng bỏ ý định vì con số đó thì xem lại.",
           "nguon": "Bản 2.3.20",
           "tuKhoa": ["thuế", "ước", "tính", "công", "ty"]
+        },
+        {
+          "ten": "Định giá công ty",
+          "noiDung": "Tính cả tiền mặt trong tài khoản công ty. Công ty nhiều tiệm thì trừ thêm lương điều hành. Chữ nào khó hiểu thì xem mục Khái niệm hay gặp trong Cẩm nang Công ty.",
+          "nguon": "Bản 2.3.50",
+          "tuKhoa": ["định", "công", "ty", "khái", "niệm", "điều", "hành"]
         }
       ]
     },
