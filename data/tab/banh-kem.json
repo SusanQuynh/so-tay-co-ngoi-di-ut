@@ -18,6 +18,12 @@
           "noiDung": "Khách đặt thì hẹn ngày tới lấy. Đông khách thì thuê thợ làm phụ.",
           "nguon": "Trang chính thức",
           "tuKhoa": ["đặt trước", "thợ", "đơn"]
+        },
+        {
+          "ten": "Gọi thợ bánh cũ",
+          "noiDung": "Mở tiệm mới thì gọi được thợ cũ về làm. Bản cũ hay báo nhầm là đủ người.",
+          "nguon": "Bản 2.3.40",
+          "tuKhoa": ["thợ bánh", "thợ cũ", "thuê thợ"]
         }
       ]
     },

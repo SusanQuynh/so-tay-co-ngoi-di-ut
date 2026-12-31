@@ -271,7 +271,7 @@
           "nguon": "Hướng dẫn trong game",
           "tuKhoa": ["nhân viên", "người bán", "đứng xe"]
         },
-        {"ten": "Ăn trưa", "noiDung": "Từ 14 giờ. Hôm cả tiệm ăn cơm nhà mà bạn đứng xe 14–15 giờ thì bạn cũng được một đĩa, khỏi tiền ăn trưa.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["ăn trưa"]}
+        {"ten": "Ăn trưa", "noiDung": "Từ 14 giờ. Hôm cả tiệm ăn cơm nhà mà bạn đứng xe 14–15 giờ thì bạn cũng được một đĩa, khỏi tiền ăn trưa. Ván khởi nghiệp bằng cơm tấm thì giao được người bán nấu cơm cho cả tiệm.", "nguon": "Hướng dẫn trong game, bản 2.3.40", "tuKhoa": ["ăn trưa", "nấu cơm"]}
       ]
     },
     {

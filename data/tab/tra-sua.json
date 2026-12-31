@@ -289,9 +289,9 @@
         },
         {
           "ten": "Cơm cho người pha",
-          "noiDung": "Bàn ăn nhà còn bát thì người pha ăn cơm nhà, khỏi tiền cơm. Vào bếp nhà giữa giờ bán thì tiệm tạm dừng.",
-          "nguon": "Hướng dẫn trong game",
-          "tuKhoa": ["cơm", "ăn trưa", "người pha"]
+          "noiDung": "Bàn ăn nhà còn bát thì người pha ăn cơm nhà, khỏi tiền cơm. Ván khởi nghiệp bằng tiệm trà thì giao được người pha nấu cơm cho cả tiệm. Vào bếp nhà giữa giờ bán thì tiệm tạm dừng.",
+          "nguon": "Hướng dẫn trong game, bản 2.3.40",
+          "tuKhoa": ["cơm", "ăn trưa", "người pha", "nấu cơm"]
         }
       ]
     },
@@ -447,8 +447,8 @@
         },
         {
           "ten": "Tiền nhà cô Năm",
-          "noiDung": "1,2 triệu mỗi tuần, thành phố lớn đắt hơn, tỉnh nhỏ rẻ hơn. Quá hạn chót thì mất mặt bằng, thua ván.",
-          "nguon": "Hướng dẫn trong game",
+          "noiDung": "1,2 triệu mỗi tuần, thành phố lớn đắt hơn, tỉnh nhỏ rẻ hơn. Quá hạn chót thì mất mặt bằng. Không còn cơ ngơi nào khác thì thua ván.",
+          "nguon": "Hướng dẫn trong game, bản 2.3.40",
           "tuKhoa": ["tiền nhà", "cô năm", "tiền thuê", "khởi nghiệp"]
         }
       ]

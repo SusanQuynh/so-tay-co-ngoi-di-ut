@@ -43,9 +43,9 @@
       "meo": [
         {
           "ten": "Giữ người yêu",
-          "noiDung": "Lâu không đi chơi cùng thì người yêu có thể xao lòng. Đi pickleball với người khác thì người yêu ghen, nhưng không chia tay ngay.",
-          "nguon": "Bản 2.3.8",
-          "tuKhoa": ["người", "yêu", "hẹn", "hò", "ghen", "chia", "tay", "pickleball"]
+          "noiDung": "Lâu không đi chơi cùng thì người yêu có thể xao lòng. Đi pickleball với người khác thì người yêu ghen, nhưng không chia tay ngay. Có tin nhắn nói rõ vì sao xao lòng, bấm Rủ đi chơi trong đó để làm lành. Bản 2.3.40 đếm lại từ đầu.",
+          "nguon": "Bản 2.3.8 và 2.3.40",
+          "tuKhoa": ["người", "yêu", "hẹn", "hò", "ghen", "chia", "tay", "pickleball", "xao", "lòng"]
         },
         {
           "ten": "Lỡ duyên",
@@ -71,6 +71,24 @@
           "noiDung": "Các tỉnh có rạp phim. Khu thể thao có sàn nhảy đơn hoặc đôi. Sang tỉnh khác thì rủ được người quen ở đó. Pickleball đánh ván nữa vẫn cùng người đó. Tới giờ hẹn có nhắc, bấm Đi ngay là tới.",
           "nguon": "Bản 2.3.20 và 2.3.30",
           "tuKhoa": ["rủ", "chơi", "rạp", "phim", "nhảy", "sàn", "pickleball", "thể", "thao", "người", "quen"]
+        },
+        {
+          "ten": "Mặc gì đi hẹn",
+          "noiDung": "Người quen để ý bạn mặc gì lúc gặp mặt. Trước buổi hẹn có nút Thay đồ. Giữ tay vào mặt bạn ở góc trái thì thấy đang mặc gì, sắp có hẹn nào.",
+          "nguon": "Bản 2.3.40",
+          "tuKhoa": ["mặc", "thay", "quần", "áo", "hẹn"]
+        },
+        {
+          "ten": "Số lạ nhắn máy",
+          "noiDung": "Gõ chữ trò chuyện được, hẹn ra gặp mặt được. Có vợ, chồng rồi vẫn có thể gặp.",
+          "nguon": "Bản 2.3.40",
+          "tuKhoa": ["số", "lạ", "nhắn", "tin"]
+        },
+        {
+          "ten": "Vợ, chồng ở xa",
+          "noiDung": "Có khi ngỏ lời về ở chung. Người có của còn tự xây khách sạn.",
+          "nguon": "Bản 2.3.40",
+          "tuKhoa": ["vợ", "chồng", "xa", "chung"]
         }
       ]
     },
@@ -79,8 +97,8 @@
       "meo": [
         {
           "ten": "Mua đồ cho nhà",
-          "noiDung": "Mua là có ngay, mua được cả lúc đang bày nhà. Xem nhãn để biết đồ dùng cho nhà mua sẵn hay nhà xây. Nền tường bán lại được. Bảng lắp đồ ẩn được để ướm thử. Thành phố lớn có thêm tiệm Nội thất Vân Mộc, đồ ở đây phải mua về mới bày thử được.",
-          "nguon": "Bản 2.3.8, 2.3.20 và 2.3.30",
+          "noiDung": "Mua là có ngay, mua được cả lúc đang bày nhà. Xem nhãn để biết đồ dùng cho nhà mua sẵn hay nhà xây. Nền tường bán lại được. Bảng lắp đồ ẩn được để ướm thử. Thành phố lớn có thêm tiệm Nội thất Vân Mộc, đồ ở đây phải mua về mới bày thử được, món giá trị cao hôm có hôm không.",
+          "nguon": "Bản 2.3.8 tới 2.3.40",
           "tuKhoa": ["đồ", "nhà", "nội", "thất", "bày", "tường", "mua", "vân", "mộc", "ướm"]
         },
         {
@@ -119,6 +137,12 @@
           "noiDung": "Đang ở TTTM, chợ, hồ câu hoặc kho thì đi thẳng sang tiệm khác được.",
           "nguon": "Bản 2.3.1",
           "tuKhoa": ["di", "chuyển", "tttm", "chợ", "hồ", "câu", "kho"]
+        },
+        {
+          "ten": "Điện thoại rơi hỏng",
+          "noiDung": "Mở điện thoại là thấy tỉ lệ rơi hỏng. Máy mới, máy xịn thì bền hơn.",
+          "nguon": "Bản 2.3.40",
+          "tuKhoa": ["điện", "thoại", "máy", "hỏng", "rơi"]
         }
       ]
     },

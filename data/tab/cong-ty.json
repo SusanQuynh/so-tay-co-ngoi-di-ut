@@ -145,6 +145,12 @@
           "noiDung": "Tiệm đã vào công ty thì nhận được nhiều người hơn, có hợp đồng, bảo hiểm và bảng lương.",
           "nguon": "Bản 2.3.30",
           "tuKhoa": ["bảo", "hiểm", "bảng", "lương"]
+        },
+        {
+          "ten": "Chia lương trợ lý, thủ kho",
+          "noiDung": "Lương trợ lý, thủ kho và tiền kho thuê được chia với công ty. Bảng lương có ghi chú phần chia.",
+          "nguon": "Bản 2.3.40",
+          "tuKhoa": ["trợ", "lý", "thủ", "kho", "chia", "lương"]
         }
       ]
     }
