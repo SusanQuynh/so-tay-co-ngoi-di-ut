@@ -100,7 +100,7 @@
     {
       "ten": "Người góp vốn",
       "meo": [
-        {"ten": "Mời ai góp vốn", "noiDung": "Người quen khá giả, thành viên cộng đồng phường, nhà đầu tư, cả vợ hay chồng bạn. Mở công ty rồi thì người quen có của có khi tự nhắn hỏi hùn vốn.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["góp vốn", "mời", "hùn vốn", "vợ", "chồng"]},
+        {"ten": "Mời ai góp vốn", "noiDung": "Người quen khá giả, thành viên cộng đồng phường, nhà đầu tư, cả vợ hay chồng bạn. Muốn tự gọi vốn thì phải khai đủ số kỳ thuế trước, trang Góp vốn ghi còn thiếu mấy kỳ. Chưa đủ kỳ thì người quen có của vẫn có khi tự nhắn hỏi hùn vốn.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["góp vốn", "mời", "hùn vốn", "vợ", "chồng"]},
         {"ten": "Lúc người ta soi sổ", "noiDung": "Thấy chỗ lạ là họ hỏi. Nói thật có khi mất giá, nói dối có khi mất người.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["soi sổ", "góp vốn"]},
         {"ten": "Có người góp vốn", "noiDung": "Gửi báo cáo quý đúng hẹn, chia lợi nhuận đều thì họ tin. Lương của bạn vừa sức công ty thì êm, quá tay thì họ đòi lại, có khi ra toà. Họ gọi thì nghe máy, lơ luôn thì bớt tin.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["cổ đông", "góp vốn", "báo cáo"]},
         {"ten": "Họp thành viên", "noiDung": "Ở quán nhậu TTTM ngồi được sáu người tính cả bạn, đông hơn thì họp trực tuyến. Tới đúng giờ. Họp tốn giờ nên nhờ người trông tiệm, tiền bàn công ty trả.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["họp", "thành viên", "quán nhậu"]},
@@ -190,7 +190,7 @@
         {"ten": "Thuế kiểm tra", "noiDung": "Họ hẹn trước rồi hỏi từng chỗ lạ trên sổ. Nói thật, giải thích hay chối là ở bạn.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["thuế", "kiểm tra"]},
         {"ten": "Hai loại thuế của công ty", "noiDung": "Thuế GTGT: khách trả trong tiền hàng, công ty giữ giùm rồi nộp, được trừ phần đã trả lúc nhập hàng. Thuế thu nhập: tính trên lãi, năm lỗ thì năm sau được trừ bớt. Ngày nộp xem ở app Công ty, trang Sổ sách.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["thuế", "gtgt", "thu nhập", "kỳ thuế", "ngày nộp"]},
         {"ten": "Kế toán riêng", "noiDung": "Gom đủ hoá đơn mua hàng để bớt thuế đúng luật. Rủ người quen hoặc tuyển người lạ, người lạ thì hỏi chỗ làm cũ. Thấy hay ra ngoài nghe máy riêng thì đối chiếu sổ ngân hàng.", "nguon": "Hướng dẫn trong game, cẩm nang", "tuKhoa": ["kế toán", "thuế", "cổ đông"]},
-        {"ten": "Định giá công ty", "noiDung": "Công ty đáng bao nhiêu tiền lúc này. Lãi đều, hồ sơ đẹp, tài khoản có tiền thì lên, còn nợ thì xuống. Nhiều tiệm thì trừ thêm lương điều hành, chỉ để tính giá, không ai thu của bạn.", "nguon": "Hướng dẫn trong game, bản 2.3.50", "tuKhoa": ["định giá", "công ty", "lương điều hành"]},
+        {"ten": "Định giá công ty", "noiDung": "Xem ở app Công ty, trang Góp vốn. Game lấy lãi sau thuế một năm, trừ lương điều hành, nhân hệ số (có lúc là 1,5), rồi cộng tiền mặt. Lương điều hành chỉ để tính giá, không ai thu của bạn. Lãi đều, hồ sơ đẹp thì lên, còn nợ thì xuống.", "nguon": "Hướng dẫn trong game, bản 2.3.50", "tuKhoa": ["định giá", "công ty", "lương điều hành"]},
         {"ten": "Đọc sổ công ty", "noiDung": "Doanh thu: tiền bán chưa trừ gì. Lãi: còn lại sau tiền hàng, tiền nhà, lương. Lợi nhuận được chia: lãi sau thuế, không phải tháng nào cũng có.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["doanh thu", "đọc sổ", "lợi nhuận", "khái niệm"]}
       ]
     },
