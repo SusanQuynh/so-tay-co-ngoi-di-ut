@@ -20,9 +20,33 @@
         },
         {
           "ten": "Khách váy cưới thưa dần",
-          "noiDung": "Tiệm chạy lâu, sổ đã nhiều đám thì khách mới bớt đi. Bản 2.3.50 khách tới xem cũng ít hơn trước.",
-          "nguon": "Bản 2.3.10 và 2.3.50",
-          "tuKhoa": ["váy", "cưới", "thưa"]
+          "noiDung": "Tiệm chạy lâu, sổ đã nhiều đám thì khách mới bớt đi. Bản 2.3.50 khách tới xem cũng ít hơn trước. Lên 4 sao thì có thêm khách từ phường lân cận.",
+          "nguon": "Bản 2.3.10, 2.3.50 và 2.3.60",
+          "tuKhoa": ["váy", "cưới", "thưa", "phường", "4 sao"]
+        },
+        {
+          "ten": "Váy bị rách, bị bẩn",
+          "noiDung": "Khách làm hư thì bù đủ tiền sửa, có ghi trong sổ. Có tiệm may thì vá váy ở đó được.",
+          "nguon": "Bản 2.3.60",
+          "tuKhoa": ["rách", "bẩn", "vá", "sửa", "hư", "đền"]
+        },
+        {
+          "ten": "Tiệm may làm váy cho tiệm cưới",
+          "noiDung": "Tiệm may của bạn vá váy, may áo dài, may váy cưới cho tiệm váy cưới của bạn. Xem màn Liên kết tiệm ở Buổi tối.",
+          "nguon": "Bản 2.3.60",
+          "tuKhoa": ["tiệm may", "may váy", "áo dài", "liên kết"]
+        },
+        {
+          "ten": "Chuyển váy qua tiệm khác",
+          "noiDung": "Có từ hai tiệm váy cưới thì chuyển váy qua lại được.",
+          "nguon": "Bản 2.3.60",
+          "tuKhoa": ["chuyển", "hai tiệm"]
+        },
+        {
+          "ten": "Trả mặt bằng tiệm váy cưới",
+          "noiDung": "Game báo trước tiền đền, xem kỹ rồi hãy trả.",
+          "nguon": "Bản 2.3.60",
+          "tuKhoa": ["trả mặt bằng", "đền"]
         },
         {
           "ten": "Showroom váy cưới hai tầng",

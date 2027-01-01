@@ -277,9 +277,9 @@
         },
         {
           "ten": "Đứng quầy cùng người pha",
-          "noiDung": "Từ hai người thì một người lo bếp. Bấm Đứng quan sát thì nhường hết cho họ, giờ nhanh gấp 4. Muốn tự làm thì chạm khách, chọn Để tôi làm.",
-          "nguon": "Hướng dẫn trong game",
-          "tuKhoa": ["người pha", "quan sát", "đứng quầy"]
+          "noiDung": "Từ hai người thì một người lo bếp. Bấm Đứng quan sát thì nhường hết cho họ, giờ nhanh gấp 4. Muốn tự làm thì chạm khách, chọn Để tôi làm. Phân việc cho từng người được: Pha chế, Phục vụ, Bếp sau.",
+          "nguon": "Hướng dẫn trong game, bản 2.3.60",
+          "tuKhoa": ["người pha", "quan sát", "đứng quầy", "phân việc", "phục vụ", "pha chế"]
         },
         {
           "ten": "Chuyển người pha",

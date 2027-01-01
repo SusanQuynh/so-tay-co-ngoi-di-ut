@@ -8,9 +8,27 @@
       "meo": [
         {
           "ten": "Con đi học",
-          "noiDung": "Đăng ký ở màn Trường học, vào từ Phố trường học trên bản đồ. Có cả trường mầm non. Con quá tuổi thì vào thẳng lớp đúng tuổi. Tan trường điện thoại reo, bận thì nhờ vợ, chồng đưa đón, tới trễ thì có cô giáo trông.",
-          "nguon": "Bản 2.3.3 và 2.3.5",
-          "tuKhoa": ["con", "đi", "học", "trường", "đăng", "ký", "đưa", "đón", "mầm", "non"]
+          "noiDung": "Đăng ký ở màn Trường học, vào từ Phố trường học trên bản đồ. Có trường mầm non, tiểu học và THCS, học tới hết lớp 9. Con quá tuổi thì vào thẳng lớp đúng tuổi. Tan trường điện thoại reo, bận thì nhờ vợ, chồng đưa đón, tới trễ thì có cô giáo trông.",
+          "nguon": "Bản 2.3.3, 2.3.5 và 2.3.60",
+          "tuKhoa": ["con", "đi", "học", "trường", "đăng", "ký", "đưa", "đón", "mầm", "non", "thcs", "lớp", "tiểu"]
+        },
+        {
+          "ten": "Định hướng cho con",
+          "noiDung": "Chọn nhịp học chơi và hướng cho con theo đuổi.",
+          "nguon": "Bản 2.3.60",
+          "tuKhoa": ["định", "hướng", "con", "nhịp", "chơi", "đuổi"]
+        },
+        {
+          "ten": "Chuyện của con mỗi tháng",
+          "noiDung": "Con đi học thì mỗi tháng có một chuyện, lâu lâu xin bạn một điều. Con 9, 12 và 15 tuổi có ảnh riêng.",
+          "nguon": "Bản 2.3.60",
+          "tuKhoa": ["chuyện", "con", "xin", "ảnh", "tuổi"]
+        },
+        {
+          "ten": "Kẹt tiền nuôi con",
+          "noiDung": "Con chuyển qua trường công, không phải nghỉ học. Vợ, chồng góp cả các khoản lẻ nuôi con. Ly hôn thì tính đủ cả tiền riêng đã chi cho con.",
+          "nguon": "Bản 2.3.60",
+          "tuKhoa": ["kẹt", "tiền", "nuôi", "con", "trường", "công", "ly", "hôn"]
         },
         {
           "ten": "Ai trông con",
@@ -20,9 +38,9 @@
         },
         {
           "ten": "Nhãn của con ở trường",
-          "noiDung": "Cho con đi học đều thì có nhãn Chuyên cần, Học giỏi.",
-          "nguon": "Bản 2.3.5",
-          "tuKhoa": ["con", "học", "chuyên", "cần", "giỏi", "nhãn"]
+          "noiDung": "Cho con đi học đều thì có nhãn Chuyên cần, Học giỏi. Học xong mỗi cấp có thêm nhãn theo loại trường. Xong lớp 9 thì có trang Con đã lớn.",
+          "nguon": "Bản 2.3.5 và 2.3.60",
+          "tuKhoa": ["con", "học", "chuyên", "cần", "giỏi", "nhãn", "cấp", "lớn"]
         },
         {
           "ten": "Thuê đồ cưới",
@@ -95,6 +113,18 @@
           "noiDung": "Có khi ngỏ lời về ở chung. Người có của còn tự xây khách sạn.",
           "nguon": "Bản 2.3.40",
           "tuKhoa": ["vợ", "chồng", "xa", "chung"]
+        },
+        {
+          "ten": "Gõ chat với người quen",
+          "noiDung": "Họ hiểu cả câu cà khịa, câu cụt và chuyện cưới hỏi.",
+          "nguon": "Bản 2.3.60",
+          "tuKhoa": ["chat", "gõ", "nhắn", "quen", "khịa"]
+        },
+        {
+          "ten": "Chốt ngày cưới",
+          "noiDung": "Nút này ghi rõ số tiền phải trả, xem trước khi bấm.",
+          "nguon": "Bản 2.3.60",
+          "tuKhoa": ["chốt", "ngày", "cưới"]
         }
       ]
     },
@@ -150,6 +180,13 @@
           "noiDung": "Mở điện thoại là thấy tỉ lệ rơi hỏng. Máy mới, máy xịn thì bền hơn.",
           "nguon": "Bản 2.3.40",
           "tuKhoa": ["điện", "thoại", "máy", "hỏng", "rơi"]
+        },
+        {"ten": "Bay dù lượn", "noiDung": "Ở đèo Khau Phạ, trên bản đồ Sa Pa.", "nguon": "Bản 2.3.60", "tuKhoa": ["dù", "lượn", "khau", "phạ", "sa", "pa"]},
+        {
+          "ten": "Sang phường bên cạnh",
+          "noiDung": "Trên bản đồ có đường đi thẳng sang.",
+          "nguon": "Bản 2.3.60",
+          "tuKhoa": ["phường", "cạnh", "bản", "đồ", "đường"]
         }
       ]
     },

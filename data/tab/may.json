@@ -26,9 +26,21 @@
         },
         {
           "ten": "Order vải Quảng Châu",
-          "noiDung": "Nhờ người quen order giúp được, khỏi tự đi.",
-          "nguon": "Bản 2.3.20",
-          "tuKhoa": ["order", "quảng châu", "người quen", "nhập hàng", "mua vải"]
+          "noiDung": "Nhờ người quen order giúp được, khỏi tự đi. Vải giao thẳng về kho thuê.",
+          "nguon": "Bản 2.3.20 và 2.3.60",
+          "tuKhoa": ["order", "quảng châu", "người quen", "nhập hàng", "mua vải", "kho thuê"]
+        },
+        {
+          "ten": "May đồ cho tiệm váy cưới",
+          "noiDung": "Có cả hai tiệm thì tiệm may vá váy, may áo dài, may váy cưới cho tiệm váy cưới của bạn. Xem màn Liên kết tiệm ở Buổi tối.",
+          "nguon": "Bản 2.3.60",
+          "tuKhoa": ["váy", "áo dài", "vá", "liên kết"]
+        },
+        {
+          "ten": "Trả mặt bằng tiệm may",
+          "noiDung": "Game báo trước tiền đền, xem kỹ rồi hãy trả.",
+          "nguon": "Bản 2.3.60",
+          "tuKhoa": ["trả mặt bằng", "đền"]
         }
       ]
     }
