@@ -1,163 +1,216 @@
 {
   "ten": "Công ty, nhân viên",
-  "meo": [],
+  "meo": [
+    {"ten": "Khai đủ, nộp đủ thuế", "noiDung": "Hồ sơ đẹp dần thì khách lớn tìm tới, đối tác mời ký, gọi vốn được giá. Thuế tự trừ từ tài khoản công ty khi tới kỳ nên nhớ để dành.", "nguon": "Rút ra từ hướng dẫn trong game", "tuKhoa": ["khai đủ", "hồ sơ", "nộp thuế"]},
+    {"ten": "Tách tiền công ty với tiền mình", "noiDung": "Muốn lấy tiền về thì đặt lương vừa sức hoặc chia lợi nhuận. Đừng rút khống, đừng để nợ tạm ứng lâu.", "nguon": "Rút ra từ hướng dẫn trong game", "tuKhoa": ["lấy tiền"]},
+    {"ten": "Chừa tiền nhập hàng", "noiDung": "Khách hợp đồng cuối tháng mới trả. Sổ có lãi mà tài khoản vẫn có thể trống.", "nguon": "Rút ra từ hướng dẫn trong game", "tuKhoa": ["nhập hàng"]}
+  ],
+  "gopVon": {
+    "tieuDe": "Tính thử lời mời góp vốn",
+    "huongDan": "Nhập lời mời của họ và số phần trăm bạn đang giữ.",
+    "goiY": "Nhập tiền họ góp và số phần trăm họ muốn lấy để xem có nên nhận.",
+    "sai": "Số chưa đúng. Tiền phải lớn hơn 0, họ lấy dưới 100%, bạn giữ từ trên 0 đến 100%.",
+    "ghi": "Số này là trang tự tính, không phải công thức của game. Chỉ nhận khi có việc cần tiền, như mở tiệm hoặc gánh hợp đồng cuối tháng mới trả.",
+    "hoiTien": "Số tiền nào là tiền họ góp? Hỏi lại kiểu: góp 21 triệu lấy 15%, định giá 200 triệu.",
+    "hoiGiu": "Bạn đang giữ bao nhiêu phần trăm? Hỏi lại kiểu: 21 triệu cho 15%, mình giữ 70%.",
+    "saiThem": "Định giá hoặc lãi nhập chưa đúng nên trang bỏ qua ô đó.",
+    "nguong": 50,
+    "saiSo": 0.1,
+    "o": {
+      "tien": "Tiền họ góp (triệu)",
+      "pt": "Họ muốn lấy (%)",
+      "giu": "Bạn đang giữ (%), trống là 100",
+      "dinhGia": "Định giá công ty (triệu, nếu biết)",
+      "lai": "Lãi chia mỗi tháng (triệu, nếu biết)"
+    },
+    "gioiHan": {
+      "tien": {"tren": 0},
+      "pt": {"tren": 0, "duoi": 100},
+      "giu": {"tren": 0, "den": 100},
+      "dinhGia": {"tren": 0},
+      "lai": {"tren": 0}
+    },
+    "nhan": {
+      "ketLuan": "Kết luận",
+      "giaTri": "Giá trị công ty theo lời mời",
+      "phan": "Phần của bạn",
+      "gia": "Giá họ trả",
+      "cai": "Đổi lại"
+    },
+    "ketLuan": {"nhan": "Nên nhận", "traGia": "Nên trả giá", "tuChoi": "Nên từ chối", "thieu": "Chưa đủ dữ liệu"},
+    "cau": {
+      "ketLuan": "{kl}. {viSao}",
+      "on": "Bạn vẫn giữ phần hơn và giá vừa phải.",
+      "tot": "Bạn vẫn giữ phần hơn và giá có lợi.",
+      "re": "Họ đang trả thấp hơn định giá.",
+      "sat": "Bạn có thể mất phần hơn.",
+      "mat": "Bạn không còn giữ quá nửa.",
+      "xem": "Xem định giá công ty trong game trước.",
+      "giaTri": "Góp xong công ty đáng {sau} triệu, tức trước khi góp là {truoc} triệu.",
+      "conMot": "Còn {a}%.",
+      "conHai": "Còn {a}% nếu ai cũng bớt đều, còn {b}% nếu chỉ trừ vào phần của bạn.",
+      "anToan": "Tính cách nào bạn cũng giữ quá {n}%.",
+      "ganMat": "Sát mức một nửa, nên xin họ lấy ít hơn.",
+      "daMat": "Bạn mất phần hơn. Từ chối hoặc xin họ lấy ít hơn.",
+      "toiDa": "Muốn chắc còn quá {n}% thì họ chỉ nên lấy tối đa {x}%.",
+      "hetCho": "Bạn đang không giữ quá {n}% nên không còn mức nào an toàn.",
+      "sauSat": "Bạn đang sát {n}% rồi, đừng nhường thêm.",
+      "trongGame": "Hướng dẫn trong game ghi bạn lúc nào cũng giữ phần hơn, nên xem kỹ lời mời.",
+      "giaOn": "Gần đúng định giá. Với {pt}%, giá vừa phải là chừng {dung} triệu.",
+      "giaTot": "Giá có lợi cho bạn. Với {pt}%, giá vừa phải chỉ chừng {dung} triệu.",
+      "giaRe": "Bán rẻ. Trả giá: {tien} triệu thì cho tối đa {ptDung}%, còn {pt}% thì xin ít nhất {dung} triệu.",
+      "giaChua": "Chỉ là giá tốt nếu thẻ Định giá trong game ghi không quá {truoc} triệu.",
+      "cai": "Lãi phải tăng thêm {tang}% thì bạn mới nhận được bằng trước.",
+      "thuVe": "Mỗi tháng họ nhận {ho} triệu, chừng {thang} tháng là họ thu lại {tien} triệu.",
+      "trongGiu": "Đang tính như bạn giữ {g}%. Nếu không phải thì thêm số phần trăm bạn đang giữ.",
+      "daIt": "Bạn đang giữ chưa quá nửa, đừng nhường thêm.",
+      "caiHai": "Lãi phải tăng thêm {tang}% nếu ai cũng bớt đều, hoặc {tang2}% nếu chỉ trừ vào phần của bạn, thì bạn mới nhận được bằng trước.",
+      "caiDeu": "Nếu ai cũng bớt đều thì lãi phải tăng thêm {tang}% bạn mới nhận được bằng trước.",
+      "giaReGon": "Bán rẻ. Với {pt}% thì xin ít nhất {dung} triệu."
+    },
+    "hoi": {
+      "khong": ["thuế", "thuê", "giảm giá", "lương", "hoa hồng", "vay", "bớt", "lãi suất"],
+      "trieu": ["triệu", "tr"],
+      "ty": ["tỷ", "tỉ"],
+      "tyRaTrieu": 1000,
+      "phanTram": ["%", "phần trăm"],
+      "giu": ["giữ", "còn"],
+      "dinhGia": ["định giá", "trị giá", "đáng giá"],
+      "congTy": ["công ty"],
+      "lai": ["lãi", "lời"],
+      "cuaMinh": ["mình có", "tôi có", "bạn có", "đang có", "sở hữu", "mình giữ", "mình nắm", "phần mình", "phần của mình", "mình hiện có", "tôi nắm", "tôi giữ", "đang giữ"],
+      "loiMoi": ["góp", "hùn", "trả", "đề nghị", "đầu tư", "đưa"],
+      "nguoiKhac": ["người khác", "người kia", "người ta", "vợ", "chồng", "họ", "bạn bè", "cổ đông"],
+      "ruoi": ["rưỡi"],
+      "dem": ["công ty", "mình", "mỗi tháng", "tháng", "là", "khoảng", "cổ phần", "đang", "được"],
+      "demDon": ["tháng", "năm", "tuần", "ngày", "người", "tiệm", "phần", "lần"]
+    }
+  },
   "nhom": [
     {
-      "ten": "Công ty",
+      "ten": "Có nên nhận góp vốn",
       "meo": [
-        {
-          "ten": "Tiệm nào nên vào công ty",
-          "noiDung": "Hoa, lan, bánh kem, may: vào để nhận đơn doanh nghiệp. Tiệm bán khách lẻ thì để ở hộ kinh doanh cho nhẹ thuế.",
-          "nguon": "Cẩm nang",
-          "tuKhoa": ["công ty", "thuế", "hộ kinh doanh"]
-        },
-        {
-          "ten": "Hợp đồng trọn gói",
-          "noiDung": "Cần từ 2 trong 4 loại tiệm hoa, lan, bánh kem, may ở công ty, khai và nộp đủ thuế. Chừa sẵn tiền nhập hàng vì cuối tháng mới nhận tiền.",
-          "nguon": "Cẩm nang",
-          "tuKhoa": ["trọn gói", "hợp đồng", "công ty"]
-        },
-        {
-          "ten": "Suất ăn của xôi, cơm tấm",
-          "noiDung": "Hai tiệm này thuộc công ty thì nhận được hợp đồng suất ăn.",
-          "nguon": "Bản 2.3.3",
-          "tuKhoa": ["hợp", "đồng", "suất", "ăn", "công", "ty"]
-        },
-        {
-          "ten": "Tiền bán của tiệm công ty",
-          "noiDung": "Vào thẳng tài khoản công ty, không nằm ở két tới tối. Cần tiền mặt tại tiệm thì tính trước.",
-          "nguon": "Bản 2.3.3",
-          "tuKhoa": ["tiền", "bán", "két", "tài", "khoản", "công", "ty"]
-        },
-        {
-          "ten": "Rút tiệm khỏi công ty",
-          "noiDung": "Đưa một tiệm về hộ kinh doanh chỉ mất 7 ngày, không còn khoá 12 tháng. Giải thể công ty mất 14 ngày. Phải trả phần cho người góp vốn. Còn nợ thuế, chờ thuế kiểm tra hay đang tranh chấp thì chưa rút được.",
-          "nguon": "Bản 2.3.3",
-          "tuKhoa": ["rút", "công", "ty", "giải", "thể", "hộ", "kinh", "doanh", "góp", "vốn"]
-        },
-        {
-          "ten": "Thuế ước tính lúc vào công ty",
-          "noiDung": "Bản cũ báo cao vô lý, nay đã sửa. Từng bỏ ý định vì con số đó thì xem lại.",
-          "nguon": "Bản 2.3.20",
-          "tuKhoa": ["thuế", "ước", "tính", "công", "ty"]
-        },
-        {
-          "ten": "Định giá công ty",
-          "noiDung": "Tính cả tiền mặt trong tài khoản công ty. Công ty nhiều tiệm thì trừ thêm lương điều hành. Chữ nào khó hiểu thì xem mục Khái niệm hay gặp trong Cẩm nang Công ty.",
-          "nguon": "Bản 2.3.50",
-          "tuKhoa": ["định", "công", "ty", "khái", "niệm", "điều", "hành"]
-        }
+        {"ten": "Khi nào nên nhận góp vốn", "noiDung": "Cần tiền mở thêm tiệm hoặc gánh hợp đồng cuối tháng mới trả, mà công ty thiếu tiền. Tiền góp không phải tiền vay, không phải trả lại hằng tháng. Nhận lúc lãi đều, hồ sơ đẹp, tài khoản có tiền, không nợ thì được giá hơn.", "nguon": "Rút ra từ hướng dẫn trong game", "tuKhoa": ["nhận góp vốn", "góp vốn", "gọi vốn", "hùn vốn"]},
+        {"ten": "Khi nào đừng nhận góp vốn", "noiDung": "Tiền đang đủ dùng. Từng khai bớt hoặc khai lố, vì họ soi sổ. Hay lấy lương cao, tiêu tiền công ty. Sắp rút tiệm về hộ, vì phải hỏi ý và trả lại phần của họ.", "nguon": "Rút ra từ hướng dẫn trong game", "tuKhoa": ["đừng nhận", "từ chối", "góp vốn"]},
+        {"ten": "Cái giá của góp vốn", "noiDung": "Chia lợi nhuận theo phần vốn, phần được chia còn chịu thêm thuế. Phải gửi báo cáo quý, đi họp, hỏi ý chuyện lớn. Mất lòng tin thì họ đòi kiểm toán, rồi đòi rút vốn.", "nguon": "Rút ra từ hướng dẫn trong game", "tuKhoa": ["góp vốn", "chia lợi nhuận", "cái giá"]},
+        {"ten": "Chọn người góp vốn", "noiDung": "Người đã tin bạn, quen rộng, máu làm ăn thì hay dẫn mối về. Người ham làm lớn thích số to, người chắc bụng nghe số to thì lo, người thương thợ không thích cho bớt người. Coi tính từng người rồi hãy nhận.", "nguon": "Rút ra từ hướng dẫn trong game", "tuKhoa": ["góp vốn", "chọn người"]},
+        {"ten": "Muốn giữ trọn công ty", "noiDung": "Mua lại phần của người góp vốn. Bạn lúc nào cũng giữ phần hơn.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["mua lại", "phần vốn", "góp vốn"]}
       ]
     },
     {
-      "ten": "Thuế, cổ đông",
+      "ten": "Người góp vốn",
       "meo": [
-        {
-          "ten": "Khai thiếu thuế",
-          "noiDung": "Bấm Khai bổ sung trước khi thuế báo kiểm tra thì chỉ đóng phần thiếu, không bị phạt.",
-          "nguon": "Cẩm nang",
-          "tuKhoa": ["thuế", "khai", "phạt"]
-        },
-        {
-          "ten": "Kế toán riêng",
-          "noiDung": "Giúp bớt thuế đúng luật và tự gửi báo cáo quý cho cổ đông. Tuyển ngoài thì nhớ hỏi chỗ làm cũ.",
-          "nguon": "Cẩm nang",
-          "tuKhoa": ["kế toán", "thuế", "cổ đông"]
-        },
-        {
-          "ten": "Có người góp vốn",
-          "noiDung": "Gửi báo cáo quý đúng hẹn, chia lời đều, đừng tiêu tiền công ty như tiền túi.",
-          "nguon": "Cẩm nang",
-          "tuKhoa": ["cổ đông", "góp vốn", "báo cáo"]
-        }
+        {"ten": "Mời ai góp vốn", "noiDung": "Người quen khá giả, thành viên cộng đồng phường, nhà đầu tư, cả vợ hay chồng bạn. Mở công ty rồi thì người quen có của có khi tự nhắn hỏi hùn vốn.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["góp vốn", "mời", "hùn vốn", "vợ", "chồng"]},
+        {"ten": "Lúc người ta soi sổ", "noiDung": "Thấy chỗ lạ là họ hỏi. Nói thật có khi mất giá, nói dối có khi mất người.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["soi sổ", "góp vốn"]},
+        {"ten": "Có người góp vốn", "noiDung": "Gửi báo cáo quý đúng hẹn, chia lợi nhuận đều thì họ tin. Lương của bạn vừa sức công ty thì êm, quá tay thì họ đòi lại, có khi ra toà. Họ gọi thì nghe máy, lơ luôn thì bớt tin.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["cổ đông", "góp vốn", "báo cáo"]},
+        {"ten": "Họp thành viên", "noiDung": "Ở quán nhậu TTTM ngồi được sáu người tính cả bạn, đông hơn thì họp trực tuyến. Tới đúng giờ. Họp tốn giờ nên nhờ người trông tiệm, tiền bàn công ty trả.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["họp", "thành viên", "quán nhậu"]},
+        {"ten": "Hứa gì trong buổi họp", "noiDung": "Thư ký ghi hết vào biên bản, xem lại ở trang Góp vốn, buổi sau họ hỏi. Chốt gì làm đúng vậy, bớt lương mà lén nâng lại là họ biết liền.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["họp", "hứa", "biên bản"]},
+        {"ten": "Hứa mục tiêu lãi", "noiDung": "Vừa nộp thuế xong mà họp thì hay bị hỏi kỳ tới lãi bao nhiêu. Hứa vừa sức là chắc nhất. Đạt thì có người muốn góp thêm. Hụt thì vẫn phải họp, im re họ giận hơn. Đừng khai lố cho đủ, tới ngày lộ ra.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["mục tiêu lãi", "hứa lãi", "họp"]},
+        {"ten": "Quỹ mở tiệm của công ty", "noiDung": "Lúc coi mặt bằng, chọn quỹ công ty trả thì tiệm đó là của công ty. Tiền quỹ chưa chia cho ai được, để im hoài thì họ đòi chia.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["quỹ", "mở thêm tiệm"]},
+        {"ten": "Bàn chuyện bớt người, đóng tiệm", "noiDung": "Sổ đi xuống thì có người đòi bớt người làm. Nhẹ sổ thật nhưng tiệm thiếu tay, người còn lại không vui. Tiệm lỗ hoài thì họ đòi đóng. Xin thêm thời gian mà không vực được thì lần sau khó nói.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["bớt người", "đóng tiệm", "tiệm lỗ"]},
+        {"ten": "Rút khống tiền công ty", "noiDung": "Tiền vẫn nằm trên sổ. Trả lại sớm thì êm, để lâu có người hỏi. Lộ mà không trả thì người góp vốn kiện.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["phiếu", "khống", "ra toà", "kiện"]}
+      ]
+    },
+    {
+      "ten": "Lên công ty",
+      "meo": [
+        {"ten": "Lập công ty ở đâu", "noiDung": "Có giấy hộ kinh doanh rồi thì ra quầy đăng ký kinh doanh ở Trung tâm Hành chính công.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["lập công ty", "mở công ty", "đăng ký"]},
+        {"ten": "Tiệm nào nên vào công ty", "noiDung": "Tiệm hoa, bánh kem, lan, may, xôi, cơm tấm nhiều sao: công ty khác tự gọi đặt, đơn nào cũng lớn. Tiệm chỉ bán khách lẻ thì để ở hộ kinh doanh cho nhẹ thuế, đỡ tiền kế toán. Chọn từng tiệm được, không cần đưa hết.", "nguon": "Hướng dẫn trong game, cẩm nang", "tuKhoa": ["công ty", "thuế", "hộ kinh doanh"]},
+        {"ten": "Tiệm ở thành phố khác", "noiDung": "Vào công ty được, trên giấy là chi nhánh. Khách công ty vẫn chỉ đặt ở tiệm nhà.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["chi nhánh", "hà nội", "đà nẵng", "sài gòn"]},
+        {"ten": "Rút tiệm khỏi công ty", "noiDung": "Đưa một tiệm về hộ kinh doanh mất 7 ngày, nhưng rút rồi thì lâu lắm mới vào lại được. Người vào làm sau cùng phải nghỉ. Có người góp vốn thì hỏi ý trước và trả lại phần của họ. Còn nợ thuế, chờ thuế kiểm tra hay đang tranh chấp thì chưa rút được.", "nguon": "Hướng dẫn trong game, bản 2.3.3", "tuKhoa": ["rút tiệm", "khỏi công ty", "về hộ", "hộ kinh doanh"]},
+        {"ten": "Thuế ước tính lúc vào công ty", "noiDung": "Bản cũ báo cao vô lý, nay đã sửa. Từng bỏ ý định vì con số đó thì xem lại.", "nguon": "Bản 2.3.20", "tuKhoa": ["thuế", "ước", "tính", "công", "ty"]}
       ]
     },
     {
       "ten": "Trợ lý",
       "meo": [
-        {
-          "ten": "Trợ lý tự nhập hàng",
-          "noiDung": "Bản cũ có lỗi trợ lý không nhập hàng cho tiệm mở sau. Với tiệm đã mở, vào Tự nhập hàng chạm lại một lần.",
-          "nguon": "Bản 2.3.0",
-          "tuKhoa": ["trợ", "lý", "nhập", "hàng", "quán", "cơm"]
-        },
-        {
-          "ten": "Trợ lý quá sức",
-          "noiDung": "Cách tính đã đổi. Trợ lý lo nhiều tiệm thì xem lại nhãn Quá sức.",
-          "nguon": "Bản 2.3.0",
-          "tuKhoa": ["trợ", "lý", "nhiều", "tiệm"]
-        },
-        {
-          "ten": "Trợ lý duyệt xin nghỉ",
-          "noiDung": "Trợ lý duyệt đơn xin nghỉ giúp bạn. Phải tự bật ở Cài đặt quyền trợ lý.",
-          "nguon": "Bản 2.3.1",
-          "tuKhoa": ["trợ", "lý", "xin", "nghỉ", "phép", "nhân", "viên", "quyền"]
-        },
-        {
-          "ten": "Đơn Fakebuc",
-          "noiDung": "Có công ty thì đơn nhắn vào trang Fakebuc được trợ lý nhận giùm.",
-          "nguon": "Bản 2.3.1",
-          "tuKhoa": ["fakebuc", "đơn", "trang", "công", "ty", "trợ", "lý", "nhận"]
-        },
-        {
-          "ten": "Đơn web, Fakebuc hẹn mai",
-          "noiDung": "Nhận đơn xong thì trợ lý lo thêm hàng.",
-          "nguon": "Bản 2.3.3",
-          "tuKhoa": ["đơn", "web", "fakebuc", "mai", "trợ", "lý", "hàng"]
-        }
+        {"ten": "Trợ lý tự nhập hàng", "noiDung": "Bản cũ có lỗi trợ lý không nhập hàng cho tiệm mở sau. Với tiệm đã mở, vào Tự nhập hàng chạm lại một lần.", "nguon": "Bản 2.3.0", "tuKhoa": ["trợ", "lý", "nhập", "hàng", "quán", "cơm"]},
+        {"ten": "Trợ lý quá sức", "noiDung": "Cách tính đã đổi. Trợ lý lo nhiều tiệm thì xem lại nhãn Quá sức.", "nguon": "Bản 2.3.0", "tuKhoa": ["trợ", "lý", "nhiều", "tiệm"]},
+        {"ten": "Trợ lý duyệt xin nghỉ", "noiDung": "Trợ lý duyệt đơn xin nghỉ giúp bạn. Phải tự bật ở Cài đặt quyền trợ lý.", "nguon": "Bản 2.3.1", "tuKhoa": ["trợ", "lý", "xin", "nghỉ", "phép", "nhân", "viên", "quyền"]},
+        {"ten": "Đơn Fakebuc", "noiDung": "Có công ty thì khách nhắn vào trang. Trợ lý có quyền Nhận đơn online thì nhận giùm hết.", "nguon": "Hướng dẫn trong game, bản 2.3.1", "tuKhoa": ["fakebuc", "đơn", "trang", "công", "ty", "trợ", "lý", "nhận"]},
+        {"ten": "Đơn web, Fakebuc hẹn mai", "noiDung": "Nhận đơn xong thì trợ lý lo thêm hàng.", "nguon": "Bản 2.3.3", "tuKhoa": ["đơn", "web", "fakebuc", "mai", "trợ", "lý", "hàng"]}
       ]
     },
     {
       "ten": "Nhân viên",
       "meo": [
-        {
-          "ten": "Nhân viên",
-          "noiDung": "Tránh tật Ăn bớt: tiệm hoa mất tới 8% tiền bán. Thu ngân Nhanh tay quét nhanh hơn 20%, lương chỉ thêm 5%.",
-          "nguon": "Cẩm nang",
-          "tuKhoa": ["nhân", "viên", "thuê", "người", "lương", "ăn", "bớt", "thu", "ngân"]
-        },
-        {
-          "ten": "Thủ kho",
-          "noiDung": "Lệnh chờ có nút Ưu tiên, bấm cho việc cần gấp. Khay lan có dòng riêng trong Quy tắc riêng, có đơn thì chở đủ cho đơn.",
-          "nguon": "Bản 2.3.3 và 2.3.30",
-          "tuKhoa": ["thủ", "kho", "ưu", "tiên", "lệnh", "chờ", "khay", "quy", "tắc"]
-        },
-        {
-          "ten": "Nhân viên gói hoa",
-          "noiDung": "Chọn Nhanh nhẹn, Cẩn thận hoặc Vui vẻ. Tránh Hay quên, Thiếu tập trung, Hậu đậu.",
-          "nguon": "Cẩm nang",
-          "tuKhoa": ["nhân viên", "tuyển", "tính cách"]
-        },
-        {
-          "ten": "Quản lý chi nhánh",
-          "noiDung": "Chọn Chu đáo, Tính toán hoặc Thật thà. Tránh Tay hòm: lấy trộm 8% tiền bán.",
-          "nguon": "Cẩm nang",
-          "tuKhoa": ["quản lý", "tuyển", "tính cách"]
-        },
-        {
-          "ten": "Người làm thời vụ",
-          "noiDung": "Tối đa 2 người mỗi tiệm, 7 ngày, lương gấp 1,5.",
-          "nguon": "Cẩm nang",
-          "tuKhoa": ["thời vụ", "nhân viên", "lương"]
-        },
-        {
-          "ten": "Nhân viên kinh doanh",
-          "noiDung": "Đặt được chỉ tiêu tháng và gói lương. Chọn riêng một tiệm thì đơn mang về đúng tiệm đó (bản cũ bị lỗi mang về tiệm khác).",
-          "nguon": "Bản 2.3.5",
-          "tuKhoa": ["nhân", "viên", "kinh", "doanh", "chỉ", "tiêu", "lương", "đơn"]
-        },
-        {
-          "ten": "Tiệm công ty thêm nhân viên",
-          "noiDung": "Tiệm đã vào công ty thì nhận được nhiều người hơn, có hợp đồng, bảo hiểm và bảng lương.",
-          "nguon": "Bản 2.3.30",
-          "tuKhoa": ["bảo", "hiểm", "bảng", "lương"]
-        },
-        {
-          "ten": "Chia lương trợ lý, thủ kho",
-          "noiDung": "Lương trợ lý, thủ kho và tiền kho thuê được chia với công ty. Bảng lương có ghi chú phần chia.",
-          "nguon": "Bản 2.3.40",
-          "tuKhoa": ["trợ", "lý", "thủ", "kho", "chia", "lương"]
-        }
+        {"ten": "Nhân viên", "noiDung": "Tránh tật Ăn bớt: tiệm hoa mất tới 8% tiền bán. Thu ngân Nhanh tay quét nhanh hơn 20%, lương chỉ thêm 5%.", "nguon": "Cẩm nang", "tuKhoa": ["nhân", "viên", "thuê", "người", "lương", "ăn", "bớt", "thu", "ngân"]},
+        {"ten": "Thủ kho", "noiDung": "Lệnh chờ có nút Ưu tiên, bấm cho việc cần gấp. Khay lan có dòng riêng trong Quy tắc riêng, có đơn thì chở đủ cho đơn.", "nguon": "Bản 2.3.3 và 2.3.30", "tuKhoa": ["thủ", "kho", "ưu", "tiên", "lệnh", "chờ", "khay", "quy", "tắc"]},
+        {"ten": "Nhân viên gói hoa", "noiDung": "Chọn Nhanh nhẹn, Cẩn thận hoặc Vui vẻ. Tránh Hay quên, Thiếu tập trung, Hậu đậu.", "nguon": "Cẩm nang", "tuKhoa": ["nhân viên", "tuyển", "tính cách"]},
+        {"ten": "Quản lý chi nhánh", "noiDung": "Chọn Chu đáo, Tính toán hoặc Thật thà. Tránh Tay hòm: lấy trộm 8% tiền bán.", "nguon": "Cẩm nang", "tuKhoa": ["quản lý", "tuyển", "tính cách"]},
+        {"ten": "Người làm thời vụ", "noiDung": "Tối đa 2 người mỗi tiệm, 7 ngày, lương gấp 1,5.", "nguon": "Cẩm nang", "tuKhoa": ["thời vụ", "nhân viên", "lương"]},
+        {"ten": "Tiệm công ty thêm nhân viên", "noiDung": "Có nhiều chỗ làm hơn tiệm ở hộ. Hợp đồng ký một lần cho cả công ty, đóng bảo hiểm mỗi tháng thì người làm gắn bó hơn, nghỉ ốm được trả lại phần lớn tiền lương ngày đó. App Công ty, trang Người làm, ghi tiệm nào đang thiếu người.", "nguon": "Hướng dẫn trong game, bản 2.3.30", "tuKhoa": ["bảo", "hiểm", "bảng", "lương"]},
+        {"ten": "Chia lương trợ lý, thủ kho", "noiDung": "Họ lo tiệm nào thì bên đó chịu lương, càng nhiều tiệm công ty thì công ty trả càng nhiều. Trang Chi chung ghi ai trả bao nhiêu, vì sao.", "nguon": "Hướng dẫn trong game, bản 2.3.40", "tuKhoa": ["trợ", "lý", "thủ", "kho", "chia", "lương"]}
+      ]
+    },
+    {
+      "ten": "Tiền công ty",
+      "meo": [
+        {"ten": "Tiền bán của tiệm công ty", "noiDung": "Vào thẳng tài khoản công ty, không vào két của bạn. Tiệm lỗ thì tài khoản bù. Tiền hàng, đồ nghề, tiền nhà, lương người làm của tiệm đó cũng do công ty trả.", "nguon": "Hướng dẫn trong game, bản 2.3.3", "tuKhoa": ["tiền bán", "két", "tài khoản", "công ty"]},
+        {"ten": "Công ty thiếu tiền", "noiDung": "Két của bạn trả đỡ, công ty ghi nợ rồi có tiền thì tự trả dần.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["công ty thiếu tiền", "két", "nợ"]},
+        {"ten": "Lấy tiền công ty về túi", "noiDung": "Vào app Công ty đặt lương cho mình, hoặc chia lợi nhuận lúc có lãi. Két của bạn âm thì lãi công ty không tự bù.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["lấy tiền", "chia lợi nhuận", "két âm"]},
+        {"ten": "Tạm ứng của công ty", "noiDung": "Tối chốt sổ mà két không đủ trả nợ riêng thì lấy đỡ tiền công ty, tính là bạn nợ. Nhớ hoàn lại, để lâu thì chưa chia lợi nhuận được.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["tạm ứng", "nợ"]},
+        {"ten": "Tab Công ty buổi tối", "noiDung": "Xem hôm nay lãi lỗ ra sao, chuyện gì đang chờ. Chạm chuyện nào là vào đúng chỗ đó.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["buổi tối", "lãi lỗ"]},
+        {"ten": "Kho thuê chung với công ty", "noiDung": "Tiệm hộ và tiệm công ty gửi chung kho được. Lấy hàng của nhau thì tối tự trả nhau theo giá vốn. Tiền thuê, điện, bảo vệ kho chia theo số tiệm.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["kho thuê", "kho chung", "giá vốn"]}
+      ]
+    },
+    {
+      "ten": "Khách công ty",
+      "meo": [
+        {"ten": "Khách công ty gọi đặt", "noiDung": "Tự tìm tới thì thưa. Muốn đều thì tuyển nhân viên kinh doanh ở app Tuyển dụng. Lỡ máy thì mai họ gọi lại, lỡ hoài thì họ đặt chỗ khác.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["khách công ty", "đơn công ty", "đơn doanh nghiệp"]},
+        {"ten": "Giữ khách công ty", "noiDung": "Giao đẹp thì thành khách quen, tới hẹn tự đặt nữa. Không ưng thì họ thôi đặt, không chấm sao tiệm. Đơn trúng mấy ngày đầu năm thì tự hẹn lại sau Tết, hẹn trước Tết thì vẫn phải kịp.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["khách công ty", "khách quen"]},
+        {"ten": "Gặp khách công ty ở TTTM", "noiDung": "Thư ký hẹn khách ra khu ẩm thực. Gần giờ máy reo lần nữa rồi hãy ra, ra sớm chưa có ai. Kéo lá bài xin nhích giá, đặt thêm, giao trễ hơn. Đòi quá thì khách bỏ về.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["gặp khách", "tttm", "lá bài", "khách công ty"]},
+        {"ten": "Bận không gặp khách được", "noiDung": "Bấm Thư ký ký giùm ở máy nhắc: đơn vào sổ theo giá ban đầu. Không thích đi thì tắt Nghe máy khách công ty ở hồ sơ thư ký, khách gọi thẳng cho bạn.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["bận", "ký giùm", "gặp khách"]}
+      ]
+    },
+    {
+      "ten": "Hợp đồng trọn gói",
+      "meo": [
+        {"ten": "Hợp đồng trọn gói", "noiDung": "Cần từ 2 trong 4 loại tiệm hoa, lan, bánh kem, may ở công ty và hồ sơ đẹp. Khách sạn, văn phòng, trường học, phòng khám mời lo trọn gói nhiều tháng.", "nguon": "Hướng dẫn trong game, cẩm nang", "tuKhoa": ["trọn gói", "hợp đồng", "công ty"]},
+        {"ten": "Trước khi ký trọn gói", "noiDung": "Lời mời ngọt quá, hối ký quá thì hỏi vài nơi trước. Có công ty ma lấy hàng xong là biến mất. Điều khoản nào cũng ép bớt được, tuỳ tiếng tăm của công ty.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["đối tác", "công ty ma", "ký hợp đồng", "trọn gói"]},
+        {"ten": "Ký trọn gói rồi", "noiDung": "Đối tác tự ghé đặt theo lịch. Làm trước, cuối tháng chốt, tới hạn họ mới trả. Hỏng nhiều thì họ cắt.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["trọn gói", "hạn trả"]},
+        {"ten": "Đối tác trả trễ", "noiDung": "Nhắc khéo hoặc bớt cho một ít. Đòi gắt thì dễ mất mối. Mối do người góp vốn dẫn về thì nhờ họ đòi giùm được.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["trả trễ", "đòi nợ"]},
+        {"ten": "Mối người góp vốn dẫn về", "noiDung": "Làm đẹp thì lần sau họ dẫn mối to hơn, làm hỏng thì thôi dẫn một dạo. Không hợp thì từ chối một tiếng, đừng lơ. Mối quen cũng nên soi, có nơi kẹt tiền mà họ không hay.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["dẫn mối", "góp vốn"]}
+      ]
+    },
+    {
+      "ten": "Suất ăn theo tháng",
+      "meo": [
+        {"ten": "Suất ăn của xôi, cơm tấm", "noiDung": "Tiệm phải thuộc công ty. Xưởng, trường đặt xôi buổi sáng. Văn phòng, công trình đặt cơm trưa. Lấy mỗi ngày từ thứ Hai tới thứ Sáu thì ký 1–3 tháng, hai ngày lấy một lần thì ký 3–6 tháng.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["suất ăn", "hợp đồng", "xôi", "cơm tấm"]},
+        {"ten": "Lo suất ăn mỗi ngày", "noiDung": "Người bán ở tiệm làm, shipper tới lấy đúng giờ, tiệm trả tiền ship. Bạn lo đủ hàng, đủ người. Buổi tối thẻ tiệm ghi mai giao mấy suất, còn thiếu món gì.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["suất ăn", "ship", "mấy suất"]},
+        {"ten": "Lỡ suất ăn", "noiDung": "Trễ thì bớt tiền, thiếu thì đền. Lỡ hoài trong một tháng là bị cắt hợp đồng, có tin Mét báo trước.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["suất ăn", "lỡ", "phạt"]},
+        {"ten": "Thêm hợp đồng suất ăn", "noiDung": "Khách tự gọi thì mỗi tiệm một hợp đồng. Muốn nhiều hơn phải có nhân viên kinh doanh và đủ người bán. Giao đẹp trọn kỳ thì họ gọi ký tiếp.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["suất ăn", "ký thêm", "hợp đồng"]}
+      ]
+    },
+    {
+      "ten": "Thuế, sổ sách",
+      "meo": [
+        {"ten": "Khai thiếu thuế", "noiDung": "Bấm Khai bổ sung trước khi thuế báo kiểm tra thì chỉ đóng phần thiếu, không bị phạt. Để thuế tìm ra thì nộp lại kèm phạt. Nợ thuế càng lâu càng đội tiền.", "nguon": "Hướng dẫn trong game, cẩm nang", "tuKhoa": ["thuế", "khai", "phạt", "truy thu", "chậm nộp"]},
+        {"ten": "Tờ khai thuế", "noiDung": "Gần ngày nộp thì chọn khai đủ, khai bớt hay khai lố. Không đụng tới là khai đủ. Khai bớt là trốn thuế. Khai lố cho sổ đẹp thì vẫn phải nộp thuế thật.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["tờ khai", "thuế", "khai bớt", "khai lố"]},
+        {"ten": "Thuế kiểm tra", "noiDung": "Họ hẹn trước rồi hỏi từng chỗ lạ trên sổ. Nói thật, giải thích hay chối là ở bạn.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["thuế", "kiểm tra"]},
+        {"ten": "Hai loại thuế của công ty", "noiDung": "Thuế GTGT: khách trả trong tiền hàng, công ty giữ giùm rồi nộp, được trừ phần đã trả lúc nhập hàng. Thuế thu nhập: tính trên lãi, năm lỗ thì năm sau được trừ bớt. Ngày nộp xem ở app Công ty, trang Sổ sách.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["thuế", "gtgt", "thu nhập", "kỳ thuế", "ngày nộp"]},
+        {"ten": "Kế toán riêng", "noiDung": "Gom đủ hoá đơn mua hàng để bớt thuế đúng luật. Rủ người quen hoặc tuyển người lạ, người lạ thì hỏi chỗ làm cũ. Thấy hay ra ngoài nghe máy riêng thì đối chiếu sổ ngân hàng.", "nguon": "Hướng dẫn trong game, cẩm nang", "tuKhoa": ["kế toán", "thuế", "cổ đông"]},
+        {"ten": "Định giá công ty", "noiDung": "Công ty đáng bao nhiêu tiền lúc này. Lãi đều, hồ sơ đẹp, tài khoản có tiền thì lên, còn nợ thì xuống. Nhiều tiệm thì trừ thêm lương điều hành, chỉ để tính giá, không ai thu của bạn.", "nguon": "Hướng dẫn trong game, bản 2.3.50", "tuKhoa": ["định giá", "công ty", "lương điều hành"]},
+        {"ten": "Đọc sổ công ty", "noiDung": "Doanh thu: tiền bán chưa trừ gì. Lãi: còn lại sau tiền hàng, tiền nhà, lương. Lợi nhuận được chia: lãi sau thuế, không phải tháng nào cũng có.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["doanh thu", "đọc sổ", "lợi nhuận", "khái niệm"]}
+      ]
+    },
+    {
+      "ten": "Nhân viên kinh doanh, thư ký, web",
+      "meo": [
+        {"ten": "Nhân viên kinh doanh", "noiDung": "Ngày nào cũng đi gặp khách, tối nhắn Mét kể kết quả. Chọn một tiệm hoặc để họ tự chia. Đặt được chỉ tiêu tháng và gói lương. Tháng không ra khách vẫn phải trả lương, kéo về nhiều mà làm không kịp thì mất mối.", "nguon": "Hướng dẫn trong game, bản 2.3.5", "tuKhoa": ["nhân", "viên", "kinh", "doanh", "chỉ", "tiêu", "lương", "đơn"]},
+        {"ten": "Chọn người kinh doanh", "noiDung": "Chịu đi, khéo nói hoặc giữ lời. Người quen ở khu ẩm thực, TTTM có tay nghề khá: có số rồi thì rủ về ở app Công ty, trang Người làm. Người giỏi sẽ xin tăng lương, họ nghỉ thì vài mối đi theo.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["kinh doanh", "tuyển", "giữ lời"]},
+        {"ten": "Uỷ quyền cho kinh doanh", "noiDung": "Bật ở hồ sơ của họ thì đơn nhỏ họ ký luôn, đơn lớn vẫn chờ bạn. Đừng giao cho người ít giữ lời: họ ký giá hớ, hứa giao gấp mà bạn vẫn phải làm.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["uỷ quyền", "kinh doanh", "ký"]},
+        {"ten": "Thư ký công ty", "noiDung": "Tuyển ở app Tuyển dụng. Lo giấy tờ, lịch hẹn, nghe máy khách, nhắc nợ đối tác, gửi báo cáo cho người góp vốn, trả lời đơn web. Chọn người nhanh tay, khéo nói hoặc kỹ tính.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["thư ký", "tuyển"]},
+        {"ten": "Trang web công ty", "noiDung": "Anh IT ghé tiệm thì chạm vào, bấm Thuê làm web. Nhận đơn ở app Công ty, trang Web. Trả lời kịp thì trang lên sao, chờ lâu thì tụt. Công ty chịu cước gửi.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["web", "anh it", "đơn web"]}
+      ]
+    },
+    {
+      "ten": "Giải thể, phá sản",
+      "meo": [
+        {"ten": "Giải thể công ty", "noiDung": "Ra quầy đăng ký kinh doanh, chip Giải thể, phá sản công ty. Phải trả hết nợ, phần lớn vốn đồng ý. Mất 14 ngày, trong lúc chờ không ký gì mới, đổi ý thì rút hồ sơ được. Tiệm về hộ chạy tiếp, muốn lập lại lúc nào cũng được.", "nguon": "Hướng dẫn trong game, bản 2.3.3", "tuKhoa": ["giải thể", "đóng công ty"]},
+        {"ten": "Chia tiền lúc giải thể", "noiDung": "Trả hết nợ, rồi trả tiền góp của từng người, còn dư mới chia theo phần vốn.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["giải thể", "chia tiền", "phần vốn"]},
+        {"ten": "Công ty phá sản", "noiDung": "Khi nợ nhiều hơn những gì công ty có. Tiệm chính luôn về hộ, tiệm khác thì mua lại hoặc để toà bán. Một thời gian sau mới lập công ty lại được. Người góp vốn gần như mất trắng, giận bạn.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["phá sản", "công ty", "nợ"]},
+        {"ten": "Toà soi tiền đã rút", "noiDung": "Lợi nhuận đã chia, tiền công ty trả bạn, lương quá tay mấy tháng trước đều phải nộp lại. Hoàn tiền tạm ứng trước khi nộp đơn phá sản thì đỡ bị giận, đỡ chờ lâu.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["phá sản", "toà", "nộp lại"]}
       ]
     }
   ]

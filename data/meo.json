@@ -70,14 +70,14 @@
     },
     {
       "ten": "Thuế",
-      "noiDung": "Cơm tấm và xôi không nằm trong 4 loại nên đưa vào công ty (hoa, lan, bánh kem, may). Để ở Hộ kinh doanh cho nhẹ thuế, trừ khi muốn nhận hợp đồng suất ăn.",
-      "nguon": "Cẩm nang, mẹo chung",
+      "noiDung": "Chỉ bán khách lẻ thì để ở Hộ kinh doanh cho nhẹ thuế. Muốn nhận suất ăn theo tháng hay đơn lớn của công ty khác thì mới đưa vào công ty.",
+      "nguon": "Hướng dẫn trong game",
       "tuKhoa": ["thuế", "công ty", "hộ kinh doanh"]
     },
     {
       "ten": "Hợp đồng suất ăn",
-      "noiDung": "Tiệm xôi, cơm tấm thuộc công ty thì nhận được hợp đồng suất ăn. Chưa rõ số suất và giá. Đưa vào công ty rồi thấy không lời thì rút về hộ kinh doanh mất 7 ngày.",
-      "nguon": "Bản 2.3.3",
+      "noiDung": "Tiệm phải thuộc công ty. Xưởng, trường đặt xôi buổi sáng; văn phòng, công trình đặt cơm trưa; ký 1–6 tháng. Khách trả tiền cuối tháng nên chừa sẵn tiền mua hàng. Trễ thì bớt tiền, thiếu thì đền. Xem thêm ở tab Công ty.",
+      "nguon": "Hướng dẫn trong game",
       "tuKhoa": ["suất ăn", "hợp đồng", "công ty"]
     },
     {

@@ -150,6 +150,64 @@ function locTinh(F,c){
  return{dong,lo,hi,cho,ghi:doan?F.ghiChuDoan:''};
 }
 // </locTinh>
+// máy tính góp vốn: F là gopVon của tab, c là số người dùng nhập (null: để trống, NaN: gõ sai)
+// <gopTinh>
+const gopHop=(g,v)=>v>g.tren&&v<(g.duoi??Infinity)&&v<=(g.den??Infinity);
+function gopTinh(F,c){
+ const sub=(x,o)=>x.replace(/\{(\w+)\}/g,(m,k)=>o[k]??m),tron=n=>Math.round(n*1e6)/1e6;
+ // một số lẻ, từ 1000 thêm dấu chấm hàng nghìn; số quá nhỏ thì giữ một chữ số có nghĩa để không thành 0
+ const so=n=>{const r=Math.round(tron(n)*10)/10;return r||!n?r.toLocaleString('vi-VN'):n.toLocaleString('vi-VN',{maximumSignificantDigits:1})};
+ const C=F.cau,N=F.nhan,n=F.nguong,G=F.gioiHan,giu=c.giu??100,co=k=>gopHop(G[k],c[k]);
+ if(c.hoi)return{dong:[],ghi:F[c.hoi]};
+ if([c.tien,c.pt,c.giu].some(Number.isNaN)||(c.tien!=null&&!co('tien'))||(c.pt!=null&&!co('pt'))||!gopHop(G.giu,giu))return{dong:[],ghi:F.sai};
+ if(c.tien==null||c.pt==null)return{dong:[],ghi:F.goiY};
+ const{tien,pt}=c,sau=tien/pt*100,truoc=sau-tien,deu=tron(giu*(1-pt/100)),thap=tron(giu-pt);
+ // chia đều hay chỉ trừ vào phần của mình: game không ghi nên hiện cả hai
+ const P=[deu===thap?sub(C.conMot,{a:so(deu)}):sub(C.conHai,{a:so(deu),b:so(Math.max(0,thap))})];
+ // mức nhiều nhất còn giữ quá ngưỡng, làm tròn xuống một số lẻ
+ const x=(Math.ceil(tron((giu-n)*10))-1)/10;
+ if(giu<=n)P.push(sub(C.hetCho,{n}));else if(thap>n)P.push(sub(C.anToan,{n}));else P.push(deu>n?C.ganMat:C.daMat,x>0?sub(C.toiDa,{n,x:so(x)}):sub(C.sauSat,{n}),C.trongGame);
+ if(c.giu==null)P.push(sub(C.trongGiu,{g:so(giu)}));
+ let gia,re=false,muc=C.on;
+ if(co('dinhGia')){const dung=c.dinhGia*pt/(100-pt),lech=tron((tien-dung)/dung),ptDung=tien/(c.dinhGia+tien)*100,o={pt:so(pt),tien:so(tien),dung:so(dung),ptDung:so(ptDung)};
+  re=lech< -F.saiSo;if(lech>F.saiSo)muc=C.tot;// không gợi ý mức phần trăm cao hơn mức an toàn
+  gia=sub(re?(thap<=n&&!(ptDung<=x)?C.giaReGon:C.giaRe):lech>F.saiSo?C.giaTot:C.giaOn,o)}
+ else gia=sub(C.giaChua,{truoc:so(truoc)});
+ const[kl,vi]=giu<=n?['tuChoi',C.daIt]:deu<=n?['tuChoi',C.mat]:thap<=n?['traGia',C.sat]:re?['traGia',C.re]:co('dinhGia')?['nhan',muc]:['thieu',C.xem];
+ // chỉ trừ vào phần của mình thì lãi phải tăng nhiều hơn
+ const tang=so(pt/(100-pt)*100),cai=[thap<=0?sub(C.caiDeu,{tang}):deu===thap?sub(C.cai,{tang}):sub(C.caiHai,{tang,tang2:so(pt/thap*100)})];
+ if(co('lai')){const ho=c.lai*pt/100;cai.push(sub(C.thuVe,{ho:so(ho),thang:so(tien/ho),tien:so(tien)}))}
+ return{dong:[[N.ketLuan,sub(C.ketLuan,{kl:F.ketLuan[kl],viSao:vi})],[N.giaTri,sub(C.giaTri,{sau:so(sau),truoc:so(truoc)})],[N.phan,P.join(' ')],[N.gia,gia],[N.cai,cai.join(' ')]],loi:['dinhGia','lai'].some(k=>c[k]!=null&&!co(k))?F.saiThem:'',ghi:F.ghi}}
+// dấu chấm hoặc phẩy trước đúng 3 chữ số là hàng nghìn, còn lại là phần lẻ
+const gopSo=s=>+(/^[1-9]\d{0,2}([.,]\d{3})+$/.test(s)?s.replace(/[.,]/g,''):s.replace(',','.'));
+// đọc câu hỏi có cả số tiền và số phần trăm, thiếu một trong hai thì trả null. So không dấu
+function gopHoi(F,q){
+ const khong=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'),H=F.hoi;let t=khong(q);
+ const alt=(a,f=khong)=>a.map(x=>f(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|'),tu=a=>new RegExp(`(?<![a-z])(${alt(a)})(?![a-z])`);
+ const ty=`(?:${alt(H.ty)})(?![a-z])`,trieu=`(?:${alt(H.trieu)})(?![a-z])`,pt=alt(H.phanTram);
+ // "1 tỷ rưỡi" là 1,5 tỷ
+ t=t.replace(new RegExp(`(\\d+)\\s*(${alt([...H.ty,...H.trieu])})\\s*(?:${alt(H.ruoi)})(?![a-z])`,'g'),'$1,5 $2');
+ // số ghép: "1 tỷ 200 triệu", "1 tỷ 2", "1tr5". Số đi sau mà là phần trăm, có đơn vị hay đếm thứ khác thì không ghép
+ const le=n=>`(?:\\s*(\\d{${n}})(?!\\d|[.,]\\d|\\s*(?:${pt}|${ty}|${trieu}|(?:${alt(H.demDon)})(?![a-z]))))?`;
+ const re=new RegExp(`(\\d+(?:[.,]\\d+)*)(?:\\s*(?:(${ty})(?:\\s*(\\d{1,3})\\s*${trieu}|${le('1,3')})|(${trieu})${le('1,3')}|(${pt})))?`,'g');
+ // chữ đứng giữa số trước đó và số này cho biết số này là gì
+ let truoc=0;const L=[...t.matchAll(re)].map(m=>{const[,s,laTy,them,duoi,laTr,phay,laPt]=m,dau=t.slice(truoc,m.index);truoc=m.index+m[0].length;
+  let v=gopSo(s);if(laTy)v=v*H.tyRaTrieu+(them?+them:duoi?(duoi.length>1?+duoi:+duoi*H.tyRaTrieu/10):0);else if(phay)v+=+('0.'+phay);return{v,tien:!!(laTy||laTr),pt:!!laPt,dau}});
+ // hỏi chuyện khác cũng có tiền và phần trăm, như thuế. Câu có dấu thì so đúng dấu, để "váy" không thành "vay"
+ const goc=q.toLowerCase().normalize('NFC'),coDau=khong(goc)!==goc;
+ if(new RegExp(`(?<!\\p{L})(${alt(H.khong,coDau?x=>x:khong)})(?!\\p{L})`,'u').test(coDau?goc:t))return null;
+ const M=L.filter(x=>x.tien),P=L.filter(x=>x.pt),sat=a=>x=>new RegExp(`(?<![a-z])(${alt(a)})(\\s+(${alt(H.dem)}))*[\\s:]*$`).test(x.dau);
+ const lai=M.find(sat(H.lai)),dg=M.find(sat(H.dinhGia))??(M.filter(x=>x!==lai).length>1?M.find(sat(H.congTy)):undefined);
+ // còn nhiều số tiền thì lấy số đi sau chữ góp, trả...; không có thì hỏi lại
+ const R=M.filter(x=>x!==lai&&x!==dg);if(!R.length||!P.length)return null;
+ const tien=R.length>1?R.find(x=>tu(H.loiMoi).test(x.dau)):R[0];if(!tien)return{hoi:'hoiTien'};
+ // phần đang giữ: ưu tiên chữ chỉ rõ của mình, rồi tới "giữ", "còn". Hai số mà không rõ thì hỏi lại
+ // phần của người khác ("vợ mình giữ 30%") không phải của mình, cũng không phải phần họ xin
+ const khac=x=>new RegExp(`(?<![a-z])(${alt(H.nguoiKhac)})(?![a-z]).*(?<![a-z])(${alt(H.giu)})(?![a-z])`).test(x.dau),Q=P.filter(x=>!khac(x));
+ const giu=Q.find(sat(H.cuaMinh))??Q.find(x=>tu(H.giu).test(x.dau)),xin=Q.find(x=>x!==giu);
+ if(!giu&&P.length>1)return{hoi:'hoiGiu'};
+ return xin?{tien:tien.v,pt:xin.v,giu:giu?.v??null,dinhGia:dg?.v??null,lai:lai?.v??null}:null}
+// </gopTinh>
 // chạy sau khi tải xong data/*.json
 const run=D=>{
 const dTiem=D.tiem,dHoa=D.hoa,dCom=D['com-tam'],dXoi=D.xoi,dSt=D['sieu-thi'],dNau=D['nau-an'],dMeo=D.meo,dLan=D.lan,dMenu=D.menu;
@@ -331,6 +389,12 @@ $('tips').innerHTML=dMeo.meo.map(row(' ')).map(art).join('')+`<article><small>${
 for(const t of TAB){const e=document.createElement('section'),list=a=>`<div class="tips">${a.map(row(' ')).map(art).join('')}</div>`;e.id='v-'+t.id;e.hidden=true;
  e.innerHTML=`<div style="max-width:720px"><h2>${esc(t.ten)}</h2>${t.ghiChu?`<p class="s">${esc(t.ghiChu)}</p>`:''}${SH.some(s=>s.id===t.tiem)?`<div class="kq" id="the-${t.id}"></div>`:''}<div class="gd" style="margin-top:12px">${t.meo?.length?list(t.meo):''}${t.nhom.map((g,i)=>`<details${i?'':' open'}><summary>${esc(g.ten)}</summary>${list(g.meo)}</details>`).join('')}</div>${t.conThieu?`<p class="s" style="margin-top:12px">${esc(t.conThieu)}</p>`:''}</div>`;
  document.querySelector('main').append(e)}
+// ô máy tính góp vốn nằm trên nhóm mẹo đầu, số nhập chỉ giữ trong bộ nhớ
+for(const t of TAB.filter(t=>t.gopVon)){const F=t.gopVon,id=k=>`gop-${t.id}-${k}`,e=document.createElement('div');
+ e.innerHTML=`<h3 style="margin-top:12px">${esc(F.tieuDe)}</h3><p class="s">${esc(F.huongDan)}</p><div class="loc"><div class="o">${Object.entries(F.o).map(([k,v])=>`<div><label for="${esc(id(k))}">${esc(v)}</label><input id="${esc(id(k))}" data-k="${esc(k)}" inputmode="decimal" autocomplete="off"></div>`).join('')}</div></div><div class="kq" aria-live="polite"></div>`;
+ const ve=()=>{const c={};for(const i of e.querySelectorAll('input')){const k=i.dataset.k,x=i.value.trim(),v=c[k]=!x?null:/^\d+([.,]\d+)*$/.test(x)?gopSo(x):NaN;i.setAttribute('aria-invalid',v!==null&&!gopHop(F.gioiHan[k],v))}
+  const r=gopTinh(F,c);e.querySelector('.kq').innerHTML=r.dong.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')+[r.loi,r.ghi].filter(Boolean).map(x=>`<p class="s">${esc(x)}</p>`).join('')};
+ e.addEventListener('input',ve);ve();$('v-'+t.id).querySelector('.gd').before(e)}
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k];
 const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d={...b.dataset};fn(d);draw();save();if(d.k)[...$(id).querySelectorAll('button')].find(x=>x.dataset.k===d.k)?.focus()});
 on('tr',d=>{S.t=tog(S.t,d.k);const z={okst:'nost',nost:'okst'}[d.k];if(z&&S.t.includes(d.k))S.t=S.t.filter(x=>x!==z)});on('near',d=>S.near=tog(S.near,d.k));on('occ',d=>{S.occ=d.k;S.fl='';look()});on('tone',d=>{S.tone=S.tone===d.k&&!S.fl?'':d.k;S.fl='';look()});on('flw',d=>{S.fl=d.k;look()});
@@ -392,7 +456,10 @@ if(!window.claude){try{const g=JSON.parse(localStorage.getItem(HK));if(g?.key&&g
 const bare=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'),clean=s=>' '+s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}/]+/gu,' ').trim()+' ';
 // every: mọi mẹo của một tiệm. line: một mẹo thành câu trả lời, ghi nguồn khi cần
 const every=fd=>[...(fd.them||[]),...(fd.groups||[]).flatMap(g=>g[1]),...fd.tips],line=t=>`${t[0]}: ${t[1]}${dMeo.nguonKhongGhi.some(p=>t[2].startsWith(p))?'':` (${t[2]})`}`;
-function ask(q){let c=clean(q),pl=bare(c)===c;const has=k=>{const x=clean(k);if(!pl)return c.includes(x);const y=bare(x);return y.trim()==='cho'?c.includes(' gan cho '):c.includes(y)};
+function ask(q){
+ // hỏi về lời mời góp vốn (có cả tiền và phần trăm): đọc từ câu gốc vì clean bỏ dấu % và dấu phẩy
+ for(const t of TAB){const F=t.gopVon,x=F&&gopHoi(F,q);if(x){const r=gopTinh(F,x);return[...r.dong.map(([k,v])=>`${k}: ${v}`),r.loi,r.ghi].filter(Boolean)}}
+ let c=clean(q),pl=bare(c)===c;const has=k=>{const x=clean(k);if(!pl)return c.includes(x);const y=bare(x);return y.trim()==='cho'?c.includes(' gan cho '):c.includes(y)};
  const sh=SH.filter(s=>s.k.some(has)),tr=TR.filter(t=>t[2].some(has)),names=o=>[o[0],...(AL[o[0]]||[])];
  let oc=OCC.filter(o=>names(o).some(has));const lan=oc.flatMap(o=>LA[o[0]]);oc=oc.filter(o=>!lan.includes(o[0]));
  const fl=FN.filter(has).sort((a,b)=>b.length-a.length)[0],a=c.match(/(\d+) ?m ?2? /);

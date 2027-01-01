@@ -178,7 +178,7 @@
           "nguon": "Hướng dẫn trong game",
           "tuKhoa": ["đơn", "sốp pi", "app"]
         },
-        {"ten": "Hợp đồng suất ăn", "noiDung": "Quán thuộc công ty thì nhận được hợp đồng suất ăn. Chưa rõ số suất và giá.", "nguon": "Bản 2.3.3", "tuKhoa": ["suất ăn", "hợp đồng", "công ty"]},
+        {"ten": "Hợp đồng suất ăn", "noiDung": "Tiệm phải thuộc công ty. Văn phòng, công trình đặt cơm trưa, ký 1–6 tháng. Khách trả tiền cuối tháng nên chừa sẵn tiền mua hàng. Trễ thì bớt tiền, thiếu thì đền. Xem thêm ở tab Công ty.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["suất ăn", "hợp đồng", "công ty"]},
         {"ten": "Hai buổi đầu khai trương", "noiDung": "Hàng xóm ghé mừng, chịu chờ lâu và không chê đắt.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["khai trương"]},
         {"ten": "Mua đồ ngay trong bếp", "noiDung": "Vào bếp tiệm là mua được nồi cơm và nhập hàng. Tiệm ở thành phố xa cũng mua được nồi cơm.", "nguon": "Bản 2.3.8", "tuKhoa": ["mua nồi", "trong bếp"]},
         {"ten": "Đứng quan sát", "noiDung": "Bấm Đứng quan sát thì giờ và người làm chạy nhanh gấp 4.", "nguon": "Bản 2.3.5", "tuKhoa": ["quan sát", "tua nhanh", "qua giờ"]},

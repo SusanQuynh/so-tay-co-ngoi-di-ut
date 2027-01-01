@@ -66,7 +66,10 @@ for(const i of ids){const f=`data/tab/${i}.json`;
  if(coSan(i)){ok(M0.ten[i],`menu.ten: thiếu tên cho "${i}"`);ok(!existsSync(new URL(f,root)),`${f}: tab "${i}" đã có sẵn trong index.html, file này không được dùng`);continue}
  try{TAB[i]=JSON.parse(read(f))}catch(e){bad.push(`${f}: ${e.message}`)}}
 for(const f of readdirSync(new URL('data/tab/',root)))ok(f.endsWith('.json')&&ids.includes(f.slice(0,-5))&&!coSan(f.slice(0,-5)),`data/tab/${f}: file mồ côi, không tab nào trong menu.json dùng`);
-for(const[i,t]of Object.entries(TAB))check(t,{ten:'s','ghiChu?':'s','conThieu?':'s','tiem?':'s','tuKhoa?':['s'],'meo?':[tip],nhom:[{ten:'s',meo:[tip]}]},`tab/${i}`);
+for(const[i,t]of Object.entries(TAB))check(t,{ten:'s','ghiChu?':'s','conThieu?':'s','tiem?':'s','tuKhoa?':['s'],'meo?':[tip],'gopVon?':{tieuDe:'s',huongDan:'s',goiY:'s',sai:'s',ghi:'s',hoiGiu:'s',hoiTien:'s',saiThem:'s',nguong:'n',saiSo:'n',o:{tien:'s',pt:'s',giu:'s',dinhGia:'s',lai:'s'},gioiHan:{tien:{tren:'n','duoi?':'n','den?':'n'},pt:{tren:'n','duoi?':'n','den?':'n'},giu:{tren:'n','duoi?':'n','den?':'n'},dinhGia:{tren:'n','duoi?':'n','den?':'n'},lai:{tren:'n','duoi?':'n','den?':'n'}},
+  nhan:{ketLuan:'s',giaTri:'s',phan:'s',gia:'s',cai:'s'},ketLuan:{nhan:'s',traGia:'s',tuChoi:'s',thieu:'s'},
+  cau:{ketLuan:'s',on:'s',tot:'s',re:'s',sat:'s',mat:'s',xem:'s',giaTri:'s',conMot:'s',conHai:'s',anToan:'s',ganMat:'s',daMat:'s',toiDa:'s',hetCho:'s',sauSat:'s',trongGame:'s',giaOn:'s',giaTot:'s',giaRe:'s',giaChua:'s',cai:'s',thuVe:'s',trongGiu:'s',daIt:'s',caiHai:'s',caiDeu:'s',giaReGon:'s'},
+  hoi:{khong:['s'],loiMoi:['s'],nguoiKhac:['s'],ruoi:['s'],trieu:['s'],ty:['s'],tyRaTrieu:'n',phanTram:['s'],giu:['s'],dinhGia:['s'],congTy:['s'],lai:['s'],cuaMinh:['s'],dem:['s'],demDon:['s']}},nhom:[{ten:'s',meo:[tip]}]},`tab/${i}`);
 if(bad.length)done();
 const tabTips=Object.values(TAB).flatMap(t=>[...(t.meo??[]),...t.nhom.flatMap(g=>g.meo)]),allTips=[...D.meo.meo,...tabTips];
 for(const[i,t]of Object.entries(TAB)){if(t.tiem!==undefined)ok(D.tiem.tiem.some(s=>s.id===t.tiem),`tab/${i}.tiem: không có tiệm "${t.tiem}"`);
@@ -242,4 +245,73 @@ if(code&&!bad.length){const locTinh=new Function(code[1]+'return locTinh')(),goc
  for(const l of F.loai.filter(x=>x.cayXanh))for(const c of['',...F.chau.map(x=>x.ma)])for(const th of['',...F.theCay.map(x=>x.ma)])for(const mien of['','bac'])for(const dem of[null,0,30])for(const soChau of[null,3,100])t({loai:l.ma,chau:c,the:th,mien,dem,soChau,thang:12},{});
  for(const c of F.chau)for(const th of F.the)t({chau:c.ma,the:th.ma,soChau:3},{});
  for(const c of['',...F.chau.map(x=>x.ma)])for(const th of['',...F.the.map(x=>x.ma)])for(const mau of[[],['vang'],['vang','trang']])for(const mien of['','nam','bac'])for(const dem of[null,0,3,30])for(const bong of[null,1,30])for(const soChau of[null,1,3,100])t({chau:c,the:th,mau,mien,dem,bong,soChau,thang:12},{})}
+// máy tính góp vốn (gopVon trong data/tab/cong-ty.json)
+const GV=TAB['cong-ty'].gopVon,gcode=html.match(/\/\/ <gopTinh>\n([\s\S]*?)\/\/ <\/gopTinh>/);
+ok(GV,'tab/cong-ty: thiếu gopVon');ok(gcode,'index.html: thiếu hàm gopTinh');
+if(GV){ok(GV.nguong>0&&GV.nguong<100&&GV.saiSo>=0&&GV.saiSo<1&&GV.hoi.tyRaTrieu>0,'gopVon: nguong, saiSo, tyRaTrieu không hợp lệ');
+ for(const[k,g]of Object.entries(GV.gioiHan))ok(g.tren>=0&&(g.duoi??g.den??Infinity)>g.tren,`gopVon.gioiHan.${k}: không hợp lệ`);
+ // chữ của máy tính không được ghi cứng. Từ khóa một chữ ("tr") trùng id trong trang nên chỉ xét cụm có dấu cách. "đang có" còn là chữ giao diện của tab Tra hoa
+ const{hoi,...hien}=GV,strs=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strs):[];
+ for(const s of new Set([...strs(hien),...strs(hoi).filter(x=>x.includes(' ')&&x!=='đang có')])){ok(!new RegExp(`[>'"\`]\\s*${s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\s*[<'"\`$]`).test(html),`index.html ghi cứng chữ của gopVon: "${s}"`);ok(!s.includes('\u2014'),`gopVon: có gạch dài "${s}"`)}}
+if(GV&&gcode&&!bad.length){const{gopTinh,gopHoi}=new Function(gcode[1]+'return{gopTinh,gopHoi}')(),K=GV.ketLuan,N=GV.nhan;
+ const t=(c,kl,co={},khong={})=>{const r=gopTinh(GV,{tien:21,pt:15,giu:null,dinhGia:null,lai:null,...c}),at=`gopTinh ${JSON.stringify(c)}`,d=k=>r.dong.find(x=>x[0]===N[k])?.[1]??'';
+  ok(r.dong[0]?.[0]===N.ketLuan&&r.dong[0][1].startsWith(K[kl]),`${at}: kết luận là "${r.dong[0]?.[1]}", cần "${K[kl]}"`);ok(r.ghi===GV.ghi,`${at}: thiếu ghi chú`);
+  ok(r.dong.every(x=>x.every(y=>y&&!/NaN|undefined|null|Infinity|[{}]/.test(y))),`${at}: dòng hỏng`);
+  for(const[k,w]of Object.entries(co))for(const x of[w].flat())ok(d(k).includes(x),`${at}: ${k} là "${d(k)}", cần có "${x}"`);
+  for(const[k,w]of Object.entries(khong))ok(!d(k).includes(w),`${at}: ${k} không được có "${w}"`)};
+ t({},'thieu',{giaTri:['140','119'],phan:'85%',gia:'119 triệu',cai:'17,6%'},{phan:'nếu'});
+ t({giu:70},'thieu',{phan:['59,5%','55%']});
+ t({giu:60},'traGia',{phan:['51%','45%','9,9%']});
+ t({giu:55},'tuChoi',{phan:['46,8%','40%','4,9%']});
+ t({giu:50},'tuChoi',{phan:['42,5%','35%',GV.cau.hetCho.replace('{n}',50)]},{phan:'-'});
+ t({giu:65},'traGia',{phan:['55,3%','50%','14,9%']});
+ t({dinhGia:119},'nhan',{gia:GV.cau.giaOn.split('{')[0]});
+ t({dinhGia:200},'traGia',{gia:['9,5%','35,3']});
+ t({dinhGia:60},'nhan',{gia:'10,6'});
+ t({giu:55,dinhGia:60},'tuChoi');
+ t({lai:20},'thieu',{cai:['17,6%','3 triệu','7 tháng']});
+ t({lai:NaN,dinhGia:-1},'thieu',{gia:'119 triệu'},{cai:'tháng'});
+ for(const[c,w]of[[{tien:null},'goiY'],[{pt:null},'goiY'],[{tien:0},'sai'],[{tien:NaN},'sai'],[{pt:0},'sai'],[{pt:100},'sai'],[{giu:0},'sai'],[{giu:101},'sai'],[{giu:NaN},'sai']]){
+  const r=gopTinh(GV,{tien:21,pt:15,giu:null,dinhGia:null,lai:null,...c});ok(!r.dong.length&&r.ghi===GV[w],`gopTinh ${Object.entries(c)}: phải chỉ có câu ${w}`)}
+ const h=(q,w)=>{const r=gopHoi(GV,q),got=r&&[r.tien,r.pt,r.giu,r.dinhGia,r.lai].join();ok(got===(w&&w.join()),`gopHoi "${q}": ${got}, cần ${w&&w.join()}`)};
+ h('bán 20 triệu đóng thuế 10%',null);h('giá thuê 20 triệu tăng 10%',null);
+ // vòng 3: định giá, lãi đứng trước lời mời, "rưỡi", nhiều số tiền hay phần của người khác thì hỏi lại
+ for(const x of['công ty trị giá','công ty đáng giá','công ty mình','định giá công ty mình','định giá'])h(`${x} 200 triệu, họ góp 21 triệu lấy 15%`,[21,15,null,200,null]);
+ for(const x of['lãi mỗi tháng','lãi tháng','lãi'])h(`${x} 20 triệu, góp 21 triệu lấy 15%`,[21,15,null,null,20]);
+ h('21 triệu cho 15%, lãi mỗi tháng 20 triệu',[21,15,null,null,20]);
+ h('vốn 50 triệu, có người góp 21 triệu lấy 15%',[21,15,null,null,null]);
+ for(const x of['vợ giữ 30%','người khác giữ 30%','cổ đông khác giữ 30%','vợ mình giữ 30%','vo giu 30%'])h(`mình giữ 70%, ${x}, có người góp 21 triệu lấy 15%`,[21,15,70,null,null]);
+ h('có người góp 21 triệu lấy 15%, mình giữ 70%, chồng mình giữ 30%',[21,15,70,null,null]);
+ h('1 tỷ rưỡi lấy 15%',[1500,15,null,null,null]);h('2 ty ruoi lay 15%',[2500,15,null,null,null]);h('1 triệu rưỡi cho 15%',[1.5,15,null,null,null]);
+ for(const x of['mình nắm','phần mình','mình hiện có','phần của mình'])h(`21 triệu cho 15%, ${x} 70%`,[21,15,70,null,null]);
+ for(const[q,k]of[['người khác giữ 30%, góp 21 triệu lấy 15%','hoiGiu'],['vợ giữ 30%, mình 70%, góp 21 triệu lấy 15%','hoiGiu'],['vợ mình giữ 30%, góp 21 triệu lấy 15%','hoiGiu'],['21 triệu cho 15%, có 1 cổ đông khác giữ 20%','hoiGiu'],['50 triệu với 21 triệu lấy 15%','hoiTien']]){const r=gopHoi(GV,q),o=r&&gopTinh(GV,r);ok(o&&!o.dong.length&&o.ghi===GV[k],`gopHoi "${q}": phải hỏi lại`)}
+ h('21 triệu cho 15%',[21,15,null,null,null]);
+ h('có người góp 21 triệu lấy 15%, mình đang giữ 70%',[21,15,70,null,null]);
+ h('co nguoi gop 21tr lay 15 % minh con 70%',[21,15,70,null,null]);
+ h('mình giữ 60%, góp 1,5 tỷ lấy 12,5%',[1500,12.5,60,null,null]);
+ h('21 triệu cho 15%, định giá 200 triệu',[21,15,null,200,null]);
+ h('công ty 200 triệu, họ góp 21 triệu lấy 15 phần trăm',[21,15,null,200,null]);
+ h('góp vào công ty 21 triệu lấy 15%',[21,15,null,null,null]);
+ h('lãi 20 triệu, góp 21 triệu lấy 15%',[21,15,null,null,20]);
+ for(const q of['gần trường 20 triệu','vốn mở 50 triệu','mình giữ 70%','thuế 10%','21 triệu, mình giữ 70%','15% cho 3 người'])h(q,null)
+ // vòng 2: phần đang giữ, số ghép, mức tối đa, để trống phần giữ, lãi phải tăng, giữ không quá nửa, báo ô sai, số nhỏ và số lớn
+ h('15% giá 21 triệu, mình có 60%',[21,15,60,null,null]);
+ for(const[q,g]of[['mình có 70%, họ góp 21 triệu lấy 15%',70],['mình có 70% cổ phần, bán 15% giá 21 triệu',70],['mình sở hữu 60%, góp 21 triệu lấy 15%',60],['toi dang co 60%, gop 21tr lay 15%',60],['họ góp 21 triệu để giữ 15%, mình giữ 70%',70]])h(q,[21,15,g,null,null]);
+ h('có người góp 21 triệu lấy 15%',[21,15,null,null,null]);
+ for(const q of['góp 21 triệu lấy 15%, người kia 60%','21 triệu 15% 60%']){const r=gopHoi(GV,q),o=r&&gopTinh(GV,r);ok(o&&!o.dong.length&&o.ghi===GV.hoiGiu,`gopHoi "${q}": phải hỏi lại phần đang giữ`)}
+ for(const[q,v,p=15]of[['1 tỷ 200 triệu cho 15%',1200],['1 tỷ 2 lấy 15%',1200],['1 ty 200 lấy 15%',1200],['1tr5 cho 15%',1.5],['1 triệu 5 cho 15%',1.5],['1 tỷ 15%',1000],['1 tỷ 2%',1000,2],['1 tỷ 15 phần trăm',1000]])h(q,[v,p,null,null,null]);
+ for(const q of['vay 20 triệu trả 2% một tháng','bớt 10% còn 2 triệu','20 triệu lãi suất 2%'])h(q,null);
+ h('tiệm váy cưới: góp 21 triệu lấy 15%',[21,15,null,null,null]);
+ t({giu:55,dinhGia:200},'tuChoi',{gia:'35,3'},{gia:'9,5%'});
+ t({giu:70,dinhGia:200},'traGia',{gia:'9,5%'});
+ t({},'thieu',{phan:GV.cau.trongGiu.replace('{g}',100)});
+ t({giu:100},'thieu',{},{phan:GV.cau.trongGiu.replace('{g}',100)});
+ t({giu:70},'thieu',{cai:['17,6%','27,3%']});
+ t({giu:10},'tuChoi',{cai:'17,6%'},{cai:'-'});
+ for(const giu of[45,50]){t({giu},'tuChoi',{ketLuan:GV.cau.daIt,phan:GV.cau.hetCho.replace('{n}',50)});
+  t({giu},'tuChoi',{},{phan:GV.cau.daMat});t({giu},'tuChoi',{},{ketLuan:GV.cau.mat})}
+ t({tien:1500,giu:70},'thieu',{giaTri:['10.000','8.500']});
+ t({lai:1000000,giu:70},'thieu',{cai:'150.000'});
+ t({lai:1000,tien:.01},'thieu',{cai:'0,00007 tháng'});
+ for(const[c,w]of[[{dinhGia:NaN},1],[{lai:-1},1],[{dinhGia:200},0]]){const r=gopTinh(GV,{tien:21,pt:15,giu:null,dinhGia:null,lai:null,...c});ok(w?r.loi===GV.saiThem:!r.loi,`gopTinh ${Object.entries(c)}: báo ô sai không đúng`)}}
 done();

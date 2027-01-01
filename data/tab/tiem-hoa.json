@@ -91,7 +91,7 @@
         },
         {
           "ten": "Đơn hoa doanh nghiệp",
-          "noiDung": "Tiệm hoa vào công ty thì nhận đơn doanh nghiệp, giá gấp 1,3 khách lẻ. Số đơn nhận theo sức thợ, không còn chiếm chỗ đơn lớn. Muốn nhận nhiều thì thêm thợ. Tiệm đã vào công ty vẫn thêm được ngành cưới hỏi.",
+          "noiDung": "Tiệm hoa vào công ty thì nhận đơn doanh nghiệp, giá gấp 1,3 khách lẻ. Số đơn nhận theo sức thợ, không còn chiếm chỗ đơn lớn. Muốn nhận nhiều thì thêm thợ, ôm nhiều quá thì công ty ngại đặt. Tiệm đã vào công ty vẫn thêm được ngành cưới hỏi.",
           "nguon": "Cẩm nang, bản 2.3.40",
           "tuKhoa": ["doanh nghiệp", "công ty", "cưới hỏi"]
         },
