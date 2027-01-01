@@ -98,6 +98,15 @@
       ]
     },
     {
+      "ten": "Cách gọi vốn",
+      "meo": [
+        {"ten": "Gọi vốn từng bước", "noiDung": "1. Khai đủ thuế cho đủ số kỳ. 2. Chọn sẵn việc cần tiền. 3. Xem thẻ Định giá ở app Công ty, trang Góp vốn. 4. Mời người hợp tính. 5. So giá, trả giá rồi mới chịu. 6. Dùng tiền đúng việc đã nói, báo cáo quý đúng hẹn.", "nguon": "Rút ra từ hướng dẫn trong game", "tuKhoa": ["hướng dẫn gọi vốn", "cách gọi vốn", "gọi vốn", "từng bước"]},
+        {"ten": "Chuẩn bị trước khi gọi vốn", "noiDung": "Khai đủ, nộp đủ thuế cho hồ sơ đẹp. Trả bớt nợ, hoàn tiền tạm ứng, để tiền trong tài khoản công ty. Nhờ vậy định giá lên, họ soi sổ cũng không có gì để hỏi.", "nguon": "Rút ra từ hướng dẫn trong game", "tuKhoa": ["chuẩn bị", "gọi vốn", "hồ sơ"]},
+        {"ten": "Trả lời lời mời góp vốn", "noiDung": "Lời mời chờ vài ngày, đừng vội. Có bốn nút: Chịu, Xin giá khác, Để coi đã, Từ chối. Bấm Để coi đã nếu chưa chắc.", "nguon": "Màn Góp vốn trong game", "tuKhoa": ["lời mời", "xin giá khác", "trả giá", "góp vốn"]},
+        {"ten": "Dùng tiền góp vào đâu", "noiDung": "Có bốn việc: Mở tiệm mới, Làm hợp đồng, Trả nợ, Dự phòng. Chọn việc mình sẽ làm thật. Chưa có việc cụ thể thì bấm Khoan đã.", "nguon": "Màn Góp vốn trong game", "tuKhoa": ["tiền góp", "góp vốn"]}
+      ]
+    },
+    {
       "ten": "Người góp vốn",
       "meo": [
         {"ten": "Mời ai góp vốn", "noiDung": "Người quen khá giả, thành viên cộng đồng phường, nhà đầu tư, cả vợ hay chồng bạn. Muốn tự gọi vốn thì phải khai đủ số kỳ thuế trước, trang Góp vốn ghi còn thiếu mấy kỳ. Chưa đủ kỳ thì người quen có của vẫn có khi tự nhắn hỏi hùn vốn.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["góp vốn", "mời", "hùn vốn", "vợ", "chồng"]},
