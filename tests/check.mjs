@@ -67,9 +67,10 @@ for(const i of ids){const f=`data/tab/${i}.json`;
  if(coSan(i)){ok(M0.ten[i],`menu.ten: thiếu tên cho "${i}"`);ok(!existsSync(new URL(f,root)),`${f}: tab "${i}" đã có sẵn trong index.html, file này không được dùng`);continue}
  try{TAB[i]=JSON.parse(read(f))}catch(e){bad.push(`${f}: ${e.message}`)}}
 for(const f of readdirSync(new URL('data/tab/',root)))ok(f.endsWith('.json')&&ids.includes(f.slice(0,-5))&&!coSan(f.slice(0,-5)),`data/tab/${f}: file mồ côi, không tab nào trong menu.json dùng`);
-for(const[i,t]of Object.entries(TAB))check(t,{ten:'s','ghiChu?':'s','conThieu?':'s','tiem?':'s','tuKhoa?':['s'],'meo?':[tip],'khoThue?':{tieuDe:'s',huongDan:'s',goiY:'s',ghi:'s',choMoiM2:'n',tuanMoiThang:'n',nguongDay:'n',ganBang:'n',soTin:'n',khung:{co:'s',tin:'s'},o:{co:'s',dung:'s',thue:'s'},oTin:{m2:'s',thue:'s',cho:'s',thang:'s'},
-  gioiHan:{co:{tren:'n'},dung:{tren:'n'},thue:{tren:'n'},m2:{tren:'n'},cho:{tren:'n'},thang:{tren:'n'}},nhan:{ketLuan:'s',kho:'s',so:'s'},ketLuan:{chua:'s',tim:'s',xem:'s',doi:'s',them:'s',rong:'s',re:'s',ngang:'s',mot:'s'},
-  cau:{ketLuan:'s',conTrong:'s',ganDay:'s',du:'s',duRe:'s',day:'s',tin:'s',cho:'s',tuan:'s',gia:'s',trieu:'s',nghin:'s',uoc:'s',ky:'s',thieuCho:'s',chuyen:'s',sapDay:'s',dat:'s',re:'s',bang:'s',reNhat:'s',ngang:'s',chuaCo:'s'},loi:{dung:'s',so:'s',thieu:'s'},
+for(const[i,t]of Object.entries(TAB))check(t,{ten:'s','ghiChu?':'s','conThieu?':'s','tiem?':'s','tuKhoa?':['s'],'meo?':[tip],'meoChiHoi?':'b','khoThue?':{tieuDe:'s',huongDan:'s',goiY:'s',ghi:'s',choMoiM2:'n',tuanMoiThang:'n',nguongDay:'n',nguongHet:'n',ganBang:'n',tuanDuTru:'n',giaMoc:['n'],toiDaLuu:'n',khung:{co:'s',xem:'s'},o:{co:'s',dung:'s',thue:'s'},oXem:{n:'s',m2:'s',rent:'s',cho:'s',hd:'s'},
+  gioiHan:{co:{tren:'n'},dung:{tren:'n'},thue:{tren:'n'},m2:{tren:'n'},rent:{tren:'n'},cho:{tren:'n'},hd:{tren:'n'}},ketLuan:{nen:'s',can:'s',khong:'s'},mucGia:{re:'s',thuong:'s',dat:'s'},
+  cau:Object.fromEntries('cho uoc tuan gia ky trieu nghin dat re bang chuyen khongChua chuaCo thieuTien conTrong day chuaHet giaOn datHon onMoc datMoc vanDay reTuan duDung themKho thieuKho chuaKho moc theoKho theoTien theoCa'.split(' ').map(k=>[k,'s'])),
+  loi:{dung:'s',so:'s',thieu:'s'},luu:Object.fromEntries('tieuDe huongDan trong nut moi xoa thieu daLuu capNhat trenMay ban xungDot chuaRo dem m2 tuan chuaTien'.split(' ').map(k=>[k,'s'])),
   hoi:{them:['s'],khong:['s'],ruoi:['s'],m2:['s'],cho:['s'],thang:['s'],gia:['s'],nghin:['s'],trieu:['s']}},'gopVon?':{tieuDe:'s',huongDan:'s',goiY:'s',sai:'s',ghi:'s',hoiGiu:'s',hoiTien:'s',saiThem:'s',nguong:'n',saiSo:'n',o:{tien:'s',pt:'s',giu:'s',dinhGia:'s',lai:'s'},gioiHan:{tien:{tren:'n','duoi?':'n','den?':'n'},pt:{tren:'n','duoi?':'n','den?':'n'},giu:{tren:'n','duoi?':'n','den?':'n'},dinhGia:{tren:'n','duoi?':'n','den?':'n'},lai:{tren:'n','duoi?':'n','den?':'n'}},
   nhan:{ketLuan:'s',giaTri:'s',phan:'s',gia:'s',cai:'s'},ketLuan:{nhan:'s',traGia:'s',tuChoi:'s',thieu:'s'},
   cau:{ketLuan:'s',on:'s',tot:'s',re:'s',sat:'s',mat:'s',xem:'s',giaTri:'s',conMot:'s',conHai:'s',anToan:'s',ganMat:'s',daMat:'s',toiDa:'s',hetCho:'s',sauSat:'s',trongGame:'s',giaOn:'s',giaTot:'s',giaRe:'s',giaChua:'s',cai:'s',thuVe:'s',trongGiu:'s',daIt:'s',caiHai:'s',caiDeu:'s',giaReGon:'s'},
@@ -327,43 +328,54 @@ if(GV&&gcode&&!bad.length){const{gopTinh,gopHoi}=new Function(gcode[1]+'return{g
 const KT=TAB['thue-kho']?.khoThue,kcode=html.match(/\/\/ <khoTinh>\n([\s\S]*?)\/\/ <\/khoTinh>/);
 ok(KT,'tab/thue-kho: thiếu khoThue');ok(kcode,'index.html: thiếu hàm khoTinh');
 ok(ids[0]==='mat-bang'&&M0.nhom[0].tab.join()==='mat-bang,thue-kho','menu: nhóm đầu phải là mat-bang rồi thue-kho');
-if(KT){ok(KT.choMoiM2>0&&KT.tuanMoiThang>4&&KT.tuanMoiThang<4.5&&KT.nguongDay>0&&KT.nguongDay<100&&KT.ganBang>=0&&KT.soTin>=1,'khoThue: số không hợp lệ');
+if(KT){ok(KT.choMoiM2>0&&KT.tuanMoiThang>4&&KT.tuanMoiThang<4.5&&KT.nguongDay>0&&KT.nguongDay<KT.nguongHet&&KT.nguongHet<=100&&KT.ganBang>=0&&KT.tuanDuTru>0&&KT.giaMoc.length===2&&KT.giaMoc[0]>0&&KT.giaMoc[0]<KT.giaMoc[1]&&KT.toiDaLuu>=1,'khoThue: số không hợp lệ');
+ ok(TAB['thue-kho'].meoChiHoi===true,'thue-kho: mẹo phải chỉ dùng để hỏi (meoChiHoi)');
  const{hoi,...hien}=KT,strs=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strs):[];
- // hai nhãn này tab mặt bằng cũng có sẵn trong index.html
- for(const s of new Set([...strs(hien),...strs(hoi).filter(x=>x.includes(' '))])){if(['Diện tích (m²)','Hợp đồng (tháng)'].includes(s))continue;ok(!new RegExp(`[>'"\`]\\s*${s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\s*[<'"\`$]`).test(html),`index.html ghi cứng chữ của khoThue: "${s}"`);ok(!s.includes('\u2014'),`khoThue: có gạch dài "${s}"`)}}
-if(KT&&kcode&&gcode&&!bad.length){const{khoTinh,khoHoi}=new Function(gcode[1]+kcode[1]+'return{khoTinh,khoHoi}')(),K=KT.ketLuan,N=KT.nhan;
- const tin=(o={})=>({m2:null,thue:null,cho:null,thang:null,...o}),ten=n=>KT.khung.tin.replace('{n}',n);
- const chay=(c={})=>khoTinh(KT,{co:null,dung:null,thue:null,...c,ads:(c.ads??[]).map(tin)});
- const t=(c,kl,co={},khong={})=>{const r=chay(c),at=`khoTinh ${JSON.stringify(c)}`,d=k=>r.dong.find(x=>x[0]===(N[k]??k))?.[1]??'';
-  ok(r.dong[0]?.[0]===N.ketLuan&&r.dong[0][1].startsWith(K[kl].split('{')[0]),`${at}: kết luận là "${r.dong[0]?.[1]}", cần "${K[kl]}"`);ok(r.ghi===KT.ghi,`${at}: thiếu ghi chú`);
-  ok(r.dong.every(x=>x.every(y=>y&&!/NaN|undefined|null|Infinity|[{}]/.test(y))),`${at}: dòng hỏng`);
-  for(const[k,w]of Object.entries(co))for(const x of[w].flat())ok(d(k).includes(x),`${at}: ${k} là "${d(k)}", cần có "${x}"`);
-  for(const[k,w]of Object.entries(khong))ok(!d(k).includes(w),`${at}: ${k} không được có "${w}"`);return r};
- const that={co:764,dung:652,ads:[{m2:99,thue:900,cho:396,thang:12}]};
- t(that,'them',{kho:['85%','112'],[ten(1)]:['396','227 nghìn','chừng 46,8 triệu','652']},{[ten(1)]:'ước',ketLuan:ten(1)});ok(!chay(that).dong.some(x=>x[1].includes('chừng chừng')),'khoTinh: lặp chữ chừng');
- ok(!chay(that).dong.some(x=>x[0]===N.so),'khoTinh: một tin thì không xếp hạng');
- t({ads:[{m2:37,thue:400}]},'mot',{[ten(1)]:['148','(ước theo','270 nghìn']});
- // đúng 85% đã là gần đầy, dưới thì chưa
- t({co:100,dung:85},'tim',{kho:'85%'});t({co:1000,dung:849},'chua',{kho:['84%','151']});t({co:100,dung:100},'tim');
- t({co:100,dung:50,ads:[{thue:100,cho:500}]},'chua',{[ten(1)]:'10%'});
- // tin rẻ mỗi chỗ nhưng không chứa hết thì không được khuyên đổi sang
- const hai={co:764,dung:652,thue:1500,ads:[{thue:500,cho:500},{thue:1700,cho:1000}]};
- t(hai,'xem',{ketLuan:ten(2),so:ten(1),[ten(2)]:['65%','200 nghìn'],[ten(1)]:'652'});
- t({...hai,thue:2000},'xem',{[ten(2)]:'300 nghìn'});
- t({co:764,dung:652,ads:[{thue:900,cho:700}]},'rong',{[ten(1)]:['93%',KT.cau.sapDay.split('{')[0].trim()]});
- t({dung:300,ads:[{thue:900,cho:396}]},'doi',{ketLuan:ten(1)});t({dung:500,ads:[{thue:900,cho:396}]},'them');
- t({ads:[{thue:900,cho:396},{thue:600,cho:300}]},'re',{ketLuan:ten(2),so:ten(2)});
- t({ads:[{thue:1000,cho:400},{thue:1040,cho:400}]},'ngang',{so:[ten(1),ten(2)]});
- // chữ gợi ý và lỗi
- ok(chay().ghi===KT.goiY&&!chay().dong.length,'khoTinh: trống thì chỉ gợi ý');
- {const r=chay({co:100,dung:120});ok(r.loi.includes(KT.loi.dung)&&r.xau.includes('dung')&&!r.dong.length,'khoTinh: dùng quá sức chứa phải báo lỗi')}
- {const r=chay({ads:[{thue:900},{m2:99,thue:900}]});ok(r.loi.includes(KT.loi.thieu.replace('{tin}',ten(1)))&&r.dong.some(x=>x[0]===ten(2))&&!r.dong.some(x=>x[0]===ten(1)),'khoTinh: tin thiếu số phải bỏ qua và nhắc')}
- for(const o of[{thue:NaN,cho:10},{thue:900,m2:-1},{thue:900,m2:9,thang:0}]){const r=chay({ads:[o]});ok(r.loi.includes(KT.loi.so.replace('{tin}',ten(1)))&&!r.dong.length,`khoTinh ${Object.entries(o)}: phải báo số sai`)}
+ // các chữ này tab mặt bằng cũng có sẵn trong index.html
+ for(const s of new Set([...strs(hien),...strs(hoi).filter(x=>x.includes(' '))])){if(['Diện tích (m²)','Hợp đồng (tháng)','Nên thuê','Cân nhắc','Không nên thuê','Xóa','rẻ','vừa phải','đắt','chưa rõ tiền thuê'].includes(s))continue;ok(!new RegExp(`[>'"\`]\\s*${s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\s*[<'"\`$]`).test(html),`index.html ghi cứng chữ của khoThue: "${s}"`);ok(!s.includes('\u2014'),`khoThue: có gạch dài "${s}"`)}}
+if(KT&&kcode&&gcode&&!bad.length){const{khoTinh,khoHoi}=new Function(gcode[1]+kcode[1]+'return{khoTinh,khoHoi}')(),C=KT.cau;
+ const chay=(c={})=>khoTinh(KT,{co:null,dung:null,thue:null,cash:null,m2:null,rent:null,cho:null,hd:null,...c});
+ const dien=(k,o={})=>C[k].replace(/\{(\w+)\}/g,(m,x)=>o[x]??m);
+ // co, khong: các đoạn phải có, không được có trong lý do và số liệu
+ const t=(c,muc,co=[],khong=[])=>{const r=chay(c),at=`khoTinh ${JSON.stringify(c)}`,x=[...r.lyDo,...r.so].join(' ');
+  ok(r.muc===muc,`${at}: muc "${r.muc}", cần "${muc}" (${x} ${r.loi})`);ok(r.ghi===KT.ghi&&!r.loi,`${at}: thiếu ghi chú hoặc có lỗi "${r.loi}"`);ok(r.lyDo.length,`${at}: thiếu lý do`);
+  ok(!/NaN|undefined|null|Infinity|[{}]/.test(x),`${at}: dòng hỏng "${x}"`);
+  for(const w of co)ok(x.includes(w),`${at}: cần có "${w}", được "${x}"`);for(const w of khong)ok(!x.includes(w),`${at}: không được có "${w}"`);return r};
+ // trường hợp thật: 99 m² 900 nghìn, kho đang có 764/652
+ const that={co:764,dung:652,m2:99,rent:900,cho:396,hd:12};
+ t(that,'khong',[dien('duDung',{n:95}),'396','227 nghìn','46,8 triệu',dien('khongChua',{dung:'652'}),'112','85%'],['ước']);
+ // thiếu hoặc sai số thì không khuyên
+ for(const c of[{},{co:764,dung:652,thue:900}]){const r=chay(c);ok(!r.muc&&!r.loi&&r.ghi===KT.goiY&&!r.lyDo.length&&!r.so.length,`khoTinh ${JSON.stringify(c)}: chỉ gợi ý`)}
+ for(const c of[{rent:900},{m2:99},{cho:396,hd:12},{hd:12}]){const r=chay(c);ok(!r.muc&&r.loi===KT.loi.thieu,`khoTinh ${JSON.stringify(c)}: phải nhắc thiếu`)}
+ for(const dung of[0,null])ok(chay({...that,co:0,dung}).muc==='can'&&JSON.stringify(chay({...that,co:0,dung}))===JSON.stringify(chay({...that,co:null,dung:null})),'khoTinh: sức chứa 0 phải như chưa có kho');
+ for(const[c,k,khung]of[[{rent:NaN,cho:10},'rent','xem'],[{rent:900,m2:-1},'m2','xem'],[{rent:900,m2:9,hd:0},'hd','xem'],[{rent:900,m2:.1},null,'xem'],[{...that,co:-1},'co','co'],[{...that,thue:NaN},'thue','co']]){const r=chay(c);ok(!r.muc&&r.loi===KT.loi.so.replace('{khung}',KT.khung[khung])&&(!k||r.xau.includes(k)),`khoTinh ${JSON.stringify(c)} ${Object.values(c)}: phải báo số sai, được "${r.loi}"`)}
+ {const r=chay({...that,dung:800});ok(!r.muc&&r.loi===KT.loi.dung&&r.xau.includes('dung'),'khoTinh: dùng quá sức chứa phải báo lỗi')}
+ // tiền: đủ đúng 4 tuần thì được, thiếu thì thôi, đứng trên mọi luật khác
+ const thieu=dien('thieuTien',{co:'3,6 triệu',tuan:4,can:'3,6 triệu'}).split(' ').slice(0,3).join(' ');
+ t({...that,cash:3.6},'khong',[],[thieu]);t({rent:900,cho:396,cash:3.6},'can',[],[thieu]);t({rent:900,cho:396,cash:3.599},'khong',[thieu]);t({rent:900,cho:396,cash:0},'khong',[thieu]);t({co:1000,dung:900,thue:2000,rent:4000,cho:2000,cash:1},'khong',[thieu,'16 triệu']);
+ // kho đang có dưới 85% thì chưa cần
+ const rong={co:1000,thue:2000,rent:2400,cho:1200};
+ t({...rong,dung:849},'khong',[dien('conTrong',{pt:84,n:85})]);t({...rong,dung:850},'nen',[dien('day',{n:85}),C.chuaHet,'70%']);
+ // đổi xong còn đầy từ 85% thì thôi, trừ khi mỗi tuần rẻ hơn
+ const chat={co:1000,dung:850,thue:2000,rent:2000,cho:1000};
+ t(chat,'khong',[dien('vanDay',{n:85})],[C.reTuan]);t({...chat,thue:null},'khong');t({...chat,rent:1999},'can',[C.reTuan]);t({...chat,cho:1001},'nen');
+ // giá mỗi chỗ đắt hơn kho đang có quá 5%
+ const gia={co:1000,dung:900,thue:2000,cho:2000};
+ t({...gia,rent:4200},'nen',[dien('giaOn',{n:5})]);t({...gia,rent:4201},'can',[dien('datHon',{n:5})]);
+ // chưa rõ tiền kho đang có thì so với mức trên của giaMoc
+ t({...gia,thue:null,rent:5670},'nen',['270','2 tin']);t({...gia,thue:null,rent:5671},'can',['270','2 tin']);
+ // không chứa hết: chỉ làm kho thêm khi đầy từ 95%
+ t({co:1000,dung:950,rent:900,cho:396},'can',[dien('themKho',{n:95})]);t({co:1000,dung:949,rent:900,cho:396},'khong',[dien('duDung',{n:95})]);
+ // chưa rõ kho đang có
+ const muc=m=>dien('moc',{muc:KT.mucGia[m],a:227,b:270});
+ for(const c of[{},{co:764},{dung:652}])t({...c,rent:900,cho:396},'can',[C.thieuKho,C.chuaKho,muc('thuong')]);
+ for(const[rent,m]of[[2835,'thuong'],[2836,'dat'],[2157,'thuong'],[2156,'re']])t({rent,cho:1000},'can',[muc(m)]);
+ // ước số chỗ theo diện tích
+ t({m2:37,rent:400},'can',[dien('uoc',{cho:148,n:4}).slice(1),'270 nghìn']);
  const h=(q,w)=>{const r=khoHoi(KT,q),got=r&&[r.m2,r.thue,r.cho,r.thang].join('|');ok(got===(w??null),`khoHoi "${q}": ${got}, cần ${w}`)};
  // "1 triệu 2" là 1,2 triệu; mặt bằng có kho không phải tin kho
  h('kho 99m2 1 triệu 2','99|1tr2||');h('kho 99m2 1 triệu 200 nghìn','99|1tr200||');h('kho 99m2 1 triệu rưỡi','99|1tr5||');h('kho 99m2 1tr ruoi','99|1tr5||');h('kho 99m2 1 triệu 12 tháng','99|1tr||12');h('kho 1 triệu 99m2','99|1tr||');h('kho có khoảng 396 chỗ giá 900k','|900k|396|');
  for(const q of['mặt bằng 60m2 thuê 900k có kho','thuê mặt bằng 60m2 1tr2 có kho lạnh'])h(q);
- {const r=khoTinh(KT,{co:1000,dung:900,thue:null,ads:[{m2:null,thue:1000,cho:1200,thang:null},{m2:null,thue:2400,cho:3000,thang:null}]});ok(r.dong[0][1].includes('Tin 1')&&r.dong[0][1].includes(KT.cau.duRe),`khoTinh: phải chọn tin chứa đủ có tiền thuê thấp nhất, được "${r.dong[0][1]}"`)}
  h('thuê kho 99m2 900k','99|900k||');h('kho 99 m2 900k 396 chỗ','99|900k|396|');h('kho 99 m² giá 900 nghìn/tuần 12 tháng','99|900k||12');
  h('thue kho 150 m2 1tr2','150|1tr2||');h('kho 1.200 chỗ thuê 2,5 triệu','|2,5tr|1.200|');h('thuê kho 37 mét vuông giá 400','37|400||');
  for(const q of['thịt kho 900k','gần chợ 20 m2 thuê 900k','thuê kho','kho 99 m2','kho 900k','khó thuê 20 m2 900k','thủ kho 2 chỗ 900k'])h(q,null)}

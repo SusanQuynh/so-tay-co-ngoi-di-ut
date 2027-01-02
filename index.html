@@ -55,7 +55,7 @@ main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 .say{background:var(--soft);padding:14px 16px;border-radius:0 0 18px 18px;display:grid;gap:6px}
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dec{font-size:30px}.dec.yes{color:light-dark(#1d6b34,#7fdc98)}.dec.mid{color:light-dark(#8a4b00,#ffc266)}.dec.nope{color:var(--pink)}.say ul{margin:0;padding-left:20px}
-.ctl{display:grid;gap:18px}.ctl p{margin-bottom:6px}
+.kho-kq{border-radius:14px;margin-top:12px}.kl{overflow-wrap:anywhere}.ctl{display:grid;gap:18px}.ctl p{margin-bottom:6px}
 </style>
 <section id="v-mat-bang"><div class="two">
 <div><div class="shop"><div class="sign"><small id="sl"></small><div class="big" id="sn"></div></div><div class="awn"></div><div class="door"><div class="sh"></div><div class="room" id="pic"></div><div class="sh"></div></div></div><div class="say" id="say" role="status"></div></div>
@@ -73,7 +73,7 @@ main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 <div><h2>Mặt bằng đã lưu</h2><p class="s">Bấm vào một chỗ để xem lại. Mở tiệm ở đâu thì chọn loại tiệm ngay dưới chỗ đó.</p><div class="list" id="saved"></div><div style="margin-top:16px"><div id="hb" hidden style="margin-bottom:22px"><h3>Repo GitHub của bạn</h3><p class="s" style="margin:4px 0 10px" id="hi"></p>
 <div id="hf" class="ctl" style="gap:10px"><div><label for="hr">Repo private</label><input id="hr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="tên-tài-khoản/tên-repo"></div><div><label for="hk">Khóa GitHub</label><input id="hk" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="github_pat_…"></div><div class="chips"><button class="go" id="hc">Kết nối</button></div></div>
 <div id="hd2" class="chips" hidden><button class="go" id="hs">Lưu lên GitHub</button><button id="ho">Mở từ GitHub</button><button id="hu" hidden>Hoàn tác</button><button id="hx">Quên khóa</button></div><p id="hm" role="status" style="margin-top:6px"></p></div>
-<h3>File của bạn</h3><p class="s" style="margin:4px 0 10px">Mặt bằng, tiệm đã mở và giá vốn nằm chung trong file so-tay-di-ut.json trên máy bạn. Mở file sẽ thay toàn bộ dữ liệu đang có trong trang.</p><div class="chips"><button class="go" id="bs" hidden>Lưu vào file</button><button id="bo">Mở file</button><button id="bu" hidden>Hoàn tác</button></div><input type="file" id="bf" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden><p id="bm" role="status" style="margin-top:6px"></p></div>
+<h3>File của bạn</h3><p class="s" style="margin:4px 0 10px">Mặt bằng, kho, tiệm đã mở và giá vốn nằm chung trong file so-tay-di-ut.json trên máy bạn. Mở file sẽ thay toàn bộ dữ liệu đang có trong trang.</p><div class="chips"><button class="go" id="bs" hidden>Lưu vào file</button><button id="bo">Mở file</button><button id="bu" hidden>Hoàn tác</button></div><input type="file" id="bf" accept=".json,application/json" aria-label="Chọn file sao lưu" hidden><p id="bm" role="status" style="margin-top:6px"></p></div>
 </div></div></section>
 <style>.res{display:grid;gap:14px}.sea{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px;margin-top:10px}.sea div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:2px solid var(--line)}.tag.off{background:none;border:2px dashed var(--line);padding:3px 10px}.tag{padding:5px 12px;border-radius:99px;background:var(--soft)}.bad .tag{background:none;border:2px solid var(--pink);padding:3px 10px;text-decoration:line-through}</style>
 <section id="v-hoa" hidden><div class="two"><div class="ctl"><div><label for="mo">Đang tháng mấy trong game?</label><select id="mo"></select><div class="chips" id="tet" style="margin-top:10px"></div></div><div><h2>Khách mua dịp gì?</h2><div class="chips" id="occ" style="margin-top:10px"></div></div><div><h2>Khách dặn tông màu?</h2><p class="s">Không dặn thì bỏ qua. Bấm lại để bỏ chọn.</p><div class="chips" id="tone" style="margin-top:10px"></div></div></div>
@@ -213,40 +213,31 @@ function gopHoi(F,q){
 // <khoTinh>
 function khoTinh(F,c){
  const sub=(x,o)=>x.replace(/\{(\w+)\}/g,(m,k)=>o[k]??m),tron=n=>Math.round(n*1e6)/1e6;
- const C=F.cau,N=F.nhan,K=F.ketLuan,G=F.gioiHan,tien=k=>k>=1000?sub(C.trieu,{so:soVN(k/1000)}):sub(C.nghin,{so:Math.round(k)}),pt=(a,b)=>Math.floor(tron(a/b*100)),day=(a,b)=>tron(a*100)>=tron(F.nguongDay*b);
- const ten=n=>sub(F.khung.tin,{n}),loi=[],xau=[],hop=(v,k)=>v==null||gopHop(G[k],v);
- for(const k of['co','dung','thue'])if(!hop(c[k],k))xau.push(k);
- let{co,dung,thue}=Object.fromEntries(['co','dung','thue'].map(k=>[k,xau.includes(k)?null:c[k]]));
- if(co!=null&&dung!=null&&dung>co){loi.push(F.loi.dung);xau.push('dung');dung=null}
- if(xau.some(k=>k!=='dung')||xau.length&&!loi.length)loi.push(sub(F.loi.so,{tin:F.khung.co}));
- const A=[];(c.ads??[]).forEach((a,i)=>{const t=ten(i+1),o=['m2','thue','cho','thang'];if(o.every(k=>a[k]==null))return;
-  if(!o.every(k=>hop(a[k],k)))return loi.push(sub(F.loi.so,{tin:t}));
-  if(a.thue==null||a.m2==null&&a.cho==null)return loi.push(sub(F.loi.thieu,{tin:t}));
-  const cho=a.cho??Math.floor(tron(a.m2*F.choMoiM2));if(!cho)return loi.push(sub(F.loi.so,{tin:t}));
-  A.push({t,cho,uoc:a.cho==null,thue:a.thue,thang:a.thang,gia:a.thue/cho*100})});
- const biet=co!=null&&dung!=null,gan=biet&&day(dung,co),loiText=loi.join(' ');
- if(!A.length&&!biet)return{dong:[],loi:loiText,xau,ghi:F.goiY};
- const dong=[];
- if(biet)dong.push([N.kho,sub(C.chuaCo,{dung:soVN(dung),trong:soVN(co-dung),pt:pt(dung,co)})]);
- for(const a of A){const p=[sub(a.uoc?C.uoc:C.cho,{cho:soVN(a.cho),n:F.choMoiM2}),sub(C.tuan,{tien:tien(a.thue)}),sub(C.gia,{tien:tien(a.gia)})];
-  if(a.thang!=null)p.push(sub(C.ky,{thang:soVN(a.thang),tong:tien(a.thue*a.thang*F.tuanMoiThang)}));
-  let x=p.join(', ')+'.';
-  if(dung!=null){if(a.cho<dung)x+=' '+sub(C.thieuCho,{dung:soVN(dung)});else{x+=' '+sub(C.chuyen,{pt:pt(dung,a.cho)});if(day(dung,a.cho))x+=' '+C.sapDay;
-    if(thue!=null){const d=a.thue-thue;x+=' '+(d?sub(d>0?C.dat:C.re,{tien:tien(Math.abs(d))}):C.bang)}}}
-  dong.push([a.t,x[0].toUpperCase()+x.slice(1)])}
- // rẻ nhất mỗi chỗ trước; chênh trong ganBang phần trăm coi như ngang
- const xep=a=>[...a].sort((x,y)=>x.gia-y.gia),ngang=a=>a.filter(x=>tron(x.gia)<=tron(a[0].gia*(1+F.ganBang/100))),noi=a=>a.map(x=>x.t).join(', ').replace(/, ([^,]*)$/,' và $1');
- const S=xep(A),bang=S.length?ngang(S):[];
- if(S.length>1)dong.push([N.so,bang.length>1?sub(C.ngang,{tin:noi(bang),n:F.ganBang}):sub(C.reNhat,{tin:S[0].t,gia:tien(S[0].gia)})]);
- const chua=dung==null?[]:S.filter(a=>a.cho>=dung),du=chua.filter(a=>!day(dung,a.cho));
- let kl,vi='',tin=S[0]?.t;
- if(biet&&!gan){kl='chua';vi=sub(C.conTrong,{n:F.nguongDay})}
- else if(!A.length){kl='tim';vi=sub(C.ganDay,{n:F.nguongDay})}
- else if(dung!=null){if(du.length){du.sort((x,y)=>x.thue-y.thue);kl=gan?'xem':'doi';tin=du[0].t;vi=du.length>1?C.duRe:C.du}else if(chua.length){kl='rong';vi=C.day}else{kl='them';vi=C.tin}
-  if(gan)vi=sub(C.ganDay,{n:F.nguongDay})+' '+vi}
- else kl=S.length<2?'mot':bang.length>1?'ngang':'re';
- dong.unshift([N.ketLuan,sub(C.ketLuan,{kl:sub(K[kl],{tin}),viSao:vi}).trim()]);
- return{dong,loi:loiText,xau,ghi:F.ghi}}
+ const C=F.cau,tien=k=>k>=1000?sub(C.trieu,{so:soVN(k/1000)}):sub(C.nghin,{so:Math.round(k)}),pt=(a,b)=>Math.floor(tron(a/b*100)),day=(a,b,n=F.nguongDay)=>tron(a*100)>=tron(n*b);
+ // sức chứa 0 là chưa có kho
+ if(c.co===0&&!c.dung)c={...c,co:null,dung:null};
+ const{co,dung,thue,cash,m2,rent,hd}=c,xau=['co','dung','thue','m2','rent','cho','hd'].filter(k=>c[k]!=null&&!gopHop(F.gioiHan[k],c[k])),co3=a=>a.some(k=>xau.includes(k)),loi=[];
+ if(co3(['co','dung','thue']))loi.push(sub(F.loi.so,{khung:F.khung.co}));
+ if(co!=null&&dung!=null&&!co3(['co','dung'])&&dung>co){loi.push(F.loi.dung);xau.push('dung')}
+ const trong=[m2,rent,c.cho,hd].every(v=>v==null),cho=c.cho??(m2==null?null:Math.floor(tron(m2*F.choMoiM2)));
+ if(co3(['m2','rent','cho','hd'])||!trong&&cho===0)loi.push(sub(F.loi.so,{khung:F.khung.xem}));
+ else if(!trong&&(rent==null||cho==null))loi.push(F.loi.thieu);
+ if(trong||loi.length)return{muc:'',lyDo:[],so:[],loi:loi.join(' '),xau,ghi:loi.length?'':F.goiY};
+ const gia=rent/cho*100,[a,b]=F.giaMoc,g=1+F.ganBang/100,biet=co!=null&&dung!=null,chua=dung!=null&&cho<dung,lyDo=[];let muc='khong';
+ const noi=(k,o)=>lyDo.push(sub(C[k],{n:F.nguongDay,a,b,...o}));
+ if(cash!=null&&tron(cash*1000)<tron(rent*F.tuanDuTru))noi('thieuTien',{co:tien(cash*1000),tuan:F.tuanDuTru,can:tien(rent*F.tuanDuTru)});
+ else if(!biet){muc='can';noi('thieuKho');noi('chuaKho');noi('moc',{muc:F.mucGia[tron(gia)>tron(b*g)?'dat':tron(gia)<tron(a*(2-g))?'re':'thuong']})}
+ else if(!day(dung,co))noi('conTrong',{pt:pt(dung,co)});
+ // không chứa hết đồ: chỉ làm kho thêm được, khi kho đang có sắp hết chỗ
+ else if(chua){if(day(dung,co,F.nguongHet)){muc='can';noi('themKho',{n:F.nguongHet})}else noi('duDung',{n:F.nguongHet})}
+ else if(day(dung,cho)){noi('vanDay');if(thue!=null&&rent<thue){muc='can';noi('reTuan')}}
+ else{const moc=thue!=null?thue/co*100:b,dat=tron(gia)>tron(moc*g);muc=dat?'can':'nen';noi('day');noi('chuaHet');noi(thue!=null?dat?'datHon':'giaOn':dat?'datMoc':'onMoc',{n:F.ganBang})}
+ const so=[[sub(c.cho==null?C.uoc:C.cho,{cho:soVN(cho),n:F.choMoiM2}),sub(C.tuan,{tien:tien(rent)}),sub(C.gia,{tien:tien(gia)})].join(', ')+'.'];so[0]=so[0][0].toUpperCase()+so[0].slice(1);
+ if(hd!=null)so.push(sub(C.ky,{thang:soVN(hd),tong:tien(rent*hd*F.tuanMoiThang)}));
+ if(thue!=null&&!chua){const d=rent-thue;so.push(d?sub(d>0?C.dat:C.re,{tien:tien(Math.abs(d))}):C.bang)}
+ if(dung!=null)so.push(chua?sub(C.khongChua,{dung:soVN(dung)}):sub(C.chuyen,{pt:pt(dung,cho)}));
+ if(biet)so.push(sub(C.chuaCo,{dung:soVN(dung),trong:soVN(co-dung),pt:pt(dung,co)}));
+ return{muc,lyDo,so,loi:'',xau,ghi:F.ghi}}
 // đọc một tin kho trong câu hỏi: cần chữ kho, tiền thuê, và diện tích hoặc số chỗ; thiếu thì trả null. tiền giữ dạng chữ cho toK
 function khoHoi(F,q){
  const H=F.hoi,bo=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'),goc=q.toLowerCase().normalize('NFC'),t=bo(goc),coDau=t!==goc;
@@ -306,7 +297,9 @@ const menu=MENU.map(([n,g,p])=>{const v=p.reduce((a,x)=>a+FC[x],FC.com);return{n
 // mẹo riêng từng tiệm có tab riêng (khóa là id tiệm). them: mẹo hiện thành mục riêng ở đầu tab. groups lấy từ hướng dẫn trong game. meoChung: cẩm nang viết cho tiệm nói chung, dùng cho xôi
 const nhom=d=>d.nhom.map(g=>[g.ten,g.meo.map(row('|'))]);
 const FOOD={lan:{q:dLan.goiMo,them:dLan.chonLan.map(row('|')),groups:nhom(dLan),tips:dLan.meo.map(row('|'))},st:{q:dSt.goiMo,groups:nhom(dSt),tips:dSt.meo.map(row('|'))},com:{q:dCom.goiMo,groups:nhom(dCom),tips:dCom.meo.map(row('|'))},xoi:{q:dXoi.goiMo,tips:[...dXoi.meo,...dMeo.meoChung].map(row('|'))}};
-let S={t:[],m2:'',rent:'',hd:'',cash:'',gain:'',near:[],nm:'',kv:'',shop:'',mine:{},ads:[],cost:{},occ:OCC[0][0],fl:'',mo:0,tet:false,tone:''};
+// kho: các ô đang nhập và kho đã lưu (ds), đều là chữ như mặt bằng
+const KT=TAB.find(t=>t.khoThue),KHO=KT?.khoThue,KHO0=()=>({co:'',dung:'',thue:'',n:'',m2:'',rent:'',cho:'',hd:'',ds:[]});
+let S={kho:KHO0(),t:[],m2:'',rent:'',hd:'',cash:'',gain:'',near:[],nm:'',kv:'',shop:'',mine:{},ads:[],cost:{},occ:OCC[0][0],fl:'',mo:0,tet:false,tone:''};
 const KEY='diut-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 // lan, xôi và cơm tấm: tiền dựng (và số ngày, nếu có ngayGoc) tính theo diện tích (vonDung trong data/tiem.json); extra: khoản bắt buộc ngoài tiền dựng, tính vào tiền cần có
 // siêu thị (dung): giá mỗi m² tăng đều từ giaNho ở nho m² tới giaTo ở to m², ngoài khoảng đó giữ nguyên; chưa nhập diện tích hoặc nhỏ hơn thì tính ở nho
@@ -397,11 +390,13 @@ const rhint=()=>{const t=$('rent').value.trim(),k=toK(t);$('rh').textContent=!t?
 // thẻ vốn, chỗ của tiệm trên tab dữ liệu; dòng không có số liệu thì bỏ
 function the(){const L=dMenu.the;for(const t of TAB){const s=SH.find(s=>s.id===t.tiem);if(!s)continue;const ds=ok=>Object.keys(s.w).filter(k=>ok(s.w[k])).map(k=>TN[k].toLowerCase()).join(', ');
  $('the-'+t.id).innerHTML=[[L.von,coVon(s)?sub(L.trieu,{so:vn(cost(s))}):U.the],[L.ngay,days(s)!=null?sub(L.ngayDung,{so:days(s)}):U.the],[L.dienTich,s.dt],[L.nen,ds(w=>w>0)],[L.tranh,ds(w=>w<0)]].filter(x=>x[1]).map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')+(s.g?`<p class="s">${esc(L.phongDoan)}</p>`:'')}}
-function calc(){rhint();the();const v=verdict(),any=S.t.some(t=>!/st$/.test(t)),b=any&&v.best;$('sl').textContent=b?'Tiệm hợp nhất':any?'Kết quả':'Chưa có thông tin';$('sn').textContent=b?star(b.s):any?'Chờ chỗ khác':'Chọn mặt bằng';$('pic').innerHTML=b?`<svg viewBox="0 0 100 124" fill="none" aria-hidden="true">${P[b.s.id]||''}</svg>`:'';
+function calc(){rhint();the();khoVe?.();const v=verdict(),any=S.t.some(t=>!/st$/.test(t)),b=any&&v.best;$('sl').textContent=b?'Tiệm hợp nhất':any?'Kết quả':'Chưa có thông tin';$('sn').textContent=b?star(b.s):any?'Chờ chỗ khác':'Chọn mặt bằng';$('pic').innerHTML=b?`<svg viewBox="0 0 100 124" fill="none" aria-hidden="true">${P[b.s.id]||''}</svg>`:'';
  const a=num(S.m2),r=num(S.rent),k=a&&r?r/a:0;const mo=SH.find(s=>s.id===S.shop),rm=mo&&v.R.find(r=>r.s===mo),dc=mo?['yes','Đang mở '+mo.n,[rm.out?'Tin ghi chỗ này không mở được loại tiệm này, bạn kiểm tra lại.':`Mức hợp với chỗ này: ${word(rm.p).toLowerCase()}.`,...(rm.dup?['Gần đó có tiệm cùng loại, dễ giành khách nhau.']:[])]]:decide(S);$('say').innerHTML=`<div class="big dec ${dc[0]}">${esc(dc[1])}</div><ul>${dc[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`+(any?[...text(v,1),any?flow():'',k?`Giá thuê ${Math.round(k)} nghìn/m² mỗi tuần, ${k<dTiem.giaThue.re?'rẻ':k<=dTiem.giaThue.dat?'trung bình':'đắt'} so với ${dTiem.giaThue.soVoi}.`:'']:[]).filter(Boolean).map((x,i)=>`<p${i?'':' style="font-weight:600"'}>${esc(x)}</p>`).join('');
  $('rank').innerHTML=v.R.map(r=>`<div class="row${r.off||r.p<.5?' no':''}"><b>${esc(star(r.s))}</b><span class="r">${r.out?'Không mở được':r.dup?'Đã có gần đó':word(r.p)}</span><div class="bar"><i style="width:${r.off?4:Math.max(4,Math.min(100,r.p/7*100))}%"></i></div><span class="s">${vonNgay(r.s)}${r.up.length?'. Cộng: '+esc(r.up.join(', ')):''}${r.dn.length?'. Trừ: '+esc(r.dn.join(', ')):''}${r.note.length?'. Lưu ý: '+esc(r.note.join(', ')):''}</span></div>`).join('');
  $('saved').innerHTML=S.ads.map((x,i)=>{const t=rate(x).find(r=>!r.off&&r.p>=.5);return`<div><button data-i="${i}"><b>${esc(x.n)}</b><br><span class="s">${x.kv?esc(x.kv)+', ':''}${esc(x.m2||'?')} m², ${num(x.rent)?kText(x.rent)+'/tuần':'chưa rõ tiền thuê'}. ${t?'Hợp nhất: '+esc(star(t.s)):'Không nổi bật'}</span><br>${x.shop?`<b>Đang mở ${esc(SH.find(s=>s.id===x.shop).n)}</b>`:`<b class="dec ${decide(x)[0]}" style="font-size:15px">${esc(decide(x)[1])}</b>`}${link(x).length?`<br><span class="s">Gần tiệm của bạn: ${link(x).map(y=>esc(SH.find(s=>s.id===y.shop).n)+' ở '+esc(y.n)).join(', ')}</span>`:''}</button><button class="x" data-x="${i}" aria-label="Xóa ${esc(x.n)}">Xóa</button><select id="s-${i}" data-s="${i}" aria-label="Tiệm đã mở ở ${esc(x.n)}">${opt(x.shop)}</select></div>`}).join('')||'<p class="s">Chưa lưu mặt bằng nào.</p>'}
 const opt=v=>'<option value="">Chưa mở</option>'+SH.map(s=>`<option value="${esc(s.id)}"${s.id===v?' selected':''}>${esc(s.n)}</option>`).join('');$('shop').innerHTML=opt('');
+// khoVe, khoDien gắn khi dựng tab kho
+let khoVe,khoDien;
 const IDS=['nm','kv','shop','m2','rent','hd','cash','gain'];const fill=()=>IDS.forEach(i=>$(i).value=i==='rent'?kBox(S.rent):S[i]);
 const costs=()=>{$('cost').innerHTML=SH.map(s=>`<label for="c-${esc(s.id)}">${esc(s.n)}</label><input id="c-${esc(s.id)}" data-c="${esc(s.id)}" inputmode="decimal" value="${esc(S.cost[s.id]??(s.c==null?'':vn(s.c)))}"${s.c==null?` placeholder="${esc(U.the)}"`:''}>`).join('')};
 const art=t=>`<article><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><small>${esc(t[2])}</small></article>`;for(const id in FOOD){$(id+'-tips').innerHTML=FOOD[id].tips.map(art).join('');}
@@ -449,7 +444,7 @@ $('com-menu').innerHTML='<tr><th scope="col">Món</th><th scope="col">Giá</th><
 $('tips').innerHTML=dMeo.meo.map(row(' ')).map(art).join('')+`<article><small>${esc(dMeo.ghiChuNguon)}</small></article>`;
 // dựng section cho từng tab dữ liệu
 for(const t of TAB){const e=document.createElement('section'),list=a=>`<div class="tips">${a.map(row(' ')).map(art).join('')}</div>`;e.id='v-'+t.id;e.hidden=true;
- e.innerHTML=`<div style="max-width:720px"><h2>${esc(t.ten)}</h2>${t.ghiChu?`<p class="s">${esc(t.ghiChu)}</p>`:''}${SH.some(s=>s.id===t.tiem)?`<div class="kq" id="the-${t.id}"></div>`:''}<div class="gd" style="margin-top:12px">${t.meo?.length?list(t.meo):''}${t.nhom.map((g,i)=>`<details${i?'':' open'}><summary>${esc(g.ten)}</summary>${list(g.meo)}</details>`).join('')}</div>${t.conThieu?`<p class="s" style="margin-top:12px">${esc(t.conThieu)}</p>`:''}</div>`;
+ e.innerHTML=`<div style="max-width:720px"><h2>${esc(t.ten)}</h2>${t.ghiChu?`<p class="s">${esc(t.ghiChu)}</p>`:''}${SH.some(s=>s.id===t.tiem)?`<div class="kq" id="the-${t.id}"></div>`:''}<div class="gd" style="margin-top:12px">${t.meoChiHoi?'':(t.meo?.length?list(t.meo):'')+t.nhom.map((g,i)=>`<details${i?'':' open'}><summary>${esc(g.ten)}</summary>${list(g.meo)}</details>`).join('')}</div>${t.conThieu?`<p class="s" style="margin-top:12px">${esc(t.conThieu)}</p>`:''}</div>`;
  document.querySelector('main').append(e)}
 // ô máy tính góp vốn nằm trên nhóm mẹo đầu, số nhập chỉ giữ trong bộ nhớ
 for(const t of TAB.filter(t=>t.gopVon)){const F=t.gopVon,id=k=>`gop-${t.id}-${k}`,e=document.createElement('div');
@@ -457,16 +452,38 @@ for(const t of TAB.filter(t=>t.gopVon)){const F=t.gopVon,id=k=>`gop-${t.id}-${k}
  const ve=()=>{const c={};for(const i of e.querySelectorAll('input')){const k=i.dataset.k,x=i.value.trim(),v=c[k]=!x?null:/^\d+([.,]\d+)*$/.test(x)?gopSo(x):NaN;i.setAttribute('aria-invalid',v!==null&&!gopHop(F.gioiHan[k],v))}
   const r=gopTinh(F,c);e.querySelector('.kq').innerHTML=r.dong.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')+[r.loi,r.ghi].filter(Boolean).map(x=>`<p class="s">${esc(x)}</p>`).join('')};
  e.addEventListener('input',ve);ve();$('v-'+t.id).querySelector('.gd').before(e)}
-// ô máy tính kho, cùng chỗ với góp vốn, số nhập chỉ giữ trong bộ nhớ. Ô tiền hiểu như tiền thuê mặt bằng
-const khoSo=(k,x)=>{x=x.trim();return!x?null:k==='thue'?num(toK(x))??NaN:/^\d+([.,]\d+)*$/.test(x)?gopSo(x):NaN};
-const khoDong=r=>r.dong.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')+[r.loi,r.ghi].filter(Boolean).map(x=>`<p class="s">${esc(x)}</p>`).join('');
-for(const t of TAB.filter(t=>t.khoThue)){const F=t.khoThue,e=document.createElement('div');
- const khung=(g,ten,o)=>`<fieldset><legend>${esc(ten)}</legend><div class="o">${Object.entries(o).map(([k,v])=>{const id=esc(`kho-${t.id}-${g}-${k}`);return`<div><label for="${id}">${esc(v)}</label><input id="${id}" data-g="${g}" data-k="${esc(k)}" inputmode="decimal" autocomplete="off"></div>`}).join('')}</div></fieldset>`;
- e.innerHTML=`<h3 style="margin-top:12px">${esc(F.tieuDe)}</h3><p class="s">${esc(F.huongDan)}</p><div class="loc">${khung(0,F.khung.co,F.o)}${Array.from({length:F.soTin},(_,i)=>khung(i+1,sub(F.khung.tin,{n:i+1}),F.oTin)).join('')}</div><div class="kq" aria-live="polite"></div>`;
- const ve=()=>{const g=[{},...Array.from({length:F.soTin},()=>({}))],I=[...e.querySelectorAll('input')];for(const i of I)g[i.dataset.g][i.dataset.k]=khoSo(i.dataset.k,i.value);
-  const[nay,...ads]=g,r=khoTinh(F,{...nay,ads});for(const i of I){const{g:n,k}=i.dataset,v=g[n][k];i.setAttribute('aria-invalid',v!==null&&(!gopHop(F.gioiHan[k],v)||n==='0'&&r.xau.includes(k)))}
-  e.querySelector('.kq').innerHTML=khoDong(r)};
- e.addEventListener('input',ve);ve();$('v-'+t.id).querySelector('.gd').before(e)}
+// kho: một tin đang xem, kết luận nên hay không, và các kho đã lưu. Ô tiền hiểu như tiền thuê mặt bằng
+const khoSo=(k,x)=>{x=x.trim();return!x?null:k==='thue'||k==='rent'?num(toK(x))??NaN:/^\d+([.,]\d+)*$/.test(x)?gopSo(x):NaN};
+const KSO=['co','dung','thue','m2','rent','cho','hd'],khoTien=k=>k==='thue'||k==='rent';
+// kết quả cho một bộ chữ đang nhập hoặc đã lưu, cộng kho đang có và tiền hiện có
+const khoXet=(F,x)=>khoTinh(F,{...Object.fromEntries(KSO.map(k=>[k,khoSo(k,x[k]??'')])),cash:num(S.cash)});
+const MUC={nen:'yes',can:'mid',khong:'nope'};
+if(KT){const F=KHO,L=F.luu,e=document.createElement('div'),id=k=>esc(`kho-${KT.id}-${k}`);
+ const o=(k,v,rong)=>`<div${rong?' style="grid-column:1/-1"':''}><label for="${id(k)}">${esc(v)}</label><input id="${id(k)}" data-k="${esc(k)}"${k==='n'?' maxlength="200"':' inputmode="decimal"'} autocomplete="off"></div>`;
+ const khung=(ten,x)=>`<fieldset><legend>${esc(ten)}</legend><div class="o">${Object.entries(x).map(([k,v])=>o(k,v,k==='n')).join('')}</div></fieldset>`;
+ e.innerHTML=`<h3 style="margin-top:12px">${esc(F.tieuDe)}</h3><p class="s">${esc(F.huongDan)}</p><div class="loc">${khung(F.khung.co,F.o)}${khung(F.khung.xem,F.oXem)}</div><div class="say kho-kq" aria-live="polite" id="${id('kq')}"></div>
+<div class="chips" style="margin-top:10px"><button type="button" class="go" id="${id('luu')}">${esc(L.nut)}</button><button type="button" id="${id('moi')}">${esc(L.moi)}</button></div><p class="s kl" role="status" id="${id('tb')}"></p>
+<h3 style="margin-top:20px">${esc(L.tieuDe)}</h3><p class="s">${esc(L.huongDan)}</p><div class="list kl" id="${id('ds')}"></div>`;
+ $('v-'+KT.id).querySelector('.gd').before(e);
+ const Q=k=>e.querySelector('#'+CSS.escape(`kho-${KT.id}-${k}`)),I=[...e.querySelectorAll('input')],tb=x=>Q('tb').textContent=x;
+ khoVe=()=>{const x=Object.fromEntries(I.map(i=>[i.dataset.k,i.value])),r=khoXet(F,x);
+  for(const i of I)i.setAttribute('aria-invalid',r.xau.includes(i.dataset.k));
+  Q('kq').innerHTML=(r.muc?`<div class="big dec ${MUC[r.muc]}">${esc(F.ketLuan[r.muc])}</div><ul>${r.lyDo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+r.so.map(x=>`<p>${esc(x)}</p>`).join('')+[r.loi,r.ghi].filter(Boolean).map(x=>`<p class="s">${esc(x)}</p>`).join('');
+  Q('ds').innerHTML=S.kho.ds.map((x,i)=>{const m=khoXet(F,{...S.kho,...x}).muc,mota=[x.m2&&sub(L.m2,{m2:x.m2}),x.cho&&sub(F.cau.cho,{cho:x.cho}),num(x.rent)?sub(L.tuan,{tien:kText(x.rent)}):L.chuaTien].filter(Boolean).join(', ');
+   return`<div><button type="button" data-i="${i}"><b>${esc(x.n)}</b><br><span class="s">${esc(mota)}</span><br><b class="dec ${m?MUC[m]:''}" style="font-size:15px">${esc(m?F.ketLuan[m]:L.chuaRo)}</b></button><button type="button" class="x" data-x="${i}" aria-label="${esc(L.xoa+' '+x.n)}">${esc(L.xoa)}</button></div>`}).join('')||`<p class="s">${esc(L.trong)}</p>`};
+ khoDien=()=>{for(const i of I){const k=i.dataset.k;i.value=khoTien(k)?kBox(S.kho[k]):S.kho[k]}tb('')};
+ const dat=x=>{S.kho={...S.kho,...x};save()},moi={n:'',m2:'',rent:'',cho:'',hd:''};
+ e.addEventListener('input',x=>{const k=x.target.dataset.k;if(!k)return;const v=x.target.value;dat({[k]:khoTien(k)?toK(v)||'':v});khoVe()});
+ Q('moi').onclick=()=>{dat(moi);khoDien();khoVe();Q('n').focus()};
+ Q('ds').addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;const{i,x:bo}=b.dataset;
+  if(bo!=null){dat({ds:S.kho.ds.filter((_,j)=>j!=bo)});khoVe();tb('');Q('n').focus()}else{dat({...moi,...S.kho.ds[i]});khoDien();khoVe();Q('n').scrollIntoView({block:'center'})}});
+ Q('luu').onclick=async()=>{const n=S.kho.n.trim();if(!n){tb(L.thieu);Q('n').focus();return}
+  const{m2,rent,cho,hd}=S.kho,x={n,m2,rent,cho,hd},k=S.kho.ds.findIndex(a=>plain(a.n)===plain(n));dat({ds:(k<0?[x,...S.kho.ds]:S.kho.ds.map((a,i)=>i===k?x:a)).slice(0,F.toiDaLuu)});khoVe();
+  const da=sub(k<0?L.daLuu:L.capNhat,{n});
+  if(!gh.key)return tb(window.claude?da:da+' '+L.trenMay);
+  if(hbusy)return tb(da+' '+L.ban);
+  // xét lại từ đầu: bấm Lưu kho hai lần không được thành Lưu đè
+  reset();tb(da);await hsave();tb(da+' '+(force?L.xungDot:$('hm').textContent))}}
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k];
 const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d={...b.dataset};fn(d);draw();save();if(d.k)[...$(id).querySelectorAll('button')].find(x=>x.dataset.k===d.k)?.focus()});
 on('tr',d=>{S.t=tog(S.t,d.k);const z={okst:'nost',nost:'okst'}[d.k];if(z&&S.t.includes(d.k))S.t=S.t.filter(x=>x!==z)});on('near',d=>S.near=tog(S.near,d.k));on('occ',d=>{S.occ=d.k;S.fl='';look()});on('tone',d=>{S.tone=S.tone===d.k&&!S.fl?'':d.k;S.fl='';look()});on('flw',d=>{S.fl=d.k;look()});
@@ -477,27 +494,32 @@ $('clr').onclick=()=>{Object.assign(S,{t:[],near:[],m2:'',rent:'',hd:'',nm:'',kv
 IDS.forEach(i=>$(i).addEventListener('input',e=>{S[i]=i==='rent'?toK(e.target.value)||'':e.target.value;(i==='nm'||i==='kv')?draw():calc();save()}));
 on('mine',d=>{const x=S.ads.find(x=>x.n===d.k);S.mine={...S.mine,[d.k]:!link(S).includes(x)}});
 $('saved').addEventListener('change',e=>{const i=e.target.dataset.s;if(i==null)return;S.ads=S.ads.map((x,j)=>j==i?{...x,shop:e.target.value}:x);if(S.ads[i].n===S.nm){S.shop=e.target.value;fill()}draw();save();$('s-'+i)?.focus()});
-$('sv').onclick=()=>{const n=S.nm.trim();if(!n){$('msg').textContent='Nhập địa chỉ mặt bằng trước đã.';$('nm').focus();return}const x={n,t:[...S.t],m2:S.m2,rent:S.rent,hd:S.hd,near:[...S.near],kv:S.kv.trim(),shop:S.shop,mine:{...S.mine}},k=S.ads.findIndex(a=>plain(a.n)===plain(n));S.ads=k<0?[x,...S.ads]:S.ads.map((a,i)=>i===k?x:a);$('msg').textContent=(k<0?'Đã lưu ':'Đã cập nhật ')+n+'.';draw();save();if(gh.key)hsave()};
+$('sv').onclick=()=>{const n=S.nm.trim();if(!n){$('msg').textContent='Nhập địa chỉ mặt bằng trước đã.';$('nm').focus();return}const x={n,t:[...S.t],m2:S.m2,rent:S.rent,hd:S.hd,near:[...S.near],kv:S.kv.trim(),shop:S.shop,mine:{...S.mine}},k=S.ads.findIndex(a=>plain(a.n)===plain(n));S.ads=k<0?[x,...S.ads]:S.ads.map((a,i)=>i===k?x:a);$('msg').textContent=(k<0?'Đã lưu ':'Đã cập nhật ')+n+'.';draw();save();if(gh.key){reset();hsave()}};
 $('cost').addEventListener('input',e=>{S.cost[e.target.dataset.c]=e.target.value;calc();save()});$('rst').onclick=()=>{S.cost={};costs();calc();save()};
 // một file duy nhất cho cả lưu và đọc: ghi toàn bộ S ra JSON, mở lại thì kiểm tra từng trường vì file có thể bị sửa tay
 const APP='so-tay-di-ut',FILE=APP+'.json',str=x=>typeof x==='string'||typeof x==='number'?String(x).slice(0,200):'',arr=(x,ok)=>Array.isArray(x)?[...new Set(x)].filter(ok):[];
 const isT=k=>Object.hasOwn(TN,k),isS=k=>SH.some(s=>s.id===k),flags=x=>Object.fromEntries(Object.entries(x&&typeof x==='object'?x:{}).filter(e=>typeof e[1]==='boolean'));
 const lot=x=>({t:arr(x.t,isT),m2:str(x.m2),rent:toK(str(x.rent))||'',hd:str(x.hd),near:arr(x.near,isS),kv:str(x.kv),shop:isS(x.shop)?x.shop:'',mine:flags(x.mine)});
+const khoTin=x=>({m2:str(x.m2),rent:toK(str(x.rent))||'',cho:str(x.cho),hd:str(x.hd)});
+const khoSach=k=>{k=k&&typeof k==='object'&&!Array.isArray(k)?k:{};const seen=new Set;return{co:str(k.co),dung:str(k.dung),thue:toK(str(k.thue))||'',n:str(k.n),...khoTin(k),ds:(Array.isArray(k.ds)?k.ds:[]).filter(x=>x&&typeof x==='object').map(x=>({n:str(x.n).trim(),...khoTin(x)})).filter(x=>x.n&&!seen.has(plain(x.n))&&seen.add(plain(x.n))).slice(0,KHO?.toiDaLuu)}};
+// v 2 khi có kho: bản trang cũ sẽ từ chối, thay vì âm thầm bỏ kho rồi lưu đè
+const ver=o=>o.kho.ds.length||Object.entries(o.kho).some(([k,v])=>k!=='ds'&&v)?2:1;
+const dem=o=>`${o.ads.length} mặt bằng${KHO&&o.kho.ds.length?sub(KHO.luu.dem,{n:o.kho.ds.length}):''}`;
 function parse(txt){let o;try{o=JSON.parse(txt)}catch{}
  if(o?.app!==APP||!Array.isArray(o.data?.ads))throw Error('Đây không phải file của Sổ tay dì út.');
- if(!(o.v<=1))throw Error('File này được tạo từ bản trang mới hơn. Tải lại trang rồi thử lại.');
+ if(!(o.v<=2))throw Error('File này được tạo từ bản trang mới hơn. Tải lại trang rồi thử lại.');
  const d=o.data,seen=new Set,ads=d.ads.filter(x=>x&&typeof x==='object').map(x=>({n:str(x.n).trim(),...lot(x)})).filter(x=>x.n&&!seen.has(plain(x.n))&&seen.add(plain(x.n)));
- return{...lot(d),nm:str(d.nm),cash:str(d.cash),gain:str(d.gain),ads,cost:Object.fromEntries(SH.filter(s=>d.cost?.[s.id]!=null).map(s=>[s.id,str(d.cost[s.id])])),occ:OCC.some(x=>x[0]===d.occ)?d.occ:OCC[0][0],fl:FN.includes(d.fl)?d.fl:'',mo:Number.isInteger(d.mo)&&d.mo>=1&&d.mo<=12?d.mo:0,tet:d.tet===true,tone:Object.hasOwn(TONE,d.tone)?d.tone:''}}
-const put=o=>{S=o;fill();costs();draw();save()};
+ return{...lot(d),kho:khoSach(d.kho),nm:str(d.nm),cash:str(d.cash),gain:str(d.gain),ads,cost:Object.fromEntries(SH.filter(s=>d.cost?.[s.id]!=null).map(s=>[s.id,str(d.cost[s.id])])),occ:OCC.some(x=>x[0]===d.occ)?d.occ:OCC[0][0],fl:FN.includes(d.fl)?d.fl:'',mo:Number.isInteger(d.mo)&&d.mo>=1&&d.mo<=12?d.mo:0,tet:d.tet===true,tone:Object.hasOwn(TONE,d.tone)?d.tone:''}}
+const put=o=>{S=o;fill();costs();khoDien?.();draw();save()};
 // fh: file đang gắn. Trình duyệt có File System Access thì ghi đè đúng file đó, còn lại thì tải xuống
 let gh={repo:'',key:'',sha:null},dl=null,prev=null,fh=null;const FT={types:[{description:'Sổ tay dì út',accept:{'application/json':['.json']}}]},pick=!window.claude?.use&&!!window.showSaveFilePicker&&!!window.showOpenFilePicker;
 if(window.claude?.use)window.claude.use('downloads').then(d=>{dl=d;$('bs').hidden=!d}).catch(()=>{});
 else if(pick){dl={save:async({filename,data})=>{const h=fh||await showSaveFilePicker({suggestedName:filename,...FT});try{const w=await h.createWritable();await w.write(data);await w.close();fh=h}catch(e){fh=null;throw e}}};$('bs').hidden=false}
 else{dl={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),1e4)}};$('bs').hidden=false}
 $('bs').onclick=async()=>{const m=$('bm');
- try{await dl.save({filename:FILE,data:JSON.stringify({app:APP,v:1,luc:new Date().toISOString(),data:S},null,2)});m.textContent=`Đã lưu ${S.ads.length} mặt bằng vào ${fh?.name||FILE}.`}
+ try{await dl.save({filename:FILE,data:JSON.stringify({app:APP,v:ver(S),luc:new Date().toISOString(),data:S},null,2)});m.textContent=`Đã lưu ${dem(S)} vào ${fh?.name||FILE}.`}
  catch(e){m.textContent=e?.code==='declined'||e?.name==='AbortError'?'Bạn đã hủy, chưa lưu file nào.':e?.code==='rate_limited'?'Chờ một chút rồi bấm lại.':pick?'Chưa ghi được file. Bấm lại để chọn chỗ lưu.':'Chưa lưu được file ở đây. Thử mở trang bằng trình duyệt trên máy tính.'}};
-const load=async(f,h)=>{const m=$('bm');try{if(f.size>1e6)throw Error('File quá lớn, không phải file của trang này.');const o=parse(await f.text());prev={S,fh,sha:gh.sha};fh=h;put(o);$('bu').hidden=false;$('hu').hidden=true;m.textContent=`Đã mở ${f.name}, gồm ${o.ads.length} mặt bằng.`}catch(x){m.textContent=x.message}};
+const load=async(f,h)=>{const m=$('bm');try{if(f.size>1e6)throw Error('File quá lớn, không phải file của trang này.');const o=parse(await f.text());prev={S,fh,sha:gh.sha};fh=h;put(o);$('bu').hidden=false;$('hu').hidden=true;m.textContent=`Đã mở ${f.name}, gồm ${dem(o)}.`}catch(x){m.textContent=x.message}};
 $('bo').onclick=async()=>{if(!pick)return $('bf').click();try{const[h]=await showOpenFilePicker(FT);await load(await h.getFile(),h)}catch(e){if(e?.name!=='AbortError')$('bm').textContent='Chưa mở được file này.'}};
 $('bf').onchange=async e=>{const f=e.target.files[0];if(f)await load(f,null);e.target.value=''};
 $('hu').onclick=()=>{$('bu').click();$('hm').textContent='Đã trả lại dữ liệu trước khi mở.'};
@@ -509,19 +531,19 @@ const api=async(path,opt={},g=gh)=>{let q;try{q=await fetch('https://api.github.
  if(q.ok)return q.json();const e=Error(q.status===401?'Khóa sai hoặc đã hết hạn. Cần nhập khóa mới, nếu đang kết nối thì bấm Quên khóa trước.':q.status===403||q.status===429?'GitHub từ chối. Khóa cần quyền Contents: Read and write cho repo này.':q.status===404?'Không thấy repo này, hoặc khóa chưa được cấp cho nó.':'GitHub báo lỗi '+q.status+'. Thử lại sau.');e.status=q.status;throw e};
 const priv=async g=>{if((await api('',{},g)).private!==true)throw Error('Repo này đang public nên trang không lưu gì. Chuyển repo sang private trước.')};
 const remote=async()=>{try{const f=await api('/contents/'+HP);return{sha:f.sha,txt:un64(f.content)}}catch(e){if(e.status===404)return null;throw e}};
-const hshow=()=>{const on=!!gh.key;$('hf').hidden=on;$('hd2').hidden=!on;$('hi').textContent=on?`Đang nối với ${gh.repo}. Bấm Lưu mặt bằng này cũng lưu luôn lên đây.`:'Khóa chỉ nằm trong trình duyệt này. Dùng khóa chỉ mở được một repo và đừng nhập trên máy chung.'};
+const hshow=()=>{const on=!!gh.key;$('hf').hidden=on;$('hd2').hidden=!on;$('hi').textContent=on?`Đang nối với ${gh.repo}. Bấm Lưu mặt bằng này${KHO?' hoặc '+KHO.luu.nut:''} cũng lưu luôn lên đây.`:'Khóa chỉ nằm trong trình duyệt này. Dùng khóa chỉ mở được một repo và đừng nhập trên máy chung.'};
 let hbusy=false,force=null;const reset=()=>{force=null;$('hs').textContent='Lưu lên GitHub'};
 const hrun=async(wait,fn)=>{const m=$('hm'),B=['hc','hs','ho','hx'];if(hbusy)return;hbusy=true;B.forEach(i=>$(i).disabled=true);m.textContent=wait;try{m.textContent=await fn()}catch(e){m.textContent=e.message}hbusy=false;B.forEach(i=>$(i).disabled=false)};
 $('hc').onclick=()=>hrun('Đang kiểm tra…',async()=>{const repo=$('hr').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/(\.git)?\/?$/,''),key=$('hk').value.trim();if(!/^[\w-]+\/[\w.-]+$/.test(repo))throw Error('Nhập repo theo dạng tên-tài-khoản/tên-repo.');if(!/^[\w-]+$/.test(key))throw Error('Dán khóa GitHub trước đã.');
  const g={repo,key,sha:null};await priv(g);gh=g;keep();$('hk').value='';hshow();return'Đã kết nối. Bấm Mở từ GitHub để lấy dữ liệu, hoặc Lưu để đưa dữ liệu đang có lên.'});
 const hsave=()=>hrun('Đang lưu lên GitHub…',async()=>{await priv(gh);const f=await remote(),sent=JSON.stringify(S);
- if(f){let old='';try{old=JSON.stringify(parse(f.txt))}catch{}if(old===JSON.stringify(parse(JSON.stringify({app:APP,v:1,data:S})))){gh.sha=f.sha;keep();reset();return'GitHub đã có đúng dữ liệu này.'}
+ if(f){let old='';try{old=JSON.stringify(parse(f.txt))}catch{}if(old===JSON.stringify(parse(JSON.stringify({app:APP,v:ver(S),data:S})))){gh.sha=f.sha;keep();reset();return'GitHub đã có đúng dữ liệu này.'}
   if(f.sha!==gh.sha&&f.sha!==force){force=f.sha;$('hs').textContent='Lưu đè';return'Chưa lưu: trên GitHub có bản khác, có thể từ máy khác. Bấm Mở từ GitHub để lấy bản đó, hoặc Lưu đè để thay bằng dữ liệu đang có ở đây.'}}
- try{const q=await api('/contents/'+HP,{method:'PUT',body:JSON.stringify({message:'Update game data',content:b64(JSON.stringify({app:APP,v:1,luc:new Date().toISOString(),data:JSON.parse(sent)},null,2)+'\n'),...(f?{sha:f.sha}:{})})});gh.sha=q.content.sha;keep();reset()}
+ try{const q=await api('/contents/'+HP,{method:'PUT',body:JSON.stringify({message:'Update game data',content:b64(JSON.stringify({app:APP,v:ver(JSON.parse(sent)),luc:new Date().toISOString(),data:JSON.parse(sent)},null,2)+'\n'),...(f?{sha:f.sha}:{})})});gh.sha=q.content.sha;keep();reset()}
  catch(e){if(e.status===409||e.status===422)throw Error('Vừa có bản khác được lưu cùng lúc. Bấm lại để kiểm tra.');if(e.status===404)throw Error('Khóa cần quyền Contents: Read and write cho repo này.');throw e}
- return`Đã lưu ${JSON.parse(sent).ads.length} mặt bằng lên GitHub.`});
+ return`Đã lưu ${dem(JSON.parse(sent))} lên GitHub.`});
 $('hs').onclick=hsave;
-$('ho').onclick=()=>hrun('Đang mở từ GitHub…',async()=>{const f=await remote();if(!f){await api('');throw Error('Repo chưa có dữ liệu. Bấm Lưu lên GitHub trước.')}const o=parse(f.txt);prev={S,fh,sha:gh.sha};fh=null;put(o);gh.sha=f.sha;keep();reset();$('hu').hidden=$('bu').hidden=false;$('bm').textContent='';return`Đã mở ${o.ads.length} mặt bằng từ GitHub.`});
+$('ho').onclick=()=>hrun('Đang mở từ GitHub…',async()=>{const f=await remote();if(!f){await api('');throw Error('Repo chưa có dữ liệu. Bấm Lưu lên GitHub trước.')}const o=parse(f.txt);prev={S,fh,sha:gh.sha};fh=null;put(o);gh.sha=f.sha;keep();reset();$('hu').hidden=$('bu').hidden=false;$('bm').textContent='';return`Đã mở ${dem(o)} từ GitHub.`});
 $('hx').onclick=()=>{gh={repo:'',key:'',sha:null};keep();reset();$('hr').value='';hshow();$('hm').textContent='Đã xóa khóa khỏi trình duyệt này. Muốn hủy hẳn thì xóa khóa trong cài đặt GitHub.'};
 if(!window.claude){try{const g=JSON.parse(localStorage.getItem(HK));if(g?.key&&g.repo)gh={repo:g.repo,key:g.key,sha:g.sha??null}}catch{}$('hb').hidden=false;hshow()}
 // hỏi bằng chữ
@@ -539,7 +561,8 @@ function ask(q){
  const kq=askCook(c,has);if(kq)return kq;
  // kho: đứng trước luật "thuê" của mặt bằng. Có đủ số thì tính tin đó, không thì đưa mẹo
  for(const t of TAB){const F=t.khoThue;if(!F||SH.some(s=>s.k.some(has)))continue;const x=khoHoi(F,q);
-  if(x){const r=khoTinh(F,{ads:[Object.fromEntries(Object.entries(x).map(([k,v])=>[k,khoSo(k,v)]))]});return[...r.dong.map(([k,v])=>`${k}: ${v}`),r.loi,r.ghi].filter(Boolean)}
+  if(x){const k=S.kho,r=khoXet(F,{co:k.co,dung:k.dung,thue:k.thue,m2:x.m2,rent:x.thue,cho:x.cho,hd:x.thang}),kho=khoSo('co',k.co)!=null&&khoSo('dung',k.dung)!=null||!!k.thue,tien=num(S.cash)!=null;
+   return[r.muc?F.ketLuan[r.muc]+'.':'',...r.lyDo,...r.so,r.muc&&(kho||tien)?F.cau[kho?tien?'theoCa':'theoKho':'theoTien']:'',r.loi,r.ghi].filter(Boolean)}
   if([...t.tuKhoa,...F.hoi.them].some(has)&&!F.hoi.khong.some(has)){const L=tabTips(t).map(row('|')),dai=x=>Math.max(0,...x[3].split('|').filter(has).map(k=>k.length)),hit=L.filter(dai).sort((a,b)=>dai(b)-dai(a));
    return(has('mẹo')||has('tip')||has('tips')||!hit.length?L:hit.slice(0,3)).map(line)}}
  const cam=!tr.length&&dLan.hoi.camCay.find(x=>x.tu.some(has));if(cam)return FOOD.lan.groups.find(g=>g[0]===cam.nhom)[1].map(line);
@@ -606,8 +629,10 @@ const view=()=>{const h=V.includes(location.hash.slice(1))?location.hash.slice(1
 addEventListener('hashchange',view);
 // trạng thái lưu trong trình duyệt có thể còn tên đã đổi hoặc bỏ trong data/: bỏ lựa chọn đó, giữ phần còn lại
 const known=x=>({...x,t:arr(x.t,isT),near:arr(x.near,isS),shop:isS(x.shop)?x.shop:''});
-const clear=s=>({...known(s),ads:(Array.isArray(s.ads)?s.ads:[]).filter(x=>x&&typeof x==='object').map(known),occ:OCC.some(o=>o[0]===s.occ)?s.occ:OCC[0][0],fl:FN.includes(s.fl)?s.fl:'',tone:Object.hasOwn(TONE,s.tone)?s.tone:''});
-const start=d=>{let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o){S=clear({...S,...o});if(o.nm==null){const x=S.ads.find(x=>x.m2===S.m2&&x.rent===S.rent);S.nm=x?x.n:''}}S.rent=toK(S.rent)||'';S.ads=S.ads.map(x=>({...x,rent:toK(x.rent)||'',hd:x.hd??''}));fill();costs();draw();view();if(d?.q)$('q').value=d.q;};
+const clear=s=>({...known(s),kho:khoSach(s.kho),ads:(Array.isArray(s.ads)?s.ads:[]).filter(x=>x&&typeof x==='object').map(known),occ:OCC.some(o=>o[0]===s.occ)?s.occ:OCC[0][0],fl:FN.includes(s.fl)?s.fl:'',tone:Object.hasOwn(TONE,s.tone)?s.tone:''});
+const start=d=>{let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o){S=clear({...S,...o});if(o.nm==null){const x=S.ads.find(x=>x.m2===S.m2&&x.rent===S.rent);S.nm=x?x.n:''}}S.rent=toK(S.rent)||'';S.ads=S.ads.map(x=>({...x,rent:toK(x.rent)||'',hd:x.hd??''}));fill();costs();khoDien?.();draw();view();if(d?.q)$('q').value=d.q;};
+// tab khác vừa lưu thì nạp lại, để tab này không ghi đè bằng dữ liệu cũ
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)start({})});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,q:$('q').value}));hot?.ready?hot.ready(start):start(hot?.data??{});
 window.__ask=ask;
 };

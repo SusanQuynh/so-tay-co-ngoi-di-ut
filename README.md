@@ -8,7 +8,7 @@ Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.81). Giao di�
 - Menu theo nhóm: Chọn tiệm, Các tiệm, Tra cứu, Mẹo.
 - Tab riêng cho tiệm hoa, quán nước, trà sữa, bánh kem, kem gelato, tiệm may, váy cưới, khách sạn: vốn, số ngày, chỗ hợp (tiệm có trong bảng xếp hạng) và mẹo có ghi nguồn. Tiệm chưa có hướng dẫn thì ghi rõ còn thiếu.
 - Tab công ty, nhân viên và tab gia đình, đời sống.
-- Tab thuê kho (nhóm Chọn tiệm): mẹo chọn và dùng kho thuê, máy tính so tối đa 3 tin cho thuê với kho đang có (số chỗ, giá mỗi 100 chỗ, tiền cả kỳ hợp đồng). Số nhập không được lưu.
+- Tab thuê kho (nhóm Chọn tiệm): nhập kho đang có và một kho đang xem, trang khuyên Nên thuê, Cân nhắc hoặc Không nên thuê, kèm lý do và số liệu. Lưu, mở lại, xóa từng kho theo địa chỉ. Mẹo về kho chỉ trả lời ở ô hỏi (`meoChiHoi`).
 - Xếp hạng 11 tiệm theo đặc điểm mặt bằng, kèm kết luận nên hay không nên thuê.
 - Tra hoa theo 26 dịp, kèm mùa bán, giá nhập và số ngày để được. Chọn tháng trong game để biết hoa nào hết mùa.
 - Chọn thêm tông màu khách dặn để lọc hoa vừa đúng dịp vừa đúng tông.
@@ -20,6 +20,7 @@ Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.81). Giao di�
 - Tab tiệm xôi: mẹo có ghi nguồn.
 - Mẹo chung và vốn mở tiệm (sửa được giá).
 - Lưu mặt bằng kèm tiệm đã mở, tự dò tiệm gần (cùng đường hoặc cùng khu vực).
+- Lưu kho đang xem cùng chỗ với mặt bằng (trình duyệt, file, GitHub).
 - Lưu và đọc lại mọi thứ bằng `so-tay-di-ut.json`, trong một repo GitHub private hoặc trên máy.
 
 ## Cấu trúc
@@ -45,6 +46,8 @@ rồi mở `http://localhost:8000`. Bản artifact cũng cần có thư mục `d
 ## File dữ liệu
 
 Một file `so-tay-di-ut.json` dùng cho cả lưu và đọc, dạng `{app, v, luc, data}`.
+
+Phần kho nằm ở `data.kho`: `{co, dung, thue, n, m2, rent, cho, hd, ds}`, đều là chữ, tiền thuê tính bằng nghìn. `co`, `dung`, `thue` là kho đang có; `n`, `m2`, `rent`, `cho`, `hd` là kho đang xem; `ds` là các kho đã lưu `{n, m2, rent, cho, hd}`. File ghi `v: 2` khi phần kho có nội dung, còn lại `v: 1`. Trang đọc được cả hai (file cũ thì kho trống). Bản trang cũ gặp `v: 2` sẽ từ chối, để không bỏ mất kho rồi lưu đè.
 
 - **Lưu vào file:** Chrome và Edge trên máy tính ghi đè đúng file đã chọn. Trình duyệt khác tải file xuống, có thể tự thêm số vào tên nếu đã có file cũ.
 - **Mở file:** kiểm tra từng trường rồi thay toàn bộ dữ liệu đang có.
@@ -91,7 +94,7 @@ Lệnh này báo lỗi cú pháp, thiếu trường, trùng tên và tên hoa, n
 | `data/nau-an.json` | Công thức, loại món, tên gọi khác của nguyên liệu, mẹo nấu |
 | `data/meo.json` | Mẹo chung (`meoChung` hiện cả ở tab Xôi), dòng ghi nguồn, phiên bản game của giá vốn |
 | `data/menu.json` | Nhóm và tab trong menu, tên các tab có sẵn trong `index.html`, chữ trên thẻ tiệm |
-| `data/tab/<id>.json` | Một tab: tên, tiệm liên quan, nhóm mẹo, phần còn thiếu; máy tính góp vốn (`gopVon`) và thuê kho (`khoThue`: chữ, ngưỡng gần đầy, số chỗ mỗi m², số tuần mỗi tháng) |
+| `data/tab/<id>.json` | Một tab: tên, tiệm liên quan, nhóm mẹo, phần còn thiếu; máy tính góp vốn (`gopVon`) và thuê kho (`khoThue`: chữ, ngưỡng gần đầy `nguongDay`, ngưỡng thuê thêm kho nhỏ `nguongHet`, chênh giá coi như ngang `ganBang`, số tuần tiền thuê cần có `tuanDuTru`, giá tham khảo `giaMoc`, số chỗ mỗi m², số tuần mỗi tháng, số kho lưu tối đa) |
 
 ## Thêm tab mới
 
@@ -115,7 +118,7 @@ Ví dụ tối thiểu:
 }
 ```
 
-Không bắt buộc: `ghiChu` (dòng đầu tab), `conThieu` (dòng cuối, bắt buộc khi `nhom` trống), `tiem` (`id` trong `tiem.json`, hiện thẻ vốn và chỗ hợp), `tuKhoa` (tên gọi để hỏi bằng chữ, dùng cho tab không gắn tiệm). Tên mẹo không được trùng nhau giữa các tab và `meo.json`.
+Không bắt buộc: `ghiChu` (dòng đầu tab), `meoChiHoi` (mẹo chỉ dùng để hỏi, không hiện trong tab), `conThieu` (dòng cuối, bắt buộc khi `nhom` trống), `tiem` (`id` trong `tiem.json`, hiện thẻ vốn và chỗ hợp), `tuKhoa` (tên gọi để hỏi bằng chữ, dùng cho tab không gắn tiệm). Tên mẹo không được trùng nhau giữa các tab và `meo.json`.
 
 ## Nguồn và giới hạn
 
