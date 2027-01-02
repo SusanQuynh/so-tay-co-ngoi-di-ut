@@ -1,60 +1,75 @@
 {
   "ten": "Trái cây",
   "tiem": "trai",
-  "conThieu": "Nội dung lấy từ bảng Có gì mới của bản 2.3.81. Chỗ hợp ở Chọn tiệm là phỏng đoán, chưa rõ vốn mở và giá nhập. Chụp mục Hướng dẫn của tiệm gửi vào để bổ sung.",
+  "conThieu": "Chưa rõ vốn mở, số ngày dựng và giá nhập từng loại trái. Chụp màn mở tiệm hoặc màn Nhập trái gửi vào để bổ sung.",
   "meo": [
-    {"ten": "Tiệm trái cây", "noiDung": "Bán trái cây, hộp trái gọt và giỏ trái cây. Nhập hàng ở chợ đầu mối. Nối được với tiệm hoa, vào công ty được. Chưa biết vốn mở, xem trong game rồi nhập vào ô vốn ở tab Mẹo chung để Chọn tiệm tính được.", "nguon": "Bản 2.3.81", "tuKhoa": ["tổng quan", "vốn", "nhập hàng", "chợ đầu mối"]}
+    {"ten": "Mở tiệm trái cây", "noiDung": "Thuê mặt bằng quê mình từ 15 m², chọn mục đích Tiệm trái cây. Căn của chị gái giấu tên trên thành phố chưa mở được. Vốn mở chưa rõ, xem trong game rồi nhập vào ô vốn ở tab Mẹo chung.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["tổng quan", "vốn", "mở", "diện tích", "chị gái"]},
+    {"ten": "Chỗ hợp bán trái cây", "noiDung": "Hợp nhất là gần bệnh viện, khu dân cư, gần chùa. Gần chợ thì sạp chợ bán rẻ hơn. Văn phòng đông ngày làm, vắng cuối tuần. Trường vắng lúc nghỉ hè. Khu du lịch đông cuối tuần và mùa du lịch.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["ở đâu", "chỗ", "khu", "gần chợ", "văn phòng", "trường", "du lịch"]},
+    {"ten": "Ngày đông khách mua trái", "noiDung": "Rằm, mùng một, Thanh minh, Đoan Ngọ, Vu Lan, lễ và tháng Chạp đều đông. Gần chùa càng đông, tối trước nhớ nhập thêm. Mấy ngày Tết phố vắng. Màn Nhập trái có dự báo ngày mai.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["rằm", "mùng một", "lễ", "đông khách", "dự báo", "ngày nào", "đoan ngọ", "thanh minh"]}
   ],
   "nhom": [
     {
+      "ten": "Nhập trái",
+      "meo": [
+        {"ten": "Nhập trái ở đâu", "noiDung": "Vựa đầu mối bán trái trong nước, đặt hôm nay sáng mai có. Nhà nhập khẩu giao sáng thứ Ba, thứ Sáu.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["nhập", "vựa", "nhập khẩu", "đặt hàng"]},
+        {"ten": "Tự đi Chợ đầu mối", "noiDung": "Rẻ hơn đặt vựa. Ra lúc 3 giờ sáng, chạm ghim trên bản đồ, bới thùng coi trái dưới đáy. Gần sáng rẻ nữa nhưng thùng đẹp dễ bị lấy mất.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["chợ đầu mối", "3 giờ sáng", "bới thùng", "rẻ hơn"]},
+        {"ten": "Tiền và sức khi đi chợ", "noiDung": "Phải trả tiền xe chở về. Có bán tải thì chở nhiều hơn và tự lái. Thức khuya hôm trước mà dậy sớm thì mất chút sức khoẻ.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["tiền xe", "bán tải", "sức khoẻ", "đi chợ"]},
+        {"ten": "Mua trái đúng mùa", "noiDung": "Đúng mùa thì rẻ. Trái mùa đắt mà ít người hỏi, có loại hết mùa là không có hàng. Cam miền Bắc rộ dịp Tết, miền Nam rộ từ mùa thu.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["mùa", "trái mùa", "cam"]},
+        {"ten": "Trợ lý nhập trái hộ", "noiDung": "Trợ lý tính theo sức bán, trái còn lại, chỗ trong kho, ngày lễ sắp tới và giỏ khách hẹn. Kê tủ, xếp giỏ bạn vẫn tự làm.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["trợ lý", "nhập hộ"]}
+      ]
+    },
+    {
+      "ten": "Giữ trái tươi",
+      "meo": [
+        {"ten": "Trái chín dần", "noiDung": "Xoài, chuối, bơ, sầu riêng về còn cứng rồi chín dần, chín rục thì ít người mua. Trái khác để lâu thì héo rồi hư. Trái hư sáng ra phải bỏ.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["chín", "xoài", "chuối", "bơ", "sầu riêng", "hư", "héo"]},
+        {"ten": "Tủ mát đựng trái", "noiDung": "Giữ trái lâu gấp đôi, mỗi khay một loại. Tường dài thì kê được nhiều tủ, tiệm rộng kê thêm tủ nằm ở giữa. Thêm tủ thì tốn thêm điện.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["tủ mát", "tủ", "khay", "điện"]},
+        {"ten": "Bày sạp trái cây", "noiDung": "Bày nhiều loại, đầy rổ thì khách thích. Kệ trống, trái héo thì khách thưa.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["bày", "sạp", "kệ", "rổ"]}
+      ]
+    },
+    {
+      "ten": "Bán và đặt giá",
+      "meo": [
+        {"ten": "Khách mua trái kiểu nào", "noiDung": "Khách nhờ cân chừng bấy nhiêu ký, mua theo số tiền, đếm trái, nhờ lựa giùm hoặc hỏi trái chín rục bán rẻ. Nghe khách ăn liền hay để dành rồi lựa độ chín.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["khách mua", "cân", "ký", "lựa", "ăn liền", "để dành"]},
+        {"ten": "Đặt giá bán trái", "noiDung": "Buổi tối vào Giá bán, đặt phần lãi trên vốn cho trái, hộp gọt sẵn và giỏ người bán xếp. Đắt hơn giá chợ thì có khách xem rồi đi, rẻ hơn thì đông. Giỏ lãi cao quá thì ít trái, khách chê.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["giá", "giá bán", "lãi", "đặt giá"]},
+        {"ten": "Mời người quen mua trái", "noiDung": "Người quen, KOL thỉnh thoảng ghé. Chạm vào họ, bấm Trò chuyện để mời trái đang mua.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["người quen", "trò chuyện", "mời"]}
+      ]
+    },
+    {
       "ten": "Hộp trái gọt",
       "meo": [
-        {
-          "ten": "Chọn trái đem gọt",
-          "noiDung": "Tự chọn trái nào đem gọt, làm từng loại hộp nào.",
-          "nguon": "Bản 2.3.81",
-          "tuKhoa": ["gọt", "chọn trái", "loại hộp"]
-        },
-        {
-          "ten": "Các hộp trái gọt mới",
-          "noiDung": "Có thêm Hộp thanh long, Hộp măng cụt, Hộp sầu riêng.",
-          "nguon": "Bản 2.3.81",
-          "tuKhoa": ["hộp", "thanh long", "măng cụt", "sầu riêng"]
-        },
-        {
-          "ten": "Luôn bày sẵn hộp trái gọt",
-          "noiDung": "Vào Cài đặt của tiệm, chọn lúc nào cũng bày sẵn mấy hộp.",
-          "nguon": "Bản 2.3.81",
-          "tuKhoa": ["bày sẵn", "cài đặt", "hộp"]
-        }
+        {"ten": "Gọt trái sắp hư", "noiDung": "Trái dập, trái sắp hư thì đưa lên thớt, tự vuốt dao bổ ra hộp, bổ đẹp khách càng ưng. Trái đẹp cứ bán nguyên, lời hơn.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["gọt", "bổ", "dập", "sắp hư", "thớt"]},
+        {"ten": "Ai mua hộp trái gọt", "noiDung": "Người đi làm, học sinh, người thăm bệnh, người mua về nhà ăn. Trời nóng càng đắt hàng.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["hộp", "ai mua", "trời nóng"]},
+        {"ten": "Hộp trái để được bao lâu", "noiDung": "Chỉ bán trong ngày. Có khay tủ mát để cất thì bán tới hết hôm sau.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["hộp", "bao lâu", "để được"]},
+        {"ten": "Luôn bày sẵn hộp trái gọt", "noiDung": "Vào Cài đặt của tiệm, chọn số hộp giữ sẵn trên bàn. Người bán rảnh tay thì gọt bù. Chọn được trái nào đem gọt, làm loại hộp nào.", "nguon": "Hướng dẫn trong game, bản 2.3.81", "tuKhoa": ["bày sẵn", "cài đặt", "hộp", "chọn trái"]},
+        {"ten": "Các hộp trái gọt mới", "noiDung": "Có thêm Hộp thanh long, Hộp măng cụt, Hộp sầu riêng.", "nguon": "Bản 2.3.81", "tuKhoa": ["hộp", "thanh long", "măng cụt", "loại hộp"]}
+      ]
+    },
+    {
+      "ten": "Giỏ trái cây",
+      "meo": [
+        {"ten": "Xếp giỏ trái đẹp", "noiDung": "Rực nhiều màu hoặc hoà một tông đều được. Có chỗ cao chỗ thấp, trái nhỏ nằm trước, điểm lá và hoa vừa phải, chọn nơ và giỏ hợp dịp. Giỏ đẹp thì khách boa thêm, kể cho người khác tới đặt.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["xếp giỏ", "giỏ", "giỏ đẹp", "nơ", "boa"]},
+        {"ten": "Giỏ quà theo lời dặn", "noiDung": "Xếp đầy đặn, đáng tiền và đủ lời khách dặn. Giỏ xếp sẵn để trên kệ bán dần, quá vài ngày phải thay trái.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["giỏ quà", "lời dặn", "xếp sẵn"]},
+        {"ten": "Khách hẹn ngày lấy giỏ", "noiDung": "Khách đưa cọc trước. Làm không kịp thì đừng nhận, khách không trách. Xếp trước một đêm là vừa, sớm quá trái héo. Lỡ hẹn thì trả cọc, đền thêm, khách giận.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["hẹn", "cọc", "giỏ hẹn"]},
+        {"ten": "Giỏ trái cây Tết", "noiDung": "Có thêm giỏ đỏ, cành mai, cành đào. Khách đặt giỏ biếu từ nửa tháng trước. Mỗi miền kiêng và chuộng một thứ, nghe dặn rồi hãy lựa. Xem ngày nào đã kín trước khi nhận.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["tết", "giỏ tết", "giỏ biếu", "kiêng"]}
       ]
     },
     {
       "ten": "Nối với tiệm hoa",
       "meo": [
-        {
-          "ten": "Nối tiệm hoa với tiệm trái cây",
-          "noiDung": "Hai tiệm không còn tự nối. Vào Buổi tối, Liên kết tiệm để nối lại. Khách hai tiệm qua lại với nhau.",
-          "nguon": "Bản 2.3.81",
-          "tuKhoa": ["liên kết", "nối", "khách", "tiệm hoa"]
-        },
-        {
-          "ten": "Giỏ trái cây kèm bó hoa",
-          "noiDung": "Khách đặt giỏ trái cây kèm bó hoa của tiệm hoa nhà mình, nên giữ sẵn hoa.",
-          "nguon": "Bản 2.3.81",
-          "tuKhoa": ["giỏ", "bó hoa", "kèm", "đơn"]
-        }
+        {"ten": "Nối tiệm hoa với tiệm trái cây", "noiDung": "Hai tiệm phải cùng tỉnh và không tự nối. Buổi tối vào Liên kết tiệm, chạm tiệm hoa muốn nối ở từng việc: lấy hoa, chỉ khách, bó hoa kèm giỏ.", "nguon": "Hướng dẫn trong game, bản 2.3.81", "tuKhoa": ["liên kết", "nối", "tiệm hoa"]},
+        {"ten": "Lấy hoa cắm giỏ", "noiDung": "Nối rồi thì hoa cắm giỏ lấy luôn bên tiệm hoa, khỏi mua ngoài. Chọn chừa lại mấy cành cho tiệm hoa bán ngay ở đó.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["lấy hoa", "cắm giỏ", "chừa"]},
+        {"ten": "Chỉ khách qua lại", "noiDung": "Người mua hoa thăm bệnh, tặng thầy cô, về cúng có khi sang tiệm trái cây. Khách ưng giỏ trái thì mấy hôm sau có người ghé tiệm hoa. Khách về tay không hoặc tiệm ít sao thì bên kia ngại chỉ tiếp.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["chỉ khách", "khách", "qua lại"]},
+        {"ten": "Giỏ trái cây kèm bó hoa", "noiDung": "Khách hẹn giỏ có khi đặt thêm bó hoa, chỉ dặn tông màu. Tiệm hoa gói xong thì GSM chở sang. Khách tới mà chưa có bó thì chỉ trả tiền giỏ và chấm ít sao hơn, nên giữ sẵn hoa.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["giỏ", "bó hoa", "kèm", "đơn"]}
       ]
     },
     {
-      "ten": "Công ty",
+      "ten": "Người bán và công ty",
       "meo": [
-        {
-          "ten": "Đưa tiệm trái cây vào công ty",
-          "noiDung": "Ra Hành chính công, quầy 1 để đổi bên.",
-          "nguon": "Bản 2.3.81",
-          "tuKhoa": ["công ty", "đổi bên", "hộ kinh doanh"]
-        }
+        {"ten": "Thuê mấy người bán trái", "noiDung": "Nhiều nhất 4 người, cần gấp thì thêm người thời vụ. Tiệm rộng mà một mình bạn đứng thì nhiều khách coi rồi đi.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["thuê", "nhân viên", "mấy người", "thời vụ", "người bán"]},
+        {"ten": "Tay nghề người bán trái", "noiDung": "Có hai tay nghề Bán hàng và Bổ trái, làm việc nào lên việc đó. Có hai người thì người khéo bổ lo giỏ, hộp, người khéo bán lo tiếp khách.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["tay nghề", "bán hàng", "bổ trái"]},
+        {"ten": "Người bán xếp giỏ giúp", "noiDung": "Họ xếp theo mẫu bạn lưu, rảnh khách thì xếp giỏ hẹn và giỏ để kệ. Bạn vắng thì họ nhận giỏ hẹn vừa sức.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["xếp giúp", "mẫu giỏ", "vắng"]},
+        {"ten": "Đưa tiệm trái cây vào công ty", "noiDung": "Ra Hành chính công, quầy 1 để đổi bên. Tiệm này chưa nhận đơn từ trang web công ty và đơn của khách công ty.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["công ty", "đổi bên", "hộ kinh doanh"]},
+        {"ten": "Thôi tiệm trái cây", "noiDung": "Trái còn lại bán tháo nửa giá vốn, nên bán bớt trước khi thôi.", "nguon": "Hướng dẫn trong game", "tuKhoa": ["thôi tiệm", "đóng tiệm", "bán tháo", "trả mặt bằng"]}
       ]
     }
   ]

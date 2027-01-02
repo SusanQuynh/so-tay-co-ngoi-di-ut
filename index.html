@@ -275,7 +275,7 @@ const kText=v=>{const k=num(v);return k>=1000?String(Math.round(k)/1000).replace
 const TR=dTiem.nhan.map(t=>[t.ma,t.ten,t.tuKhoa]);
 const TN=Object.fromEntries(TR.map(t=>[t[0],t[1]]));
 // tiệm: g = phỏng đoán, w = điểm hợp (+) hoặc không hợp (-)
-const SH=dTiem.tiem.map(s=>({id:s.id,n:s.ten,c:s.von,d:s.ngay,g:s.phongDoan,w:s.diem,k:s.tuKhoa,b0:s.vonDung?.goc,pm:s.vonDung?.moiM2,nb:s.vonDung?.ngayGoc,nm:s.vonDung?.m2MoiNgay,dung:s.dung,extra:s.kemThem?.gia,extraTen:s.kemThem?.ten,h:s.cachLam,dt:s.dienTich}));
+const SH=dTiem.tiem.map(s=>({id:s.id,n:s.ten,c:s.von,d:s.ngay,g:s.phongDoan,toiThieu:s.toiThieu,w:s.diem,k:s.tuKhoa,b0:s.vonDung?.goc,pm:s.vonDung?.moiM2,nb:s.vonDung?.ngayGoc,nm:s.vonDung?.m2MoiNgay,dung:s.dung,extra:s.kemThem?.gia,extraTen:s.kemThem?.ten,h:s.cachLam,dt:s.dienTich}));
 $('n-tiem').textContent=SH.length;
 // dịp: [tên, hoa nên dùng, hoa nên tránh]; AL: chữ khách hay gọi; LA: dịp bị lấn khi hỏi
 const OCC=dHoa.dip.map(d=>[d.ten,d.nen,d.tranh]),byOcc=k=>Object.fromEntries(dHoa.dip.map(d=>[d.ten,d[k]??[]])),AL=byOcc('goiKhac'),LA=byOcc('lanAt');
@@ -330,6 +330,7 @@ function rate(o){const mine=link(o);const a=num(o.m2);const R=SH.map(s=>{let p=0
  if(s.id==='lan'&&a!=null){const l=dTiem.dienTichLan;if(a<l.nho){p-=3;note.push(sub(l.ghiChuNho,l))}else if(up.length){p+=a>=l.toiUu?1:.5;note.push(l.ghiChuDu)}}
  if(s.id!=='st'&&o.t.includes('okst')){out=1;note.push(dTiem.sieuThi.ghiChuChi)}
  if(s.id==='st'){const m=dTiem.sieuThi;if(o.t.includes('nost')||(a!=null&&a<m.toiThieu)){out=1;note.push('không mở được ở chỗ này')}else{if(up.length<2){p-=2;note.push('cần ít nhất 2 điểm tốt')}if(a==null)note.push(sub(m.ghiChuM2,m));note.push(m.ghiChuVon)}}
+ if(a!=null&&a<s.toiThieu){out=1;note.push(sub(dTiem.duoiToiThieu,s))}
  if(s.g&&a!=null&&a<dTiem.duoi18.m2)note.push(sub(dTiem.duoi18.ghiChu,dTiem.duoi18));
  const at=mine.filter(x=>x.shop===s.id).map(x=>x.n),dup=at.length>0||(o.near||[]).includes(s.id);if(dup)note.push(at.length?'bạn đã có ở '+at.join(', '):'gần đó đã có');
  return{s,p,up,dn,note,out,dup,off:out||dup}});

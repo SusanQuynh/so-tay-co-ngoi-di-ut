@@ -22,8 +22,8 @@ const map=t=>v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).ever
 const tip={ten:'s',noiDung:'s',nguon:'s',tuKhoa:['s']};
 
 check(D.tiem,{nhan:[{ma:'s',ten:'s',tuKhoa:['s']}],
- tiem:[{id:'s',ten:'s','von?':'n','ngay?':'n','phongDoan?':'b',diem:map('n'),tuKhoa:['s'],'vonDung?':{goc:'n',moiM2:'n','ngayGoc?':'n','m2MoiNgay?':'n'},'kemThem?':{ten:'s',gia:'n'},'dung?':{nho:'n',giaNho:'n',to:'n',giaTo:'n',ngayGoc:'n',m2MoiNgay:'n'},'cachLam?':'s','dienTich?':'s'}],
- dienTichThu:'s',duoi18:{m2:'n',ghiChu:'s'},
+ tiem:[{id:'s',ten:'s','von?':'n','ngay?':'n','phongDoan?':'b','toiThieu?':'n',diem:map('n'),tuKhoa:['s'],'vonDung?':{goc:'n',moiM2:'n','ngayGoc?':'n','m2MoiNgay?':'n'},'kemThem?':{ten:'s',gia:'n'},'dung?':{nho:'n',giaNho:'n',to:'n',giaTo:'n',ngayGoc:'n',m2MoiNgay:'n'},'cachLam?':'s','dienTich?':'s'}],
+ dienTichThu:'s',duoiToiThieu:'s',duoi18:{m2:'n',ghiChu:'s'},
  dienTichHoa:{nho:'n',ghiChuNho:'s',rong:'n',ghiChuRong:'s',dep:['n'],ghiChuDep:'s'},
  dienTichLan:{nho:'n',ghiChuNho:'s',toiUu:'n',ghiChuDu:'s'},
  sieuThi:{toiThieu:'n',ghiChuM2:'s',ghiChuChi:'s',ghiChuVon:'s',canhBaoVon:'s'},
@@ -99,7 +99,7 @@ for(const[have,ids,m]of[[T.tiem.map(s=>s.id),'hoa lan xoi com tra trai may nuoc 
  ids.split(' ').forEach(i=>ok(have.includes(i),`${m} "${i}" bị mất: id/ma không được đổi, muốn đổi tên hiển thị thì sửa "ten"`));
 T.tiem.filter(s=>s.id==='com'||s.id==='xoi').forEach(s=>ok(s.vonDung,`tiệm ${s.id}: thiếu vonDung`));
 // tiệm chưa rõ vốn mở: bỏ cả von và ngay, chỉ tiệm phỏng đoán mới được bỏ. Câu thay thế nằm ở chuaRo
-T.tiem.forEach(s=>{ok((s.von===undefined)===(s.ngay===undefined),`tiệm ${s.id}: von và ngay phải bỏ cùng nhau`);ok(s.von!==undefined||s.phongDoan,`tiệm ${s.id}: chỉ tiệm phongDoan mới được bỏ von, ngay`)});
+T.tiem.forEach(s=>{ok((s.von===undefined)===(s.ngay===undefined),`tiệm ${s.id}: von và ngay phải bỏ cùng nhau`);ok(s.von!==undefined||s.phongDoan||s.toiThieu,`tiệm ${s.id}: chỉ tiệm phongDoan hoặc có toiThieu mới được bỏ von, ngay`)});
 for(const n of['{tiem}','{tien}'])ok(T.chuaRo.daRo.includes(n),`chuaRo.daRo: thiếu ${n}`);
 for(const[all,name]of T.chuaRo.daRo.matchAll(/\{([^{}]*)\}/g))ok(['tiem','tien'].includes(name),`chuaRo.daRo: không có ${all}`);
 {const h=read('index.html');for(const[k,x]of Object.entries(T.chuaRo))if(k!=='the')ok(!h.includes(x.split('{')[0].trim()),`index.html còn chữ của chuaRo.${k}`)}
@@ -130,7 +130,7 @@ ok(L.dienTichXem.length&&L.dienTichXem.every((a,i)=>a>0&&(!i||a>L.dienTichXem[i-
 // các câu được thay {tên} bằng số: chỉ nhận tên có trong cùng nhóm
 const nums=o=>Object.keys(o).filter(k=>typeof o[k]==='number');
 for(const[text,names,m]of[[T.dienTichHoa.ghiChuNho,nums(T.dienTichHoa),'dienTichHoa.ghiChuNho'],[T.dienTichLan.ghiChuNho,nums(T.dienTichLan),'dienTichLan.ghiChuNho'],
- [T.sieuThi.ghiChuM2,nums(T.sieuThi),'sieuThi.ghiChuM2'],[T.duoi18.ghiChu,nums(T.duoi18),'duoi18.ghiChu'],[T.luongKhach.cau,['khach','thue'],'luongKhach.cau']])
+ [T.sieuThi.ghiChuM2,nums(T.sieuThi),'sieuThi.ghiChuM2'],[T.duoi18.ghiChu,nums(T.duoi18),'duoi18.ghiChu'],[T.duoiToiThieu,['toiThieu'],'duoiToiThieu'],[T.luongKhach.cau,['khach','thue'],'luongKhach.cau']])
  for(const[all,name]of text.matchAll(/\{([^{}]*)\}/g))ok(names.includes(name),`${m}: không có ${all}, chỉ dùng được ${names.map(n=>`{${n}}`).join(' ')}`);
 ok('com'in C.giaPhan,'giaPhan: thiếu com');C.thucDon.forEach(m=>inSet(m.gom,new Set(Object.keys(C.giaPhan)),`món ${m.ten}`));
 N.mon.forEach(d=>{inSet([d.loai],new Set(Object.keys(N.loai)),d.ten);inSet([d.cach],new Set(Object.keys(N.cach)),d.ten)});
