@@ -1,0 +1,61 @@
+{
+  "ten": "Trái cây",
+  "conThieu": "Mới có nội dung từ bảng Có gì mới của bản 2.3.81. Chưa biết vốn mở, giá nhập và chỗ hợp nên chưa đưa vào Chọn tiệm. Chụp mục Hướng dẫn của tiệm gửi vào để bổ sung.",
+  "tuKhoa": ["trái cây", "tiệm trái cây", "hoa quả"],
+  "meo": [
+    {"ten": "Tiệm trái cây", "noiDung": "Bán trái cây, hộp trái gọt và giỏ trái cây. Nhập hàng ở chợ đầu mối. Nối được với tiệm hoa, vào công ty được. Chưa rõ vốn mở và chỗ hợp nên chưa đưa vào xếp hạng.", "nguon": "Bản 2.3.81", "tuKhoa": ["tổng quan", "vốn", "mở tiệm", "nhập hàng", "chợ đầu mối"]}
+  ],
+  "nhom": [
+    {
+      "ten": "Hộp trái gọt",
+      "meo": [
+        {
+          "ten": "Chọn trái đem gọt",
+          "noiDung": "Tự chọn trái nào đem gọt, làm từng loại hộp nào.",
+          "nguon": "Bản 2.3.81",
+          "tuKhoa": ["gọt", "chọn trái", "loại hộp"]
+        },
+        {
+          "ten": "Các hộp trái gọt mới",
+          "noiDung": "Có thêm Hộp thanh long, Hộp măng cụt, Hộp sầu riêng.",
+          "nguon": "Bản 2.3.81",
+          "tuKhoa": ["hộp", "thanh long", "măng cụt", "sầu riêng"]
+        },
+        {
+          "ten": "Luôn bày sẵn hộp trái gọt",
+          "noiDung": "Vào Cài đặt của tiệm, chọn lúc nào cũng bày sẵn mấy hộp.",
+          "nguon": "Bản 2.3.81",
+          "tuKhoa": ["bày sẵn", "cài đặt", "hộp"]
+        }
+      ]
+    },
+    {
+      "ten": "Nối với tiệm hoa",
+      "meo": [
+        {
+          "ten": "Nối tiệm hoa với tiệm trái cây",
+          "noiDung": "Hai tiệm không còn tự nối. Vào Buổi tối, Liên kết tiệm để nối lại. Khách hai tiệm qua lại với nhau.",
+          "nguon": "Bản 2.3.81",
+          "tuKhoa": ["liên kết", "nối", "khách", "tiệm hoa"]
+        },
+        {
+          "ten": "Giỏ trái cây kèm bó hoa",
+          "noiDung": "Khách đặt giỏ trái cây kèm bó hoa của tiệm hoa nhà mình, nên giữ sẵn hoa.",
+          "nguon": "Bản 2.3.81",
+          "tuKhoa": ["giỏ", "bó hoa", "kèm", "đơn"]
+        }
+      ]
+    },
+    {
+      "ten": "Công ty",
+      "meo": [
+        {
+          "ten": "Đưa tiệm trái cây vào công ty",
+          "noiDung": "Ra Hành chính công, quầy 1 để đổi bên.",
+          "nguon": "Bản 2.3.81",
+          "tuKhoa": ["công ty", "đổi bên", "hộ kinh doanh"]
+        }
+      ]
+    }
+  ]
+}

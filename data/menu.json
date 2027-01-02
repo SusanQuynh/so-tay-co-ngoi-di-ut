@@ -4,7 +4,7 @@
     {
       "ma": "tiem",
       "ten": "Các tiệm",
-      "tab": ["tiem-hoa", "lan", "com-tam", "xoi", "sieu-thi", "quan-nuoc", "tra-sua", "banh-kem", "kem", "may", "vay-cuoi", "khach-san"]
+      "tab": ["tiem-hoa", "lan", "com-tam", "xoi", "sieu-thi", "trai-cay", "quan-nuoc", "tra-sua", "banh-kem", "kem", "may", "vay-cuoi", "khach-san"]
     },
     {"ma": "tra", "ten": "Tra cứu", "tab": ["hoa", "chon-lan", "nau-an"]},
     {"ma": "meo", "ten": "Mẹo", "tab": ["meo", "cong-ty", "gia-dinh"]}

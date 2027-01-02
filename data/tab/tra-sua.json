@@ -289,8 +289,8 @@
         },
         {
           "ten": "Cơm cho người pha",
-          "noiDung": "Bàn ăn nhà còn bát thì người pha ăn cơm nhà, khỏi tiền cơm. Ván khởi nghiệp bằng tiệm trà thì giao được người pha nấu cơm cho cả tiệm. Vào bếp nhà giữa giờ bán thì tiệm tạm dừng.",
-          "nguon": "Hướng dẫn trong game, bản 2.3.40",
+          "noiDung": "Từ bản 2.3.81 người pha không còn ăn cơm nấu ở nhà riêng của bạn. Ván khởi nghiệp bằng tiệm trà thì giao được người pha nấu cơm cho cả tiệm. Vào bếp nhà giữa giờ bán thì tiệm tạm dừng.",
+          "nguon": "Hướng dẫn trong game, bản 2.3.40 và 2.3.81",
           "tuKhoa": ["cơm", "ăn trưa", "người pha", "nấu cơm"]
         }
       ]

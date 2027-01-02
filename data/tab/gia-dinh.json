@@ -25,6 +25,12 @@
           "tuKhoa": ["chuyện", "con", "xin", "ảnh", "tuổi"]
         },
         {
+          "ten": "Cơm tối cả nhà",
+          "noiDung": "Có vợ, chồng, con thì ăn từ 17 giờ tới 20 giờ, trễ quá là con đói.",
+          "nguon": "Bản 2.3.81",
+          "tuKhoa": ["cơm", "tối", "bữa", "đói", "con"]
+        },
+        {
           "ten": "Kẹt tiền nuôi con",
           "noiDung": "Con chuyển qua trường công, không phải nghỉ học. Vợ, chồng góp cả các khoản lẻ nuôi con. Ly hôn thì tính đủ cả tiền riêng đã chi cho con.",
           "nguon": "Bản 2.3.60",
@@ -156,12 +162,24 @@
           "tuKhoa": ["giao", "diện", "tối", "chói", "mắt", "cài", "đặt"]
         },
         {"ten": "Giá đất tỉnh nhỏ", "noiDung": "Đã lên giá. Lô đã có thì giữ nguyên giá trị.", "nguon": "Bản 2.3.20", "tuKhoa": ["tỉnh", "lên giá"]},
-        {"ten": "Cúp tri ân tháng", "noiDung": "Bày được ở nhà riêng.", "nguon": "Bản 2.3.50", "tuKhoa": ["cúp", "tri", "ân"]}
+        {"ten": "Cúp tri ân tháng", "noiDung": "Bày được ở nhà riêng.", "nguon": "Bản 2.3.50", "tuKhoa": ["cúp", "tri", "ân"]},
+        {
+          "ten": "Hoá đơn điện nước nhà riêng",
+          "noiDung": "Mỗi cuối tháng gửi qua Mét, nhớ chừa tiền.",
+          "nguon": "Bản 2.3.81",
+          "tuKhoa": ["hoá", "đơn", "điện", "nước", "nhà"]
+        }
       ]
     },
     {
       "ten": "Đi lại, sức khoẻ",
       "meo": [
+        {
+          "ten": "Hôm nay ăn gì",
+          "noiDung": "Xem ở Bản thân và Buổi tối. Không nấu, không ăn đâu thì tự ăn ngoài, có trừ tiền.",
+          "nguon": "Bản 2.3.81",
+          "tuKhoa": ["ăn", "hôm", "nay", "nấu", "ngoài"]
+        },
         {
           "ten": "Đi đường xa",
           "noiDung": "Nhiều nhất 3 chuyến trong 7 ngày, có hẹn thì vẫn đi được. Đi ba ngày liền thì mệt. Từ tỉnh khác về sau giờ đóng cửa thì tính là ngày tiệm vắng chủ.",
