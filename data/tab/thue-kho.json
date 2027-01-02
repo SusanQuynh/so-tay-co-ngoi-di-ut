@@ -1,0 +1,99 @@
+{
+  "ten": "Thuê kho",
+  "tuKhoa": ["thuê kho", "kho thuê", "nhà kho", "kho mái tôn", "mặt bằng kho"],
+  "conThieu": "Mới dựa trên một tin kho. Gặp loại kho khác hoặc có hướng dẫn về kho thì chụp gửi vào để bổ sung.",
+  "khoThue": {
+    "tieuDe": "Tính thử tin cho thuê kho",
+    "huongDan": "Nhập kho đang có (nếu có) và tối đa 3 tin. Tiền thuê gõ 500 là 500 nghìn, gõ 1,2 là 1,2 triệu. Không biết số chỗ thì để trống, trang ước theo diện tích.",
+    "goiY": "Nhập tiền thuê và diện tích hoặc số chỗ của một tin, hoặc số chỗ chứa và chỗ đang dùng của kho đang có.",
+    "ghi": "Số này là trang tự tính, không phải công thức của game. Chưa rõ game có cho thuê hai kho cùng lúc không và trả kho sớm thì mất bao nhiêu.",
+    "choMoiM2": 4,
+    "tuanMoiThang": 4.333333,
+    "nguongDay": 85,
+    "ganBang": 5,
+    "soTin": 3,
+    "khung": {"co": "Kho đang có", "tin": "Tin {n}"},
+    "o": {"co": "Số chỗ chứa", "dung": "Chỗ đang dùng", "thue": "Tiền thuê/tuần"},
+    "oTin": {"m2": "Diện tích (m²)", "thue": "Tiền thuê/tuần", "cho": "Số chỗ", "thang": "Hợp đồng (tháng)"},
+    "gioiHan": {
+      "co": {"tren": 0},
+      "dung": {"tren": -1},
+      "thue": {"tren": 0},
+      "m2": {"tren": 0},
+      "cho": {"tren": 0},
+      "thang": {"tren": 0}
+    },
+    "nhan": {"ketLuan": "Kết luận", "kho": "Kho đang có", "so": "Rẻ mỗi chỗ"},
+    "ketLuan": {
+      "chua": "Chưa cần thuê thêm",
+      "tim": "Nên tìm thêm kho",
+      "xem": "Nên xem {tin}",
+      "doi": "Nếu đổi kho thì xem {tin}",
+      "them": "Chỉ thuê thêm nếu cần",
+      "rong": "Nên tìm kho rộng hơn",
+      "re": "So giá thì {tin} rẻ nhất mỗi chỗ",
+      "ngang": "Giá mỗi chỗ gần bằng nhau",
+      "mot": "Mới có một tin để xem giá"
+    },
+    "cau": {
+      "ketLuan": "{kl}. {viSao}",
+      "conTrong": "Kho đang có còn dưới {n}%, cứ giữ tiền nhập hàng.",
+      "ganDay": "Kho đang có đầy từ {n}% trở lên.",
+      "du": "Tin này chứa hết đồ và còn chỗ dư.",
+      "duRe": "Trong các tin chứa hết đồ và còn chỗ dư, tin này tiền thuê thấp nhất.",
+      "day": "Đổi sang tin nào cũng vẫn gần đầy.",
+      "tin": "Không tin nào chứa hết đồ đang dùng, chỉ làm kho thêm được.",
+      "cho": "{cho} chỗ",
+      "tuan": "{tien} mỗi tuần",
+      "gia": "{tien} cho 100 chỗ mỗi tuần",
+      "trieu": "{so} triệu",
+      "nghin": "{so} nghìn",
+      "uoc": "chừng {cho} chỗ (ước theo {n} chỗ mỗi m²)",
+      "ky": "cả {thang} tháng chừng {tong}",
+      "thieuCho": "Không chứa hết {dung} chỗ đang dùng, chỉ thuê làm kho thêm được.",
+      "chuyen": "Chuyển sang đây thì đầy chừng {pt}%.",
+      "sapDay": "Như vậy vẫn gần đầy.",
+      "dat": "Mỗi tuần đắt hơn kho đang trả {tien}.",
+      "re": "Mỗi tuần rẻ hơn kho đang trả {tien}.",
+      "bang": "Tiền mỗi tuần bằng kho đang trả.",
+      "reNhat": "{tin}, {gia} cho 100 chỗ mỗi tuần.",
+      "ngang": "{tin} chênh nhau không quá {n}%.",
+      "chuaCo": "{dung} chỗ đang dùng, còn {trong} chỗ trống, đầy {pt}%."
+    },
+    "loi": {
+      "dung": "Chỗ đang dùng không thể nhiều hơn số chỗ chứa.",
+      "so": "{tin}: số chưa đúng nên chưa tính.",
+      "thieu": "{tin} còn thiếu tiền thuê, hoặc cả diện tích và số chỗ, nên chưa tính."
+    },
+    "hoi": {
+      "them": ["kho chứa", "thuê kho nào", "kho nào rẻ", "kho nào tốt", "kho đầy", "trả kho sớm", "thêm kho", "đổi kho", "tìm kho", "kho cùng khu", "hợp đồng kho", "dùng kho"],
+      "khong": ["chung", "thủ kho", "có kho", "kho lạnh", "mở tiệm"],
+      "ruoi": ["rưỡi"],
+      "m2": ["m2", "m²", "mét vuông", "m"],
+      "cho": ["chỗ"],
+      "thang": ["tháng"],
+      "gia": ["thuê", "giá"],
+      "nghin": ["k", "nghìn", "ngàn", "ng"],
+      "trieu": ["triệu", "tr"]
+    }
+  },
+  "nhom": [
+    {
+      "ten": "Chọn kho",
+      "meo": [
+        {"ten": "Tìm kho ở đâu", "noiDung": "Màn Tìm mặt bằng, thẻ Kho. Tin ghi diện tích, số chỗ chứa, tiền thuê mỗi tuần và thời hạn hợp đồng.", "nguon": "Màn Tìm mặt bằng trong game", "tuKhoa": ["tìm kho", "ở đâu"]},
+        {"ten": "Kho chứa được bao nhiêu", "noiDung": "Chừng 4 chỗ mỗi m²: kho mái tôn 99 m² có 396 chỗ.", "nguon": "Màn Tìm mặt bằng trong game", "tuKhoa": ["kho chứa", "chứa được", "mấy chỗ"]},
+        {"ten": "Kho nào rẻ hơn", "noiDung": "Chia tiền thuê cho số chỗ rồi hãy so, đừng nhìn mỗi giá tuần. Kho 99 m² giá 900 nghìn là chừng 227 nghìn cho 100 chỗ mỗi tuần.", "nguon": "Rút ra từ tin trong game", "tuKhoa": ["kho nào", "rẻ hơn", "so giá"]},
+        {"ten": "Khi nào nên thêm kho", "noiDung": "Kho hay đầy trên 85% thì mới tính thuê thêm hoặc đổi kho rộng hơn. Còn trống nhiều thì giữ tiền nhập hàng.", "nguon": "Phỏng đoán", "tuKhoa": ["thêm kho", "đổi kho", "kho đầy"]},
+        {"ten": "Kho cùng khu với tiệm", "noiDung": "Có tin ghi Cùng khu với một tiệm của bạn. Chưa rõ lợi bao nhiêu, hai kho giá gần nhau thì chọn kho cùng khu.", "nguon": "Phỏng đoán", "tuKhoa": ["cùng khu"]},
+        {"ten": "Hợp đồng kho 12 tháng", "noiDung": "Tính tiền thuê cả kỳ trước khi ký. Chưa rõ tiền đền nếu trả sớm, nên chỉ ký khi chắc dùng lâu.", "nguon": "Phỏng đoán", "tuKhoa": ["hợp đồng kho", "trả sớm", "trả kho", "ký kho"]}
+      ]
+    },
+    {
+      "ten": "Dùng kho thuê",
+      "meo": [
+        {"ten": "Kho thuê dùng cho việc gì", "noiDung": "Trợ lý lấy đồ cho tiệm trà ở kho thuê trước rồi mới mua thêm. Vải Quảng Châu giao thẳng về đây. Tiệm hộ và tiệm công ty gửi chung được.", "nguon": "Hướng dẫn trong game, bản 2.3.60", "tuKhoa": ["dùng kho", "kho thuê dùng", "việc gì"]}
+      ]
+    }
+  ]
+}

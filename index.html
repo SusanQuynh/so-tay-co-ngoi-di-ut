@@ -88,7 +88,7 @@ main.in{padding-top:22px;padding-bottom:56px}section{display:grid;gap:28px}
 <h2 style="margin-top:28px">Tiền dựng theo diện tích</h2><table class="tb cols" id="st-dung"></table><p class="s" style="margin-top:8px" id="p-st-dung"></p>
 <h2 style="margin-top:28px">Thuê kệ, tủ mỗi tháng</h2><table class="tb cols" id="st-ke"></table><p class="s" style="margin-top:8px" id="p-st-ke"></p></div>
 <div><h2>Hướng dẫn chi tiết</h2><p class="s" id="p-st-hd"></p><div class="gd" id="st-guide" style="margin-top:12px"></div></div></div></section>
-<style>.loc{display:grid;gap:8px;margin-top:8px}.loc .lb,.loc label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}.loc .chips{gap:6px}.loc .chips button{padding:4px 12px}.loc .o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}.loc [aria-invalid=true]{border-color:var(--pink)}.loc .o>button{grid-column:1/-1}
+<style>.loc{display:grid;gap:8px;margin-top:8px}.loc .lb,.loc label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}.loc .chips{gap:6px}.loc .chips button{padding:4px 12px}.loc .o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}.loc [aria-invalid=true]{border-color:var(--pink)}.loc fieldset{margin:0;min-width:0;border:2px solid var(--line);border-radius:12px;padding:4px 8px 10px}.loc legend{font-weight:600;padding:0 4px}.loc .o>button{grid-column:1/-1}
 .kq{background:var(--soft);border-radius:14px;padding:12px 14px;margin:12px 0 8px;display:grid;gap:4px}</style>
 <section id="v-chon-lan" hidden><div class="two"><div><h2 id="loc-h"></h2><p class="s" id="loc-hd"></p>
 <div class="loc"><div><span class="lb" id="lb-loai"></span><div class="chips" id="loc-loai" role="group" aria-labelledby="lb-loai"></div></div>
@@ -153,10 +153,11 @@ function locTinh(F,c){
 // máy tính góp vốn: F là gopVon của tab, c là số người dùng nhập (null: để trống, NaN: gõ sai)
 // <gopTinh>
 const gopHop=(g,v)=>v>g.tren&&v<(g.duoi??Infinity)&&v<=(g.den??Infinity);
+const soVN=n=>{const tron=x=>Math.round(x*1e6)/1e6,r=Math.round(tron(n)*10)/10;return r||!n?r.toLocaleString('vi-VN'):n.toLocaleString('vi-VN',{maximumSignificantDigits:1})};
 function gopTinh(F,c){
  const sub=(x,o)=>x.replace(/\{(\w+)\}/g,(m,k)=>o[k]??m),tron=n=>Math.round(n*1e6)/1e6;
  // một số lẻ, từ 1000 thêm dấu chấm hàng nghìn; số quá nhỏ thì giữ một chữ số có nghĩa để không thành 0
- const so=n=>{const r=Math.round(tron(n)*10)/10;return r||!n?r.toLocaleString('vi-VN'):n.toLocaleString('vi-VN',{maximumSignificantDigits:1})};
+ const so=soVN;
  const C=F.cau,N=F.nhan,n=F.nguong,G=F.gioiHan,giu=c.giu??100,co=k=>gopHop(G[k],c[k]);
  if(c.hoi)return{dong:[],ghi:F[c.hoi]};
  if([c.tien,c.pt,c.giu].some(Number.isNaN)||(c.tien!=null&&!co('tien'))||(c.pt!=null&&!co('pt'))||!gopHop(G.giu,giu))return{dong:[],ghi:F.sai};
@@ -208,6 +209,56 @@ function gopHoi(F,q){
  if(!giu&&P.length>1)return{hoi:'hoiGiu'};
  return xin?{tien:tien.v,pt:xin.v,giu:giu?.v??null,dinhGia:dg?.v??null,lai:lai?.v??null}:null}
 // </gopTinh>
+// máy tính kho: F là khoThue của tab, c là số người dùng nhập (tiền thuê bằng nghìn; null: để trống, NaN: gõ sai)
+// <khoTinh>
+function khoTinh(F,c){
+ const sub=(x,o)=>x.replace(/\{(\w+)\}/g,(m,k)=>o[k]??m),tron=n=>Math.round(n*1e6)/1e6;
+ const C=F.cau,N=F.nhan,K=F.ketLuan,G=F.gioiHan,tien=k=>k>=1000?sub(C.trieu,{so:soVN(k/1000)}):sub(C.nghin,{so:Math.round(k)}),pt=(a,b)=>Math.floor(tron(a/b*100)),day=(a,b)=>tron(a*100)>=tron(F.nguongDay*b);
+ const ten=n=>sub(F.khung.tin,{n}),loi=[],xau=[],hop=(v,k)=>v==null||gopHop(G[k],v);
+ for(const k of['co','dung','thue'])if(!hop(c[k],k))xau.push(k);
+ let{co,dung,thue}=Object.fromEntries(['co','dung','thue'].map(k=>[k,xau.includes(k)?null:c[k]]));
+ if(co!=null&&dung!=null&&dung>co){loi.push(F.loi.dung);xau.push('dung');dung=null}
+ if(xau.some(k=>k!=='dung')||xau.length&&!loi.length)loi.push(sub(F.loi.so,{tin:F.khung.co}));
+ const A=[];(c.ads??[]).forEach((a,i)=>{const t=ten(i+1),o=['m2','thue','cho','thang'];if(o.every(k=>a[k]==null))return;
+  if(!o.every(k=>hop(a[k],k)))return loi.push(sub(F.loi.so,{tin:t}));
+  if(a.thue==null||a.m2==null&&a.cho==null)return loi.push(sub(F.loi.thieu,{tin:t}));
+  const cho=a.cho??Math.floor(tron(a.m2*F.choMoiM2));if(!cho)return loi.push(sub(F.loi.so,{tin:t}));
+  A.push({t,cho,uoc:a.cho==null,thue:a.thue,thang:a.thang,gia:a.thue/cho*100})});
+ const biet=co!=null&&dung!=null,gan=biet&&day(dung,co),loiText=loi.join(' ');
+ if(!A.length&&!biet)return{dong:[],loi:loiText,xau,ghi:F.goiY};
+ const dong=[];
+ if(biet)dong.push([N.kho,sub(C.chuaCo,{dung:soVN(dung),trong:soVN(co-dung),pt:pt(dung,co)})]);
+ for(const a of A){const p=[sub(a.uoc?C.uoc:C.cho,{cho:soVN(a.cho),n:F.choMoiM2}),sub(C.tuan,{tien:tien(a.thue)}),sub(C.gia,{tien:tien(a.gia)})];
+  if(a.thang!=null)p.push(sub(C.ky,{thang:soVN(a.thang),tong:tien(a.thue*a.thang*F.tuanMoiThang)}));
+  let x=p.join(', ')+'.';
+  if(dung!=null){if(a.cho<dung)x+=' '+sub(C.thieuCho,{dung:soVN(dung)});else{x+=' '+sub(C.chuyen,{pt:pt(dung,a.cho)});if(day(dung,a.cho))x+=' '+C.sapDay;
+    if(thue!=null){const d=a.thue-thue;x+=' '+(d?sub(d>0?C.dat:C.re,{tien:tien(Math.abs(d))}):C.bang)}}}
+  dong.push([a.t,x[0].toUpperCase()+x.slice(1)])}
+ // rẻ nhất mỗi chỗ trước; chênh trong ganBang phần trăm coi như ngang
+ const xep=a=>[...a].sort((x,y)=>x.gia-y.gia),ngang=a=>a.filter(x=>tron(x.gia)<=tron(a[0].gia*(1+F.ganBang/100))),noi=a=>a.map(x=>x.t).join(', ').replace(/, ([^,]*)$/,' và $1');
+ const S=xep(A),bang=S.length?ngang(S):[];
+ if(S.length>1)dong.push([N.so,bang.length>1?sub(C.ngang,{tin:noi(bang),n:F.ganBang}):sub(C.reNhat,{tin:S[0].t,gia:tien(S[0].gia)})]);
+ const chua=dung==null?[]:S.filter(a=>a.cho>=dung),du=chua.filter(a=>!day(dung,a.cho));
+ let kl,vi='',tin=S[0]?.t;
+ if(biet&&!gan){kl='chua';vi=sub(C.conTrong,{n:F.nguongDay})}
+ else if(!A.length){kl='tim';vi=sub(C.ganDay,{n:F.nguongDay})}
+ else if(dung!=null){if(du.length){du.sort((x,y)=>x.thue-y.thue);kl=gan?'xem':'doi';tin=du[0].t;vi=du.length>1?C.duRe:C.du}else if(chua.length){kl='rong';vi=C.day}else{kl='them';vi=C.tin}
+  if(gan)vi=sub(C.ganDay,{n:F.nguongDay})+' '+vi}
+ else kl=S.length<2?'mot':bang.length>1?'ngang':'re';
+ dong.unshift([N.ketLuan,sub(C.ketLuan,{kl:sub(K[kl],{tin}),viSao:vi}).trim()]);
+ return{dong,loi:loiText,xau,ghi:F.ghi}}
+// đọc một tin kho trong câu hỏi: cần chữ kho, tiền thuê, và diện tích hoặc số chỗ; thiếu thì trả null. tiền giữ dạng chữ cho toK
+function khoHoi(F,q){
+ const H=F.hoi,bo=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'),goc=q.toLowerCase().normalize('NFC'),t=bo(goc),coDau=t!==goc;
+ // câu có dấu thì phải đúng chữ kho, để "khó" không thành "kho"
+ if(!/(?<!\p{L})kho(?!\p{L})/u.test(coDau?goc:t)||H.khong.some(x=>new RegExp(`(?<!\\p{L})${coDau?x:bo(x)}(?!\\p{L})`,'u').test(coDau?goc:t)))return null;
+ const alt=a=>a.map(bo).sort((a,b)=>b.length-a.length).join('|'),so='(?<![a-z\\d.,])(\\d+(?:[.,]\\d+)*)',het='(?![a-z\\d])',tim=r=>t.match(new RegExp(r));
+ const m2=tim(`${so}\\s*(?:${alt(H.m2)})${het}`)?.[1],cho=tim(`${so}\\s*(?:${alt(H.cho)})${het}`)?.[1],thang=tim(`${so}\\s*(?:${alt(H.thang)})${het}`)?.[1];
+ // "1 triệu 2", "1tr200", "1 triệu rưỡi"; số đi sau mà là tháng, m², chỗ thì không thuộc tiền
+ const tr=tim(`${so}\\s*(?:${alt(H.trieu)})(?![a-z])(?:\\s*(\\d{1,3})(?![\\d.,]|\\s*(?:${alt([...H.m2,...H.cho,...H.thang])})${het})|\\s*(${alt(H.ruoi)})(?![a-z]))?`),ng=tim(`${so}\\s*(?:${alt(H.nghin)})(?![a-z])`),tran=tim(`(?<![a-z])(?:${alt(H.gia)})\\s+${so}(?!\\s*(?:${alt([...H.m2,...H.cho,...H.thang])})${het})(?![a-z\\d.,])`);
+ const thue=tr?tr[1]+'tr'+(tr[3]?5:tr[2]??''):ng?ng[1]+'k':tran?.[1];
+ return thue&&(m2||cho)?{m2:m2??'',thue,cho:cho??'',thang:thang??''}:null}
+// </khoTinh>
 // chạy sau khi tải xong data/*.json
 const run=D=>{
 const dTiem=D.tiem,dHoa=D.hoa,dCom=D['com-tam'],dXoi=D.xoi,dSt=D['sieu-thi'],dNau=D['nau-an'],dMeo=D.meo,dLan=D.lan,dMenu=D.menu;
@@ -246,8 +297,9 @@ const fInfo=f=>{const i=FI[f];return i?[`Tông ${toneOf(f)}. Giá nhập ${vn(i[
 const row=sep=>t=>[t.ten,t.noiDung,t.nguon,t.tuKhoa.join(sep)];
 // tab dữ liệu (data/tab/*.json), theo thứ tự trong menu
 const V=dMenu.nhom.flatMap(g=>g.tab),TAB=V.filter(id=>D.tab[id]).map(id=>({id,...D.tab[id]})),tabTips=t=>[...(t.meo||[]),...t.nhom.flatMap(g=>g.meo)];
+// mẹo của tab có máy tính kho chỉ trả lời câu hỏi về kho (xem ask), không chen vào câu hỏi khác
 // hoiTen: tab hỏi được bằng tên tiệm (trừ tiệm hoa đã có luật riêng). RIENG: mẹo của các tab đó, GAN: mẹo còn lại
-const hoiTen=t=>!!(t.tuKhoa||(t.tiem&&t.tiem!=='hoa')),mau=L=>L.map(row(' ')),GAN=mau([...TAB.filter(t=>!hoiTen(t)).flatMap(tabTips),...dMeo.meo]),RIENG=mau(TAB.filter(hoiTen).flatMap(tabTips)),TIPS=[...GAN,...RIENG];
+const hoiTen=t=>!!(t.tuKhoa||(t.tiem&&t.tiem!=='hoa')),mau=L=>L.map(row(' ')),GAN=mau([...TAB.filter(t=>!hoiTen(t)).flatMap(tabTips),...dMeo.meo]),RIENG=mau(TAB.filter(t=>hoiTen(t)&&!t.khoThue).flatMap(tabTips)),TIPS=[...GAN,...RIENG];
 // thực đơn cơm tấm: [món, giá chợ, thành phần], tiền nghìn. FC: giá nhập một phần từ khay bán sẵn; cơm: 1 kg gạo 18k ra 10 vá
 const FC=dCom.giaPhan,MENU=dCom.thucDon.map(m=>[m.ten,m.gia,m.gom]);
 const menu=MENU.map(([n,g,p])=>{const v=p.reduce((a,x)=>a+FC[x],FC.com);return{n,g,v,l:g-v}}).sort((a,b)=>b.l-a.l);
@@ -404,6 +456,16 @@ for(const t of TAB.filter(t=>t.gopVon)){const F=t.gopVon,id=k=>`gop-${t.id}-${k}
  const ve=()=>{const c={};for(const i of e.querySelectorAll('input')){const k=i.dataset.k,x=i.value.trim(),v=c[k]=!x?null:/^\d+([.,]\d+)*$/.test(x)?gopSo(x):NaN;i.setAttribute('aria-invalid',v!==null&&!gopHop(F.gioiHan[k],v))}
   const r=gopTinh(F,c);e.querySelector('.kq').innerHTML=r.dong.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')+[r.loi,r.ghi].filter(Boolean).map(x=>`<p class="s">${esc(x)}</p>`).join('')};
  e.addEventListener('input',ve);ve();$('v-'+t.id).querySelector('.gd').before(e)}
+// ô máy tính kho, cùng chỗ với góp vốn, số nhập chỉ giữ trong bộ nhớ. Ô tiền hiểu như tiền thuê mặt bằng
+const khoSo=(k,x)=>{x=x.trim();return!x?null:k==='thue'?num(toK(x))??NaN:/^\d+([.,]\d+)*$/.test(x)?gopSo(x):NaN};
+const khoDong=r=>r.dong.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')+[r.loi,r.ghi].filter(Boolean).map(x=>`<p class="s">${esc(x)}</p>`).join('');
+for(const t of TAB.filter(t=>t.khoThue)){const F=t.khoThue,e=document.createElement('div');
+ const khung=(g,ten,o)=>`<fieldset><legend>${esc(ten)}</legend><div class="o">${Object.entries(o).map(([k,v])=>{const id=esc(`kho-${t.id}-${g}-${k}`);return`<div><label for="${id}">${esc(v)}</label><input id="${id}" data-g="${g}" data-k="${esc(k)}" inputmode="decimal" autocomplete="off"></div>`}).join('')}</div></fieldset>`;
+ e.innerHTML=`<h3 style="margin-top:12px">${esc(F.tieuDe)}</h3><p class="s">${esc(F.huongDan)}</p><div class="loc">${khung(0,F.khung.co,F.o)}${Array.from({length:F.soTin},(_,i)=>khung(i+1,sub(F.khung.tin,{n:i+1}),F.oTin)).join('')}</div><div class="kq" aria-live="polite"></div>`;
+ const ve=()=>{const g=[{},...Array.from({length:F.soTin},()=>({}))],I=[...e.querySelectorAll('input')];for(const i of I)g[i.dataset.g][i.dataset.k]=khoSo(i.dataset.k,i.value);
+  const[nay,...ads]=g,r=khoTinh(F,{...nay,ads});for(const i of I){const{g:n,k}=i.dataset,v=g[n][k];i.setAttribute('aria-invalid',v!==null&&(!gopHop(F.gioiHan[k],v)||n==='0'&&r.xau.includes(k)))}
+  e.querySelector('.kq').innerHTML=khoDong(r)};
+ e.addEventListener('input',ve);ve();$('v-'+t.id).querySelector('.gd').before(e)}
 const tog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k];
 const on=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d={...b.dataset};fn(d);draw();save();if(d.k)[...$(id).querySelectorAll('button')].find(x=>x.dataset.k===d.k)?.focus()});
 on('tr',d=>{S.t=tog(S.t,d.k);const z={okst:'nost',nost:'okst'}[d.k];if(z&&S.t.includes(d.k))S.t=S.t.filter(x=>x!==z)});on('near',d=>S.near=tog(S.near,d.k));on('occ',d=>{S.occ=d.k;S.fl='';look()});on('tone',d=>{S.tone=S.tone===d.k&&!S.fl?'':d.k;S.fl='';look()});on('flw',d=>{S.fl=d.k;look()});
@@ -474,6 +536,11 @@ function ask(q){
  let oc=OCC.filter(o=>names(o).some(has));const lan=oc.flatMap(o=>LA[o[0]]);oc=oc.filter(o=>!lan.includes(o[0]));
  const fl=FN.filter(has).sort((a,b)=>b.length-a.length)[0],a=c.match(/(\d+) ?m ?2? /);
  const kq=askCook(c,has);if(kq)return kq;
+ // kho: đứng trước luật "thuê" của mặt bằng. Có đủ số thì tính tin đó, không thì đưa mẹo
+ for(const t of TAB){const F=t.khoThue;if(!F||SH.some(s=>s.k.some(has)))continue;const x=khoHoi(F,q);
+  if(x){const r=khoTinh(F,{ads:[Object.fromEntries(Object.entries(x).map(([k,v])=>[k,khoSo(k,v)]))]});return[...r.dong.map(([k,v])=>`${k}: ${v}`),r.loi,r.ghi].filter(Boolean)}
+  if([...t.tuKhoa,...F.hoi.them].some(has)&&!F.hoi.khong.some(has)){const L=tabTips(t).map(row('|')),dai=x=>Math.max(0,...x[3].split('|').filter(has).map(k=>k.length)),hit=L.filter(dai).sort((a,b)=>dai(b)-dai(a));
+   return(has('mẹo')||has('tip')||has('tips')||!hit.length?L:hit.slice(0,3)).map(line)}}
  const cam=!tr.length&&dLan.hoi.camCay.find(x=>x.tu.some(has));if(cam)return FOOD.lan.groups.find(g=>g[0]===cam.nhom)[1].map(line);
  const near=/ (đã có|da co) /.test(c),dt=has('diện tích')||has('bao nhiêu m2')||has('rộng');
  if(has(dMeo.hoiRieng.tuKhoa)&&!tr.length)return dMeo.hoiRieng.meo.map(n=>n+': '+TIPS.find(t=>t[0]===n)[1]);

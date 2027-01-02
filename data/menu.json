@@ -1,6 +1,6 @@
 {
   "nhom": [
-    {"ma": "chon", "ten": "Chọn tiệm", "tab": ["mat-bang"]},
+    {"ma": "chon", "ten": "Chọn tiệm", "tab": ["mat-bang", "thue-kho"]},
     {
       "ma": "tiem",
       "ten": "Các tiệm",
