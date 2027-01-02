@@ -22,12 +22,13 @@ const map=t=>v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).ever
 const tip={ten:'s',noiDung:'s',nguon:'s',tuKhoa:['s']};
 
 check(D.tiem,{nhan:[{ma:'s',ten:'s',tuKhoa:['s']}],
- tiem:[{id:'s',ten:'s',von:'n',ngay:'n','phongDoan?':'b',diem:map('n'),tuKhoa:['s'],'vonDung?':{goc:'n',moiM2:'n','ngayGoc?':'n','m2MoiNgay?':'n'},'kemThem?':{ten:'s',gia:'n'},'dung?':{nho:'n',giaNho:'n',to:'n',giaTo:'n',ngayGoc:'n',m2MoiNgay:'n'},'cachLam?':'s','dienTich?':'s'}],
+ tiem:[{id:'s',ten:'s','von?':'n','ngay?':'n','phongDoan?':'b',diem:map('n'),tuKhoa:['s'],'vonDung?':{goc:'n',moiM2:'n','ngayGoc?':'n','m2MoiNgay?':'n'},'kemThem?':{ten:'s',gia:'n'},'dung?':{nho:'n',giaNho:'n',to:'n',giaTo:'n',ngayGoc:'n',m2MoiNgay:'n'},'cachLam?':'s','dienTich?':'s'}],
  dienTichThu:'s',duoi18:{m2:'n',ghiChu:'s'},
  dienTichHoa:{nho:'n',ghiChuNho:'s',rong:'n',ghiChuRong:'s',dep:['n'],ghiChuDep:'s'},
  dienTichLan:{nho:'n',ghiChuNho:'s',toiUu:'n',ghiChuDu:'s'},
  sieuThi:{toiThieu:'n',ghiChuM2:'s',ghiChuChi:'s',ghiChuVon:'s',canhBaoVon:'s'},
  giaThue:{re:'n',dat:'n',soVoi:'s'},luongKhach:{cau:'s',nhan:map({khach:'n',thue:'n'})},
+ chuaRo:{von:'s',ngay:'s',the:'s',nhap:'s',tieuDe:'s',daRo:'s'},
  ghiChuNhan:'s',ghiChuXepHang:'s',nguonVon:{huongDan:'s',trongGame:'s',phongDoan:'s'}},'tiem');
 check(D.hoa,{hoa:[{ten:'s',gia:'n',ngoai:'n',tuMat:'n',mua:v=>v===0||v==='tet'||(Array.isArray(v)&&v.length===2&&v.every(m=>Number.isInteger(m)&&m>=1&&m<=12))}],
  tong:[{ten:'s',hoa:['s']}],goiTong:map(['s']),hoaLot:['s'],la:['s'],
@@ -91,9 +92,14 @@ T.tiem.forEach(s=>inSet(Object.keys(s.diem),labels,`tiệm ${s.id}.diem`));inSet
 // trang cần đúng các id này cho luật riêng và tab đồ ăn
 inSet(['hoa','lan','st','com','xoi'],new Set(T.tiem.map(s=>s.id)),'id tiệm');inSet(['okst','nost'],labels,'mã nhãn');
 // id tiệm và mã nhãn nằm trong dữ liệu người dùng đã lưu: được thêm, không được đổi hay bỏ
-for(const[have,ids,m]of[[T.tiem.map(s=>s.id),'hoa lan xoi com tra may nuoc banh gel st','id tiệm'],[T.nhan.map(t=>t.ma),'bv cho chua truong tro vp dc mt goc bo oto hem okst nost','mã nhãn']])
+for(const[have,ids,m]of[[T.tiem.map(s=>s.id),'hoa lan xoi com tra trai may nuoc banh gel st','id tiệm'],[T.nhan.map(t=>t.ma),'bv cho chua truong tro vp dc mt goc bo oto hem okst nost','mã nhãn']])
  ids.split(' ').forEach(i=>ok(have.includes(i),`${m} "${i}" bị mất: id/ma không được đổi, muốn đổi tên hiển thị thì sửa "ten"`));
 T.tiem.filter(s=>s.id==='com'||s.id==='xoi').forEach(s=>ok(s.vonDung,`tiệm ${s.id}: thiếu vonDung`));
+// tiệm chưa rõ vốn mở: bỏ cả von và ngay, chỉ tiệm phỏng đoán mới được bỏ. Câu thay thế nằm ở chuaRo
+T.tiem.forEach(s=>{ok((s.von===undefined)===(s.ngay===undefined),`tiệm ${s.id}: von và ngay phải bỏ cùng nhau`);ok(s.von!==undefined||s.phongDoan,`tiệm ${s.id}: chỉ tiệm phongDoan mới được bỏ von, ngay`)});
+for(const n of['{tiem}','{tien}'])ok(T.chuaRo.daRo.includes(n),`chuaRo.daRo: thiếu ${n}`);
+for(const[all,name]of T.chuaRo.daRo.matchAll(/\{([^{}]*)\}/g))ok(['tiem','tien'].includes(name),`chuaRo.daRo: không có ${all}`);
+{const h=read('index.html');for(const[k,x]of Object.entries(T.chuaRo))if(k!=='the')ok(!h.includes(x.split('{')[0].trim()),`index.html còn chữ của chuaRo.${k}`)}
 // siêu thị: tiền dựng tính theo diện tích, vốn và số ngày ghi sẵn là mức nhỏ nhất
 const st=T.tiem.find(s=>s.id==='st'),g=st.dung;
 ok(g,'tiệm st: thiếu dung');ok(st.kemThem,'tiệm st: thiếu kemThem');

@@ -261,8 +261,12 @@ const KEY='diut-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}cat
 const area=(s,o)=>Math.max(s.dung.nho,num(o.m2)||0);
 const build=(d,a)=>Math.round(a*(d.giaNho+(d.giaTo-d.giaNho)*Math.min(1,Math.max(0,(a-d.nho)/(d.to-d.nho))))*10)/10;
 const dungNho=(s,a)=>Math.round((s.b0+s.pm*a)*10)/10;
-const days=(s,o=S)=>s.dung?s.dung.ngayGoc+Math.ceil(area(s,o)/s.dung.m2MoiNgay):s.nm&&num(o.m2)?s.nb+Math.ceil(num(o.m2)/s.nm):s.d;
-const cost=(s,o=S)=>num(S.cost[s.id])??(s.dung?build(s.dung,area(s,o)):s.pm&&num(o.m2)?dungNho(s,num(o.m2)):s.c);
+// tiệm chưa rõ vốn mở (bỏ von, ngay): cost và days trả null cho tới khi người dùng tự nhập vốn; câu thay thế là U
+const U=dTiem.chuaRo;
+const days=(s,o=S)=>s.dung?s.dung.ngayGoc+Math.ceil(area(s,o)/s.dung.m2MoiNgay):s.nm&&num(o.m2)?s.nb+Math.ceil(num(o.m2)/s.nm):s.d??null;
+const cost=(s,o=S)=>num(S.cost[s.id])??(s.dung?build(s.dung,area(s,o)):s.pm&&num(o.m2)?dungNho(s,num(o.m2)):s.c??null);
+// chưa rõ thì xếp sau mọi con số
+const cuoi=v=>v??1e9,coVon=(s,o=S)=>cost(s,o)!=null;
 // tiệm của mình ở gần: cùng khu vực, cùng tên đường, hoặc tự bật tắt
 const plain=x=>bare(clean(x||'')).trim(),road=n=>plain(n).replace(/^(so |hem |ngo |duong )+/,'').replace(/^[\d/ ]+[a-z]? /,'').replace(/^(hem |ngo |duong )+/,'').trim();
 const auto=(o,x)=>!!((plain(o.kv)&&plain(o.kv)===plain(x.kv))||(road(o.n??o.nm).length>2&&road(o.n??o.nm)===road(x.n)));
@@ -277,16 +281,20 @@ function rate(o){const mine=link(o);const a=num(o.m2);const R=SH.map(s=>{let p=0
  if(s.g&&a!=null&&a<dTiem.duoi18.m2)note.push(sub(dTiem.duoi18.ghiChu,dTiem.duoi18));
  const at=mine.filter(x=>x.shop===s.id).map(x=>x.n),dup=at.length>0||(o.near||[]).includes(s.id);if(dup)note.push(at.length?'bạn đã có ở '+at.join(', '):'gần đó đã có');
  return{s,p,up,dn,note,out,dup,off:out||dup}});
- return R.sort((x,y)=>x.off-y.off||y.p-x.p||cost(x.s,o)-cost(y.s,o)||days(x.s,o)-days(y.s,o))}
+ return R.sort((x,y)=>x.off-y.off||y.p-x.p||cuoi(cost(x.s,o))-cuoi(cost(y.s,o))||cuoi(days(x.s,o))-cuoi(days(y.s,o)))}
+const vonNgay=s=>`${coVon(s)?vn(cost(s))+' triệu':U.von}, ${days(s)!=null?`chừng ${days(s)} ngày`:U.ngay}`;
 const word=p=>p>=4?'Rất hợp':p>=2?'Hợp':p>=.5?'Tạm được':'Không nên';
-const need=(s,o=S)=>Math.round((cost(s,o)+(s.extra||0)+(num(o.rent)||0)*2/1000+1)*10)/10;
-function money(s){const c=num(S.cash),n=need(s);if(c==null)return`Nên có khoảng ${vn(n)} triệu`;if(c>=n)return`Đủ tiền mở ngay (cần khoảng ${vn(n)} triệu)`;const g=num(S.gain),w=g?`, chừng ${Math.ceil(+((n-c)/g).toFixed(6))} tuần nữa`:'';return`Cần khoảng ${vn(n)} triệu, còn thiếu ${vn(n-c)} triệu${w}`}
+const need=(s,o=S)=>!coVon(s,o)?null:Math.round((cost(s,o)+(s.extra||0)+(num(o.rent)||0)*2/1000+1)*10)/10;
+function money(s,o=S){const c=num(S.cash),n=need(s,o);if(n==null)return U.nhap;if(c==null)return`Nên có khoảng ${vn(n)} triệu`;if(c>=n)return`Đủ tiền mở ngay (cần khoảng ${vn(n)} triệu)`;const g=num(S.gain),w=g?`, chừng ${Math.ceil(+((n-c)/g).toFixed(6))} tuần nữa`:'';return`Cần khoảng ${vn(n)} triệu, còn thiếu ${vn(n-c)} triệu${w}`}
+const daRo=(r,o=S)=>sub(U.daRo,{tiem:star(r.s),tien:money(r.s,o)});
 // kết luận thuê: [mức, tiêu đề, lý do]
 function decide(o){
  if(!o.t.some(t=>!/st$/.test(t)))return['mid','Chưa đủ thông tin',['Chọn nhãn của mặt bằng trước.']];
  const ok=rate(o).filter(r=>!r.off&&r.p>=.5);if(!ok.length)return['nope','Không nên thuê',['Không tiệm nào thật sự hợp chỗ này.']];
  const full=s=>need(s,o),c=num(S.cash),g=num(S.gain),w=num(o.rent),a=num(o.m2),h=num(o.hd),k=a&&w?w/a:0,L=[];
- const can=c==null?ok:ok.filter(r=>c>=full(r.s)),low=[...ok].sort((x,y)=>full(x.s)-full(y.s))[0];
+ const K=ok.filter(r=>coVon(r.s,o)),can=c==null?K:K.filter(r=>c>=full(r.s)),low=[...K].sort((x,y)=>full(x.s)-full(y.s))[0],mu=ok.find(r=>!coVon(r.s,o));
+ // tiệm chưa rõ vốn đứng đầu, hoặc là cửa duy nhất còn lại: không nói đủ hay thiếu, không khuyên ký
+ if(mu&&(mu===ok[0]||!can.length))return['mid',U.tieuDe,[`${star(mu.s)} ${word(mu.p).toLowerCase()} với chỗ này.`,U.nhap,...(K.length?[daRo(K[0],o)]:[])]];
  if(!can.length){const m=full(low.s)-c,wk=g?Math.ceil(+(m/g).toFixed(6)):0;L.push(`Chưa đủ tiền mở tiệm nào hợp. Rẻ nhất là ${star(low.s)}, cần khoảng ${vn(full(low.s))} triệu, còn thiếu ${vn(m)} triệu.`);
   if(w)L.push(`Thuê bây giờ thì mỗi tuần để trống mất ${kText(w)}.`);
   if(wk&&wk<=2)return['mid','Cân nhắc',[...L,`Khoảng ${wk} tuần nữa là đủ tiền, giữ chỗ được nếu sợ mất.`]];
@@ -313,12 +321,13 @@ tra:'<path d="M56 48l10-38" stroke="#c2185b" stroke-width="6"/><path d="M24 46h5
 may:'<path d="M50 14v10" stroke="#5b4659" stroke-width="4"/><path d="M38 24h24l16 34-10 5-6-12 8 69H30l8-69-6 12-10-5z" fill="#d81b60"/><path d="M50 60v60" stroke="#fffaf0" stroke-width="4"/>',
 nuoc:'<path d="M60 40l8-30" stroke="#c2185b" stroke-width="5"/><path d="M26 38h48l-6 82H32z" fill="#dff4f7"/><path d="M28 58h44l-4 62H32z" fill="#e08a1e"/><g fill="#fffaf0"><path d="M36 62h12v12H36zM52 70h12v12H52z"/></g>',
 banh:'<path d="M50 24v22" stroke="#0b6e7f" stroke-width="6"/><circle cx="50" cy="20" r="6" fill="#ff8f00"/><path d="M16 74h68v46H16z" fill="#f48fb1"/><path d="M26 46h48v28H26z" fill="#fffaf0"/><path d="M16 74h68v10q-8 10-17 0-8 10-17 0-8 10-17 0-9 10-17 0z" fill="#fffaf0"/>',
+trai:'<path d="M52 52q2-18 18-22" fill="none" stroke="#2e7d46" stroke-width="5"/><circle cx="34" cy="72" r="18" fill="#d81b60"/><circle cx="66" cy="72" r="18" fill="#ff8f00"/><circle cx="50" cy="58" r="16" fill="#3c9458"/><path d="M14 84h72l-12 36H26z" fill="#b98352"/>',
 gel:'<path d="M28 62h44L50 122z" fill="#d18a3d"/><circle cx="36" cy="50" r="18" fill="#f48fb1"/><circle cx="64" cy="50" r="18" fill="#8d5a3b"/><circle cx="50" cy="28" r="18" fill="#fffaf0"/>',
 st:'<path d="M6 34h14l14 60h48" fill="none" stroke="#0b6e7f" stroke-width="6"/><path d="M24 48h66l-8 34H32z" fill="#0b6e7f"/><path d="M36 26h16v22H36z" fill="#d81b60"/><path d="M56 18h18v30H56z" fill="#3c9458"/><circle cx="42" cy="110" r="9" fill="#2b1a2e"/><circle cx="74" cy="110" r="9" fill="#2b1a2e"/>'};
 const btn=(on,k,t)=>`<button aria-pressed="${!!on}" data-k="${esc(k)}">${esc(t)}</button>`;
 const star=s=>s.n+(s.g?' *':'');
-function verdict(){const R=rate(S),ok=R.filter(r=>!r.off&&r.p>=.5);return{R,best:ok[0],cheap:[...ok].sort((a,b)=>cost(a.s)-cost(b.s))[0]}}
-function text(v,brief){if(!S.t.filter(t=>!/st$/.test(t)).length)return['Chọn ít nhất một nhãn của mặt bằng để xem kết quả.'];const L=[];if(v.best){const b=v.best;L.push(`Hợp vì ${b.up.join(', ')}${b.dn.length?'. Điểm trừ: '+b.dn.join(', '):''}.`);if(!brief)L.push(money(b.s)+'.');if(b.s.id==='st')L.push(dTiem.sieuThi.canhBaoVon);if(v.cheap!==b)L.push(`Ít vốn hơn: ${star(v.cheap.s)}, ${vn(cost(v.cheap.s))} triệu, mức ${word(v.cheap.p).toLowerCase()}.`)}else L.push('Không tiệm nào thật sự hợp chỗ này. Nên chờ tin cho thuê khác.');return L}
+function verdict(){const R=rate(S),ok=R.filter(r=>!r.off&&r.p>=.5);return{R,best:ok[0],known:ok.find(r=>coVon(r.s)),cheap:ok.filter(r=>coVon(r.s)).sort((a,b)=>cost(a.s)-cost(b.s))[0]}}
+function text(v,brief){if(!S.t.filter(t=>!/st$/.test(t)).length)return['Chọn ít nhất một nhãn của mặt bằng để xem kết quả.'];const L=[];if(v.best){const b=v.best;L.push(`Hợp vì ${b.up.join(', ')}${b.dn.length?'. Điểm trừ: '+b.dn.join(', '):''}.`);if(!brief){if(coVon(b.s))L.push(money(b.s)+'.');else L.push(U.nhap,...(v.known?[daRo(v.known)]:[]))}if(b.s.id==='st')L.push(dTiem.sieuThi.canhBaoVon);if(coVon(b.s)&&v.cheap!==b)L.push(`Ít vốn hơn: ${star(v.cheap.s)}, ${vn(cost(v.cheap.s))} triệu, mức ${word(v.cheap.p).toLowerCase()}.`)}else L.push('Không tiệm nào thật sự hợp chỗ này. Nên chờ tin cho thuê khác.');return L}
 function draw(){
  locVe();
  $('tr').innerHTML=TR.map(t=>btn(S.t.includes(t[0]),t[0],t[1])).join('');{const O=own(S),K=link(S);$('mh').textContent=O.length?'Trang tự bật tiệm cùng đường hoặc cùng khu vực. Bấm để sửa nếu sai.':'Chưa có tiệm nào được lưu. Lưu một mặt bằng và chọn loại tiệm đã mở để trang tự dò.';$('mine').innerHTML=O.map(x=>btn(K.includes(x),x.n,SH.find(s=>s.id===x.shop).n+' ở '+x.n)).join('')}$('near').innerHTML=SH.map(s=>btn(S.near.includes(s.id),s.id,s.n)).join('');calc();
@@ -334,14 +343,14 @@ function draw(){
 const rhint=()=>{const t=$('rent').value.trim(),k=toK(t);$('rh').textContent=!t?'Tiền thuê: gõ 500 là 500 nghìn, gõ 1,2 là 1,2 triệu.':k?`Tiền thuê đang hiểu là ${kText(k)} mỗi tuần.`:'Chưa hiểu số tiền thuê này. Gõ kiểu 500 hoặc 1,2.'};
 // thẻ vốn, chỗ của tiệm trên tab dữ liệu; dòng không có số liệu thì bỏ
 function the(){const L=dMenu.the;for(const t of TAB){const s=SH.find(s=>s.id===t.tiem);if(!s)continue;const ds=ok=>Object.keys(s.w).filter(k=>ok(s.w[k])).map(k=>TN[k].toLowerCase()).join(', ');
- $('the-'+t.id).innerHTML=[[L.von,cost(s)!=null&&sub(L.trieu,{so:vn(cost(s))})],[L.ngay,days(s)&&sub(L.ngayDung,{so:days(s)})],[L.dienTich,s.dt],[L.nen,ds(w=>w>0)],[L.tranh,ds(w=>w<0)]].filter(x=>x[1]).map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')+(s.g?`<p class="s">${esc(L.phongDoan)}</p>`:'')}}
+ $('the-'+t.id).innerHTML=[[L.von,coVon(s)?sub(L.trieu,{so:vn(cost(s))}):U.the],[L.ngay,days(s)!=null?sub(L.ngayDung,{so:days(s)}):U.the],[L.dienTich,s.dt],[L.nen,ds(w=>w>0)],[L.tranh,ds(w=>w<0)]].filter(x=>x[1]).map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')+(s.g?`<p class="s">${esc(L.phongDoan)}</p>`:'')}}
 function calc(){rhint();the();const v=verdict(),any=S.t.some(t=>!/st$/.test(t)),b=any&&v.best;$('sl').textContent=b?'Tiệm hợp nhất':any?'Kết quả':'Chưa có thông tin';$('sn').textContent=b?star(b.s):any?'Chờ chỗ khác':'Chọn mặt bằng';$('pic').innerHTML=b?`<svg viewBox="0 0 100 124" fill="none" aria-hidden="true">${P[b.s.id]||''}</svg>`:'';
  const a=num(S.m2),r=num(S.rent),k=a&&r?r/a:0;const mo=SH.find(s=>s.id===S.shop),rm=mo&&v.R.find(r=>r.s===mo),dc=mo?['yes','Đang mở '+mo.n,[rm.out?'Tin ghi chỗ này không mở được loại tiệm này, bạn kiểm tra lại.':`Mức hợp với chỗ này: ${word(rm.p).toLowerCase()}.`,...(rm.dup?['Gần đó có tiệm cùng loại, dễ giành khách nhau.']:[])]]:decide(S);$('say').innerHTML=`<div class="big dec ${dc[0]}">${esc(dc[1])}</div><ul>${dc[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`+(any?[...text(v,1),any?flow():'',k?`Giá thuê ${Math.round(k)} nghìn/m² mỗi tuần, ${k<dTiem.giaThue.re?'rẻ':k<=dTiem.giaThue.dat?'trung bình':'đắt'} so với ${dTiem.giaThue.soVoi}.`:'']:[]).filter(Boolean).map((x,i)=>`<p${i?'':' style="font-weight:600"'}>${esc(x)}</p>`).join('');
- $('rank').innerHTML=v.R.map(r=>`<div class="row${r.off||r.p<.5?' no':''}"><b>${esc(star(r.s))}</b><span class="r">${r.out?'Không mở được':r.dup?'Đã có gần đó':word(r.p)}</span><div class="bar"><i style="width:${r.off?4:Math.max(4,Math.min(100,r.p/7*100))}%"></i></div><span class="s">${vn(cost(r.s))} triệu, chừng ${days(r.s)} ngày${r.up.length?'. Cộng: '+esc(r.up.join(', ')):''}${r.dn.length?'. Trừ: '+esc(r.dn.join(', ')):''}${r.note.length?'. Lưu ý: '+esc(r.note.join(', ')):''}</span></div>`).join('');
+ $('rank').innerHTML=v.R.map(r=>`<div class="row${r.off||r.p<.5?' no':''}"><b>${esc(star(r.s))}</b><span class="r">${r.out?'Không mở được':r.dup?'Đã có gần đó':word(r.p)}</span><div class="bar"><i style="width:${r.off?4:Math.max(4,Math.min(100,r.p/7*100))}%"></i></div><span class="s">${vonNgay(r.s)}${r.up.length?'. Cộng: '+esc(r.up.join(', ')):''}${r.dn.length?'. Trừ: '+esc(r.dn.join(', ')):''}${r.note.length?'. Lưu ý: '+esc(r.note.join(', ')):''}</span></div>`).join('');
  $('saved').innerHTML=S.ads.map((x,i)=>{const t=rate(x).find(r=>!r.off&&r.p>=.5);return`<div><button data-i="${i}"><b>${esc(x.n)}</b><br><span class="s">${x.kv?esc(x.kv)+', ':''}${esc(x.m2||'?')} m², ${num(x.rent)?kText(x.rent)+'/tuần':'chưa rõ tiền thuê'}. ${t?'Hợp nhất: '+esc(star(t.s)):'Không nổi bật'}</span><br>${x.shop?`<b>Đang mở ${esc(SH.find(s=>s.id===x.shop).n)}</b>`:`<b class="dec ${decide(x)[0]}" style="font-size:15px">${esc(decide(x)[1])}</b>`}${link(x).length?`<br><span class="s">Gần tiệm của bạn: ${link(x).map(y=>esc(SH.find(s=>s.id===y.shop).n)+' ở '+esc(y.n)).join(', ')}</span>`:''}</button><button class="x" data-x="${i}" aria-label="Xóa ${esc(x.n)}">Xóa</button><select id="s-${i}" data-s="${i}" aria-label="Tiệm đã mở ở ${esc(x.n)}">${opt(x.shop)}</select></div>`}).join('')||'<p class="s">Chưa lưu mặt bằng nào.</p>'}
 const opt=v=>'<option value="">Chưa mở</option>'+SH.map(s=>`<option value="${esc(s.id)}"${s.id===v?' selected':''}>${esc(s.n)}</option>`).join('');$('shop').innerHTML=opt('');
 const IDS=['nm','kv','shop','m2','rent','hd','cash','gain'];const fill=()=>IDS.forEach(i=>$(i).value=i==='rent'?kBox(S.rent):S[i]);
-const costs=()=>{$('cost').innerHTML=SH.map(s=>`<label for="c-${esc(s.id)}">${esc(s.n)}</label><input id="c-${esc(s.id)}" data-c="${esc(s.id)}" inputmode="decimal" value="${esc(S.cost[s.id]??vn(s.c))}">`).join('')};
+const costs=()=>{$('cost').innerHTML=SH.map(s=>`<label for="c-${esc(s.id)}">${esc(s.n)}</label><input id="c-${esc(s.id)}" data-c="${esc(s.id)}" inputmode="decimal" value="${esc(S.cost[s.id]??(s.c==null?'':vn(s.c)))}"${s.c==null?` placeholder="${esc(U.the)}"`:''}>`).join('')};
 const art=t=>`<article><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><small>${esc(t[2])}</small></article>`;for(const id in FOOD){$(id+'-tips').innerHTML=FOOD[id].tips.map(art).join('');}
 for(const id in FOOD)if(FOOD[id].groups)$(id+'-guide').innerHTML=FOOD[id].groups.map((g,i)=>`<details${i?'':' open'}><summary>${esc(g[0])}</summary><div class="tips">${g[1].map(t=>`<article><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></article>`).join('')}</div></details>`).join('');
 $('lan-qua').textContent=dMenu.ten['chon-lan'];$('lan-chon').innerHTML=FOOD.lan.them.map(art).join('');
@@ -460,7 +469,8 @@ function ask(q){
  // hỏi về lời mời góp vốn (có cả tiền và phần trăm): đọc từ câu gốc vì clean bỏ dấu % và dấu phẩy
  for(const t of TAB){const F=t.gopVon,x=F&&gopHoi(F,q);if(x){const r=gopTinh(F,x);return[...r.dong.map(([k,v])=>`${k}: ${v}`),r.loi,r.ghi].filter(Boolean)}}
  let c=clean(q),pl=bare(c)===c;const has=k=>{const x=clean(k);if(!pl)return c.includes(x);const y=bare(x);return y.trim()==='cho'?c.includes(' gan cho '):c.includes(y)};
- const sh=SH.filter(s=>s.k.some(has)),tr=TR.filter(t=>t[2].some(has)),names=o=>[o[0],...(AL[o[0]]||[])];
+ // từ khóa nằm gọn trong từ khóa dài hơn của tiệm khác thì bỏ: "tiệm hoa quả" không phải "tiệm hoa"
+ const hit=SH.map(s=>[s,s.k.filter(has)]),sh=hit.filter(([s,K])=>K.some(k=>!hit.some(([o,L])=>o!==s&&L.some(x=>x!==k&&clean(x).includes(clean(k)))))).map(x=>x[0]),tr=TR.filter(t=>t[2].some(has)),names=o=>[o[0],...(AL[o[0]]||[])];
  let oc=OCC.filter(o=>names(o).some(has));const lan=oc.flatMap(o=>LA[o[0]]);oc=oc.filter(o=>!lan.includes(o[0]));
  const fl=FN.filter(has).sort((a,b)=>b.length-a.length)[0],a=c.match(/(\d+) ?m ?2? /);
  const kq=askCook(c,has);if(kq)return kq;
@@ -485,9 +495,9 @@ function ask(q){
  const trung=k=>k==='thuế'?/ thuế /.test(c):k==='khách'?/ kh[aá]ch (?!s[aạ]n )/.test(c):has(k),dai=(t,bo)=>Math.max(0,...(t[3]||'').split('|').filter(k=>k&&!bo.some(n=>clean(n).includes(clean(k)))&&trung(k)).map(k=>k.split(' ').length)),khop=(L,bo=[])=>L.map(t=>[dai(t,bo),t]).filter(x=>x[0]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]),xin=has('mẹo')||has('tips')||has('tip')||has('kinh nghiệm');
  const s0=sh[0]?.id,fd=FOOD[s0];if(fd&&!near&&!dt){const all=xin,hit=khop(every(fd));if(s0==='com'&&(has('lời')||has('lãi')||has('giá món')||has('thực đơn')))return[dCom.dauTraLoiLoi,...menu.map(m=>`${m.n}: bán ${m.g}k, vốn ${vn(m.v)}k, lời ${vn(m.l)}k.`)];if(all||hit.length)return(all?fd.tips:hit.slice(0,5)).map(line)}
  // tiệm của tab dữ liệu: gọi tên tiệm kèm từ khóa mẹo, "mẹo" hoặc "cách làm". Chữ trong tên tiệm không tính là từ khóa
- if(!fd&&!near&&!dt)for(const t of TAB.filter(hoiTen)){const s=SH.find(s=>s.id===t.tiem),ten=[...(s?.k||[]),...(t.tuKhoa||[])];if(!(s&&sh[0]===s)&&!(t.tuKhoa?.some(has)&&(!s||!sh.length)))continue;
-  const L=tabTips(t).map(row('|')),hit=khop(L,ten),R=xin?t.meo?.length?t.meo.map(row('|')):L:hit.length?hit.slice(0,5):has('cách làm')?L:[];if(R.length)return R.map(line)}
- if(sh.length&&!near){const s=sh[0],g=Object.keys(s.w).filter(k=>s.w[k]>0).map(k=>TN[k].toLowerCase()),b=Object.keys(s.w).filter(k=>s.w[k]<0).map(k=>TN[k].toLowerCase()),z=s.dt||dTiem.dienTichThu;return[`${star(s)}: vốn ${vn(cost(s))} triệu, chừng ${days(s)} ngày. Diện tích ${z}.`,`Nên chọn: ${g.join(', ')}.`,`Tránh: ${b.join(', ')}.`,s.dung?`Vốn trên ${dTiem.sieuThi.ghiChuVon}.`:'',s.h||'',s.g?(s.pm?dTiem.nguonVon.huongDan:dTiem.nguonVon.trongGame)+'. '+dTiem.nguonVon.phongDoan+(FOOD[s.id]?` Hỏi “${FOOD[s.id].q}” để xem thêm.`:''):'']}
+ if(!fd&&!near&&!dt)for(const t of TAB.filter(hoiTen)){const s=SH.find(s=>s.id===t.tiem),ten=[...(s?.k||[]),...(t.tuKhoa||[])];if(!(s&&(sh[0]===s||sh[0]?.id==='hoa'&&sh.includes(s)))&&!(t.tuKhoa?.some(has)&&(!s||!sh.length)))continue;
+  const L=tabTips(t).map(row('|')),hit=khop(L,ten.filter(has)),R=xin?t.meo?.length?t.meo.map(row('|')):L:hit.length?hit.slice(0,5):has('cách làm')?L:[];if(R.length)return R.map(line)}
+ if(sh.length&&!near){const s=sh[0],g=Object.keys(s.w).filter(k=>s.w[k]>0).map(k=>TN[k].toLowerCase()),b=Object.keys(s.w).filter(k=>s.w[k]<0).map(k=>TN[k].toLowerCase()),z=s.dt||dTiem.dienTichThu;return[`${star(s)}: ${coVon(s)?'vốn '+vn(cost(s))+' triệu':U.von.toLowerCase()}, ${days(s)!=null?`chừng ${days(s)} ngày`:U.ngay}. Diện tích ${z}.`,`Nên chọn: ${g.join(', ')}.`,`Tránh: ${b.join(', ')}.`,s.dung?`Vốn trên ${dTiem.sieuThi.ghiChuVon}.`:'',s.h||'',s.g?(coVon(s)?(s.pm?dTiem.nguonVon.huongDan:dTiem.nguonVon.trongGame)+'.':U.nhap)+' '+dTiem.nguonVon.phongDoan+(FOOD[s.id]?` Hỏi “${FOOD[s.id].q}” để xem thêm.`:''):'']}
  const stop=new Set(['tiệm','nên','nào','gì','như','thế','là','cho','có','mở','làm','sao','bao','nhiêu','hoa']),W=c.trim().split(' ').filter(w=>w.length>1&&!stop.has(w));
  const tu=(p,L)=>L.map(t=>[p+t[0][0].toLowerCase()+t[0].slice(1),...t.slice(1)]);
  const cham=t=>{let x=clean(t[0]+' '+t[1]+' '+t[3]);if(pl)x=bare(x);return[W.filter(w=>x.includes(' '+w+' ')).length,t]};

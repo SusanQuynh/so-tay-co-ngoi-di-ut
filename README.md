@@ -8,7 +8,7 @@ Công cụ tra cứu cho game *Cơ Ngơi của Dì Út* (bản 2.3.81). Giao di�
 - Menu theo nhóm: Chọn tiệm, Các tiệm, Tra cứu, Mẹo.
 - Tab riêng cho tiệm hoa, quán nước, trà sữa, bánh kem, kem gelato, tiệm may, váy cưới, khách sạn: vốn, số ngày, chỗ hợp (tiệm có trong bảng xếp hạng) và mẹo có ghi nguồn. Tiệm chưa có hướng dẫn thì ghi rõ còn thiếu.
 - Tab công ty, nhân viên và tab gia đình, đời sống.
-- Xếp hạng 10 tiệm theo đặc điểm mặt bằng, kèm kết luận nên hay không nên thuê.
+- Xếp hạng 11 tiệm theo đặc điểm mặt bằng, kèm kết luận nên hay không nên thuê.
 - Tra hoa theo 26 dịp, kèm mùa bán, giá nhập và số ngày để được. Chọn tháng trong game để biết hoa nào hết mùa.
 - Chọn thêm tông màu khách dặn để lọc hoa vừa đúng dịp vừa đúng tông.
 - Tab cơm tấm theo hướng dẫn trong game: việc mỗi ngày, lời mỗi đĩa, bếp tối, nướng, sao, giá, nhập hàng.
@@ -81,7 +81,7 @@ Lệnh này báo lỗi cú pháp, thiếu trường, trùng tên và tên hoa, n
 
 | File | Nội dung |
 | --- | --- |
-| `data/tiem.json` | Nhãn mặt bằng; 10 tiệm: vốn, số ngày, điểm hợp, tiền dựng; ngưỡng diện tích và giá thuê |
+| `data/tiem.json` | Nhãn mặt bằng; 11 tiệm: vốn, số ngày (bỏ cả hai nếu chưa rõ, câu thay thế ở `chuaRo`), điểm hợp, tiền dựng; ngưỡng diện tích và giá thuê |
 | `data/hoa.json` | Hoa: giá, độ bền, mùa; tông màu; hoa phụ và lá; dịp nên dùng, nên tránh, phần cẩm nang ghi thêm |
 | `data/com-tam.json` | Thực đơn, giá nhập mỗi phần, hướng dẫn và mẹo cơm tấm |
 | `data/xoi.json` | Mẹo tiệm xôi |

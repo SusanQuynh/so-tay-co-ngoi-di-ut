@@ -1,9 +1,9 @@
 {
   "ten": "Trái cây",
-  "conThieu": "Mới có nội dung từ bảng Có gì mới của bản 2.3.81. Chưa biết vốn mở, giá nhập và chỗ hợp nên chưa đưa vào Chọn tiệm. Chụp mục Hướng dẫn của tiệm gửi vào để bổ sung.",
-  "tuKhoa": ["trái cây", "tiệm trái cây", "hoa quả"],
+  "tiem": "trai",
+  "conThieu": "Nội dung lấy từ bảng Có gì mới của bản 2.3.81. Chỗ hợp ở Chọn tiệm là phỏng đoán, chưa rõ vốn mở và giá nhập. Chụp mục Hướng dẫn của tiệm gửi vào để bổ sung.",
   "meo": [
-    {"ten": "Tiệm trái cây", "noiDung": "Bán trái cây, hộp trái gọt và giỏ trái cây. Nhập hàng ở chợ đầu mối. Nối được với tiệm hoa, vào công ty được. Chưa rõ vốn mở và chỗ hợp nên chưa đưa vào xếp hạng.", "nguon": "Bản 2.3.81", "tuKhoa": ["tổng quan", "vốn", "mở tiệm", "nhập hàng", "chợ đầu mối"]}
+    {"ten": "Tiệm trái cây", "noiDung": "Bán trái cây, hộp trái gọt và giỏ trái cây. Nhập hàng ở chợ đầu mối. Nối được với tiệm hoa, vào công ty được. Chưa biết vốn mở, xem trong game rồi nhập vào ô vốn ở tab Mẹo chung để Chọn tiệm tính được.", "nguon": "Bản 2.3.81", "tuKhoa": ["tổng quan", "vốn", "nhập hàng", "chợ đầu mối"]}
   ],
   "nhom": [
     {
